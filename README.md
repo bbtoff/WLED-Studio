@@ -1,5 +1,7 @@
 # WLED Studio
 
+**Français** · [English](README.en.md)
+
 **Une seule page web, hébergée chez vous, pour piloter, composer et programmer vos lampes [WLED](https://github.com/wled/WLED).**
 
 ![Démonstration simulée de WLED Studio](docs/demo.webp)
@@ -8,7 +10,7 @@
 
 > Démonstration **simulée** : les lampes et les valeurs de Home Assistant sont fictives. Les effets sont calculés par le vrai moteur de WLED, embarqué dans la page.
 
-*English summary: a self-hosted, single-page studio for WLED lamps. Live room view, LED panel layout simulator, guided wiring setup with on-lamp tests, animated effect previews, segments, presets and playlists, sync, GIF studio with 50 built-in animations, weekly planner and Home Assistant text overlays. The interface is in French only for now.*
+*English documentation: [README.en.md](README.en.md). The interface is available in English and French.*
 
 ## En bref
 
@@ -123,6 +125,7 @@ Pour relier Home Assistant :
 
 - **Détection automatique** des lampes du réseau.
 - **Réglages partagés** entre vos appareils : placement, ambiances et planning sont sur le serveur.
+- **Français et anglais** : la page suit la langue du navigateur, et le bouton **EN / FR** en change à tout moment.
 - **Aide intégrée** : une explication par écran et un « ? » à côté des réglages.
 - **Téléphone** : la page s'adapte aux petits écrans et s'installe comme une application.
 
@@ -178,7 +181,7 @@ La page est alors sur le port 8080.
 
 ## Limites connues
 
-- Interface en français uniquement.
+- Les noms fournis par la lampe (effets, palettes) restent ceux de WLED, en anglais.
 - Le texte défilant de WLED n'affiche ni les accents ni le signe °.
 - WLED range ce texte dans le nom du segment : renommer le segment remplace donc le texte.
 
@@ -197,6 +200,8 @@ python tests/test_gif_planning.py app      # recherche de GIF et planning (Inter
 python tests/test_home_assistant.py app    # infos Home Assistant
 python outils/construire.py                # refait wled-studio-install.sh
 ```
+
+Le code est écrit en français. Les textes anglais sont dans `app/index.html` : `EN` pour les textes fixes, `EN_MOTIFS` pour les phrases à trous.
 
 La fausse lampe écoute sur le port 80 d'adresses `127.0.0.x`, ce qui peut demander des droits d'administrateur sous Linux.
 

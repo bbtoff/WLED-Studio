@@ -23,6 +23,8 @@ LOGIN = """<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport 
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141312;color:#ece7df;font:16px system-ui}form{display:grid;gap:14px;width:min(320px,88vw)}h1{font-size:1.4rem;margin:0}label{display:grid;gap:6px}input,button{font:inherit;padding:11px;border-radius:8px;border:1px solid #6b645a;background:#1b1a18;color:inherit}button{background:#ece7df;color:#141312;font-weight:600;cursor:pointer}p{margin:0;color:#ff9077}</style>
 <form method=post action=/login><h1>WLED Studio</h1><label>Mot de passe<input type=password name=p autocomplete=current-password autofocus required></label>%s<button>Entrer</button></form></html>"""
 
+LOGIN_EN = LOGIN.replace("lang=fr", "lang=en").replace("Mot de passe", "Password").replace("Entrer", "Sign in")
+
 # Icône et fiche d'application, lisibles sans connexion : le téléphone les demande sans cookie
 PUBLIC = {
     "/manifest.webmanifest": ("application/manifest+json", json.dumps({
@@ -1174,7 +1176,7 @@ class H(BaseHTTPRequestHandler):
             return self.login(data)
         if not self.logged():
             if u.path == "/" or u.path == "/login":
-                return self.reply(200, LOGIN % "", "text/html; charset=utf-8")
+                return self.reply(200, self.page_login(), "text/html; charset=utf-8")
             return self.js(401, {"error": "login"}, [("X-Relais-Login", "1")])
         if u.path == "/login":
             return self.reply(303, headers=[("Location", "/")])
@@ -1208,6 +1210,13 @@ class H(BaseHTTPRequestHandler):
 
     do_GET = do_POST = do_PUT = do_DELETE = do_HEAD = do_OPTIONS = handle_any
 
+    def page_login(self, fr="", en=""):
+        """Page de connexion, dans la langue choisie sur la page, sinon celle du navigateur."""
+        m = re.search(r"(?:^|;\s*)wledlang=(fr|en)\b", self.headers.get("Cookie", ""))
+        anglais = m[1] == "en" if m else not self.headers.get("Accept-Language", "fr").strip().lower().startswith("fr")
+        msg = en if anglais else fr
+        return (LOGIN_EN if anglais else LOGIN) % (f"<p role=alert>{msg}</p>" if msg else "")
+
     def login(self, data):
         ip, now = self.client(), time.time()
         with fails_lock:
@@ -1215,13 +1224,13 @@ class H(BaseHTTPRequestHandler):
                 fails.clear()
             recent = fails[ip] = [t for t in fails.get(ip, []) if now - t < 600]
         if len(recent) >= 10:
-            return self.reply(429, LOGIN % "<p role=alert>Trop d’essais. Attendez dix minutes.</p>", "text/html; charset=utf-8")
+            return self.reply(429, self.page_login("Trop d’essais. Attendez dix minutes.", "Too many attempts. Wait ten minutes."), "text/html; charset=utf-8")
         p = parse_qs(data.decode("utf-8", "replace")).get("p", [""])[0]
         if not self.same_origin() or not hmac.compare_digest(p.encode(), PASSWORD.encode()):
             with fails_lock:
                 fails.setdefault(ip, []).append(now)
             time.sleep(1)
-            return self.reply(403, LOGIN % "<p role=alert>Mot de passe incorrect.</p>", "text/html; charset=utf-8")
+            return self.reply(403, self.page_login("Mot de passe incorrect.", "Wrong password."), "text/html; charset=utf-8")
         exp = int(now) + DAYS * 86400
         secure = "; Secure" if self.headers.get("X-Forwarded-Proto") == "https" else ""
         self.reply(303, headers=[("Location", "/"), ("Set-Cookie", f"wledstudio={exp}.{sign(exp)}; Path=/; Max-Age={DAYS * 86400}; HttpOnly; SameSite=Strict{secure}")])
