@@ -14,13 +14,14 @@
 
 | | |
 |---|---|
-| ![Scène](docs/scene.jpg) **Voir votre pièce.** Placez chaque lampe avec sa forme réelle, sur une photo si vous voulez, et regardez la lumière en direct. | ![Animations](docs/animations.jpg) **Jouer des animations.** Dix scènes prêtes, ou vos images, vidéos, textes et dessins. |
+| ![Scène](docs/scene.jpg) **Voir votre pièce.** Placez chaque lampe avec sa forme réelle, sur une photo si vous voulez, et regardez la lumière en direct. | ![Animations](docs/animations.jpg) **Jouer des animations.** 50 animations prêtes, classées par type, ou vos images, vidéos, textes et dessins. |
 | ![Home Assistant](docs/home-assistant.jpg) **Afficher des infos de Home Assistant.** Heure, températures, consommation… dans le segment de votre choix. | ![Planning](docs/planning.jpg) **Programmer à la souris.** Glissez une ambiance ou un GIF sur la semaine, puis étirez le créneau. |
 
 Et aussi :
 
 - **Effets** : tous les effets de votre WLED, en vignettes animées avec vos couleurs.
 - **Segments** : découpage à la souris, puis « Enregistrer dans la lampe », avec vérification et reprise au démarrage.
+- **Animations** : nature, espace, jeux, drôles, fêtes, voyage et motifs, dessinées pour les petits panneaux et bouclées sans saut.
 - **GIF** : recherche par format (GifCities et Wikimedia Commons), adaptation à la taille du panneau.
 - **Streaming par le serveur** : la boucle continue quand la page est fermée.
 - **Synchro** : ambiances, groupes, extinction différée.
