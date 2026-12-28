@@ -1,0 +1,21 @@
+# PASSWORD=un-long-mot-de-passe SUBNETS=192.168.1 docker compose up -d
+services:
+  wled-studio:
+    image: python:3.13-alpine
+    container_name: wled-studio
+    command: python -B -u /app/server.py
+    ports: ["8788:8080"]
+    environment:
+      PASSWORD: ${PASSWORD:?Choisissez un mot de passe de 8 caractères au moins}
+      SUBNETS: ${SUBNETS:?Indiquez le début des adresses de vos lampes, par exemple 192.168.1}
+    volumes:
+      - ./app:/app:ro
+      - donnees:/data
+    tmpfs: [/tmp]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    restart: unless-stopped
+volumes:
+  donnees:
