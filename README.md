@@ -4,7 +4,7 @@
 
 ![Démonstration simulée de WLED Studio](docs/demo.webp)
 
-▶️ [Voir la vidéo en meilleure qualité (MP4)](docs/demo.mp4)
+⬇️ [Télécharger la vidéo en meilleure qualité (MP4, 7 Mo)](https://github.com/bbtoff/WLED-Studio/raw/main/docs/demo.mp4)
 
 > Démonstration **simulée** : les lampes et les valeurs de Home Assistant sont fictives. Les effets sont calculés par le vrai moteur de WLED, embarqué dans la page.
 
