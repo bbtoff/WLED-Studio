@@ -19,7 +19,7 @@
 | [Simulateur](#simulateur-de-panneaux) | Essayer une disposition de panneaux avant de les poser |
 | [Montage](#montage-guidé) | Décrire rubans et panneaux, puis vérifier avec des tests sur la lampe |
 | [Scène](#scène) | Voir toute la pièce avec la lumière réelle de chaque lampe |
-| [Contrôle](#contrôle) | Effets, couleurs, segments, groupes de LED, préréglages, playlists, minuterie |
+| [Contrôle](#contrôle) | Effets, couleurs, segments, groupes de lampes et de LED, préréglages, playlists, minuterie |
 | [Synchro](#synchro) | Faire suivre plusieurs lampes |
 | [Studio GIF](#studio-gif) | Animations, images, vidéos, textes, dessins et streaming |
 | [Planning](#planning) | Programmer la semaine à la souris |
@@ -70,6 +70,7 @@ Pas de matériel sous la main ? Créez un ruban (jusqu'à 1500 LED) ou une matri
 - **Effets** : tous ceux de WLED en vignettes animées, avec vos couleurs. Recherche, favoris, filtres son, palette et 2D.
 - **Couleurs** : trois couleurs par segment, blancs, températures, palettes de WLED et création de palettes.
 - **Segments** : découpage à la souris, miroir, opacité, modes de mélange. « Enregistrer dans la lampe » les fait revenir au démarrage.
+- **Groupes de lampes** : donnez un nom à une sélection de lampes (salon, étage…), puis pilotez-la d'un clic. Une lampe peut être dans plusieurs groupes ; ses groupes s'affichent quand vous la choisissez.
 - **Groupes de LED** : choisissez les LED que vous voulez, une par une, par zones ou par numéros, même si elles ne se touchent pas. Le groupe reçoit sa couleur ou son effet par-dessus celui de la lampe, et peut être programmé.
 - **Préréglages et playlists** : créés, modifiés et lancés depuis la page, stockés dans la lampe.
 - **Minuterie et transitions** : baisse progressive pour s'endormir, style de passage entre deux effets.
@@ -106,9 +107,10 @@ Pour toutes les lampes à la fois :
 
 ![Planning](docs/planning.jpg)
 
-- Glissez une ambiance, un groupe de LED ou un GIF sur la semaine, déplacez-le, étirez-le.
+- Glissez une ambiance, un groupe de lampes, un groupe de LED ou un GIF sur la semaine, déplacez-le, étirez-le.
+- Un groupe, ou des lampes au choix : allumer, éteindre, une couleur ou un effet, avec la luminosité voulue.
 - Heure fixe, lever ou coucher du soleil, plusieurs jours à la fois.
-- À la fin d'un créneau : lampes éteintes ou, pour un GIF ou un groupe de LED, retour à l'effet précédent.
+- À la fin d'un créneau : lampes éteintes ou, au choix, retour à ce qu'elles faisaient avant.
 - Exécuté par le serveur, page fermée.
 
 ## Home Assistant
@@ -204,6 +206,7 @@ python tests/test_flux.py app              # streaming par le serveur
 python tests/test_gif_planning.py app      # recherche de GIF et planning (Internet requis)
 python tests/test_home_assistant.py app    # infos Home Assistant
 python tests/test_groupes.py app           # groupes de LED programmés
+python tests/test_equipes.py app           # groupes de lampes programmés
 python outils/construire.py                # refait wled-studio-install.sh
 ```
 

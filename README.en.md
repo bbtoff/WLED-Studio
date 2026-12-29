@@ -21,7 +21,7 @@
 | [Simulator](#panel-simulator) | Try a panel layout before mounting anything |
 | [Wiring](#guided-wiring) | Describe strips and panels, then check with tests on the lamp |
 | [Room](#room) | See the whole room with the real light of each lamp |
-| [Control](#control) | Effects, colors, segments, LED groups, presets, playlists, timer |
+| [Control](#control) | Effects, colors, segments, lamp and LED groups, presets, playlists, timer |
 | [Sync](#sync) | Make several lamps follow each other |
 | [GIF Studio](#gif-studio) | Animations, images, videos, texts, drawings and streaming |
 | [Planner](#planner) | Schedule the week with the mouse |
@@ -64,6 +64,7 @@ No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 1
 - **Effects**: all of WLED's effects as animated thumbnails, with your colors. Search, favorites, sound, palette and 2D filters.
 - **Colors**: three colors per segment, whites, temperatures, WLED palettes and custom palettes.
 - **Segments**: split with the mouse, mirror, opacity, blend modes. "Save in the lamp" brings them back at startup.
+- **Lamp groups**: name a selection of lamps (lounge, upstairs…), then control it in one click. A lamp can be in several groups; its groups are shown when you select it.
 - **LED groups**: pick the LEDs you want, one by one, by area or by number, even if they do not touch. The group gets its own color or effect on top of the lamp's, and can be scheduled.
 - **Presets and playlists**: created, edited and started from the page, stored in the lamp.
 - **Timer and transitions**: gradual dimming to fall asleep, style of the change between two effects.
@@ -94,9 +95,10 @@ For all lamps at once:
 
 ## Planner
 
-- Drag a scene, an LED group or a GIF onto the week, move it, stretch it.
+- Drag a scene, a lamp group, an LED group or a GIF onto the week, move it, stretch it.
+- A group, or lamps of your choice: turn on, turn off, a color or an effect, at the brightness you want.
 - Set time, sunrise or sunset, several days at once.
-- At the end of a slot: lamps off or, for a GIF or an LED group, back to the previous effect.
+- At the end of a slot: lamps off or, if you prefer, back to what they were doing before.
 - Run by the server, with the page closed.
 
 ## Home Assistant
@@ -189,6 +191,7 @@ python tests/test_flux.py app              # streaming by the server
 python tests/test_gif_planning.py app      # GIF search and planner (Internet required)
 python tests/test_home_assistant.py app    # Home Assistant information
 python tests/test_groupes.py app           # scheduled LED groups
+python tests/test_equipes.py app           # scheduled lamp groups
 python outils/construire.py                # rebuilds wled-studio-install.sh
 ```
 

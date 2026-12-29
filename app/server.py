@@ -200,7 +200,7 @@ class Direct:
                     image = now
 
 
-SHARED = {"layout": dict, "fav": list, "ambiances": list, "bg": str, "horaires": list, "lieu": dict, "infos": list, "groupes": list}
+SHARED = {"layout": dict, "fav": list, "ambiances": list, "bg": str, "horaires": list, "lieu": dict, "infos": list, "groupes": list, "equipes": list}
 shared_lock = threading.Lock()
 
 
@@ -837,6 +837,99 @@ def run_leds(h, tries, pause):
     note("Fin de « " + name + " »" if h.get("_fin") else name, missing)
 
 
+# ───────── Groupes de lampes, ou lampes au choix ─────────
+EQ_FILE, eq_lock = os.path.join(DATA, "equipes-avant.json"), threading.Lock()  # état des lampes avant un créneau
+
+
+def eq_memo(key, mac, value=None):
+    """Retient l'état d'une lampe, ou le reprend (value=None)."""
+    with eq_lock:
+        d = json_file(EQ_FILE)
+        old = d.get(key, {}).pop(mac, None)
+        if value is not None:
+            d.setdefault(key, {})[mac] = value
+        private_write(EQ_FILE, {k: v for k, v in d.items() if v})
+        return old
+
+
+def eq_joue(h, lamp, ip):
+    key, mac, eq, fade = str(h.get("id")), str(lamp.get("mac") or lamp["ip"]), h["eq"], h.get("fondu")
+    tt = {"udpn": {"nn": True}, **({} if fade is None else {"tt": int(fade * 10)})}
+    si = lamp_json(ip, "/json/si")
+    state, segs = si["state"], si["state"].get("seg", [])
+    # les textes et les groupes de LED posés sur la lampe ne sont pas touchés
+    cible = [s for s in segs if s.get("fx") != TEXTE and (s.get("n") or " ")[0] not in "▪▫"] or segs
+    if h.get("_fin"):
+        old = eq_memo(key, mac)
+        if h.get("apres") != "rendre":
+            lamp_json(ip, "/json/state", {"on": False, **tt})
+            return flux_stop(ip)
+        fx = (eq.get("vue") or {}).get("fx")
+        if old and state.get("on") and (fx is None or any(s.get("fx") == fx for s in cible)):  # sinon, quelqu'un l'a réglée entre-temps
+            play(old, ip, fade)
+        return
+    if eq["faire"] == "off":
+        lamp_json(ip, "/json/state", {"on": False, **tt})
+        return flux_stop(ip)
+    if h.get("apres") == "rendre" and h.get("duree"):
+        on = bool(state.get("on"))
+        eq_memo(key, mac, {"on": on, "bri": state.get("bri", 128), "seg": [{k: v for k, v in s.items() if k not in ("len", "lc", "i")} for s in segs], **({"pl": state["pl"]} if on and (state.get("pl") or 0) > 0 else {})})
+    body = {"on": True, **({"bri": max(1, min(255, int(eq["bri"])))} if eq.get("bri") else {}), **tt}
+    if eq["faire"] in ("couleur", "effet"):
+        look = {k: v for k, v in eq["vue"].items() if k in LEDS_VUE and k != "bri"}
+        if look.get("fx", 0) >= si["info"].get("fxcount", 0):
+            raise LedsError("effet inconnu de la lampe " + (lamp.get("nom") or ip))
+        flux_stop(ip)
+        if (state.get("pl") or 0) > 0:
+            body["playlist"] = {}  # sinon la playlist reprendrait la main
+        body["seg"] = [{"id": s["id"], "on": True, "frz": False, **look} for s in cible]
+    lamp_json(ip, "/json/state", body)
+
+
+def run_equipe(h, tries, pause):
+    name, missing = "Lampes au choix", []
+    try:
+        L = h.get("lampes")
+        if h["action"] != "choix":
+            g = next((g for g in shared_read("equipes") if isinstance(g, dict) and "eq:" + str(g.get("id")) == h["action"]), None)
+            if not g:
+                raise ValueError("groupe supprimé")
+            name, L = g["nom"], g["lampes"]
+        else:
+            name = ", ".join(str(o.get("nom") or o["ip"]) for o in L)[:80] or name
+        jobs = [(o, o["ip"]) for o in L if private_ip(o["ip"])]  # sans les lampes virtuelles
+        if not jobs:
+            raise ValueError("aucune lampe trouvée")
+
+        def one(job):
+            o, ip = job
+            try:
+                if o.get("mac") and (probe(ip, 5) or {}).get("mac") != o["mac"]:
+                    return job
+                eq_joue(h, o, ip)
+            except LedsError as e:
+                missing.append(str(e))
+            except (OSError, http.client.HTTPException):
+                return job
+
+        with cf.ThreadPoolExecutor(16) as pool:  # toutes en même temps
+            for n in range(tries):
+                if n:
+                    time.sleep(pause)
+                jobs = [j for j in pool.map(one, jobs) if j]
+                if jobs and any(o.get("mac") for o, _ in jobs):  # adresse changée par la box
+                    found = scan_all()
+                    moved = [(o, found[o["mac"]]) for o, ip in jobs if found.get(o.get("mac"), ip) != ip]
+                    rest = [j for j in jobs if found.get(j[0].get("mac"), j[1]) == j[1]]
+                    jobs = rest + [j for j in pool.map(one, moved) if j]
+                if not jobs:
+                    break
+        missing += [o.get("nom") or ip for o, ip in jobs]
+    except (OSError, KeyError, TypeError, ValueError, AttributeError) as e:
+        missing.append(str(e) or "réglage illisible")
+    note("Fin de « " + name + " »" if h.get("_fin") else name, missing)
+
+
 def run_end(h, tries=3, pause=20):
     """Fin d'un créneau : éteint ses lampes, ou arrête seulement le GIF."""
     action, name, missing = str(h.get("action")), "créneau", []
@@ -1097,6 +1190,8 @@ def run_event(h, tries=3, pause=20):
     """Exécute une programmation. Une lampe absente est réessayée."""
     if str(h.get("action")).startswith("led:"):
         return run_leds(h, tries, pause)
+    if h.get("action") == "choix" or str(h.get("action")).startswith("eq:"):
+        return run_equipe(h, tries, pause)
     if h.get("_fin"):
         return run_end(h, tries, pause)
     if str(h.get("action")).startswith("gif:"):
