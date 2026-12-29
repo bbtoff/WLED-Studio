@@ -14,7 +14,13 @@ class Lamp:
         if d.get("psave"):
             s.presets[str(d["psave"])]={"n":d["n"],"on":s.on,"seg":s.state()["seg"]+[{"stop":0}]*3}; s.info["fs"]["pmt"]+=1
             if "bootps" in d: s.info["leds"]["bootps"]=d["bootps"]
-        elif isinstance(g, dict) and g.get("id",0)>0: s.extra=[] if g.get("stop")==0 else [{**(getattr(s,"extra",[]) or [{}])[0],**g}]
+        elif True:
+            L=d.get("seg") or []
+            for q in L if isinstance(L, list) else [L]:
+                if q.get("id",0)>0:
+                    E={x["id"]:x for x in getattr(s,"extra",[])}; old=E.pop(q["id"],{})
+                    if q.get("stop")!=0 and (old or q.get("stop")): E[q["id"]]={**old,**q}
+                    s.extra=[E[k] for k in sorted(E)]
         s.push()
     def push(s):
         for c in list(s.ws):

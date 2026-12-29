@@ -19,7 +19,7 @@
 | [Simulateur](#simulateur-de-panneaux) | Essayer une disposition de panneaux avant de les poser |
 | [Montage](#montage-guidé) | Décrire rubans et panneaux, puis vérifier avec des tests sur la lampe |
 | [Scène](#scène) | Voir toute la pièce avec la lumière réelle de chaque lampe |
-| [Contrôle](#contrôle) | Effets, couleurs, segments, préréglages, playlists, minuterie |
+| [Contrôle](#contrôle) | Effets, couleurs, segments, groupes de LED, préréglages, playlists, minuterie |
 | [Synchro](#synchro) | Faire suivre plusieurs lampes |
 | [Studio GIF](#studio-gif) | Animations, images, vidéos, textes, dessins et streaming |
 | [Planning](#planning) | Programmer la semaine à la souris |
@@ -70,9 +70,12 @@ Pas de matériel sous la main ? Créez un ruban (jusqu'à 1500 LED) ou une matri
 - **Effets** : tous ceux de WLED en vignettes animées, avec vos couleurs. Recherche, favoris, filtres son, palette et 2D.
 - **Couleurs** : trois couleurs par segment, blancs, températures, palettes de WLED et création de palettes.
 - **Segments** : découpage à la souris, miroir, opacité, modes de mélange. « Enregistrer dans la lampe » les fait revenir au démarrage.
+- **Groupes de LED** : choisissez les LED que vous voulez, une par une, par zones ou par numéros, même si elles ne se touchent pas. Le groupe reçoit sa couleur ou son effet par-dessus celui de la lampe, et peut être programmé.
 - **Préréglages et playlists** : créés, modifiés et lancés depuis la page, stockés dans la lampe.
 - **Minuterie et transitions** : baisse progressive pour s'endormir, style de passage entre deux effets.
 - **Appareil** : signal Wi-Fi, consommation estimée, mémoire, version, accès aux pages de configuration de WLED.
+
+![Choix des LED d'un groupe](docs/groupes.jpg)
 
 Pour toutes les lampes à la fois :
 
@@ -103,9 +106,9 @@ Pour toutes les lampes à la fois :
 
 ![Planning](docs/planning.jpg)
 
-- Glissez une ambiance ou un GIF sur la semaine, déplacez-le, étirez-le.
+- Glissez une ambiance, un groupe de LED ou un GIF sur la semaine, déplacez-le, étirez-le.
 - Heure fixe, lever ou coucher du soleil, plusieurs jours à la fois.
-- À la fin d'un créneau : lampes éteintes ou, pour un GIF, retour à l'effet précédent.
+- À la fin d'un créneau : lampes éteintes ou, pour un GIF ou un groupe de LED, retour à l'effet précédent.
 - Exécuté par le serveur, page fermée.
 
 ## Home Assistant
@@ -113,6 +116,7 @@ Pour toutes les lampes à la fois :
 ![Home Assistant](docs/home-assistant.jpg)
 
 - Cochez l'heure, une température ou tout autre capteur : le texte s'affiche dans le segment choisi et reste à jour, page fermée.
+- Pendant un redémarrage de Home Assistant, l'heure continue et la dernière valeur reste affichée 15 minutes ; elle devient ensuite « -- », puis revient seule.
 - Le jeton reste sur votre serveur et n'est jamais renvoyé à la page.
 
 Pour relier Home Assistant :
@@ -184,6 +188,7 @@ La page est alors sur le port 8080.
 - Les noms fournis par la lampe (effets, palettes) restent ceux de WLED, en anglais.
 - Le texte défilant de WLED n'affiche ni les accents ni le signe °.
 - WLED range ce texte dans le nom du segment : renommer le segment remplace donc le texte.
+- Un groupe de LED est découpé en segments, dont le nombre est limité par la lampe (32 en général) : des LED très dispersées peuvent demander plusieurs groupes. Un effet se joue dans chaque morceau séparément.
 
 ## Développer
 
@@ -198,6 +203,7 @@ docs/       images et vidéo de présentation
 python tests/test_flux.py app              # streaming par le serveur
 python tests/test_gif_planning.py app      # recherche de GIF et planning (Internet requis)
 python tests/test_home_assistant.py app    # infos Home Assistant
+python tests/test_groupes.py app           # groupes de LED programmés
 python outils/construire.py                # refait wled-studio-install.sh
 ```
 

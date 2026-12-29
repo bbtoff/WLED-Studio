@@ -200,7 +200,7 @@ class Direct:
                     image = now
 
 
-SHARED = {"layout": dict, "fav": list, "ambiances": list, "bg": str, "horaires": list, "lieu": dict, "infos": list}
+SHARED = {"layout": dict, "fav": list, "ambiances": list, "bg": str, "horaires": list, "lieu": dict, "infos": list, "groupes": list}
 shared_lock = threading.Lock()
 
 
@@ -751,6 +751,92 @@ def run_gif(h):
     note(name, missing)
 
 
+# ───────── Groupes de LED : des morceaux posés par-dessus les segments de la lampe (même logique que la page) ─────────
+LEDS_FILE, leds_lock = os.path.join(DATA, "leds.json"), threading.Lock()  # lampes éteintes avant l'affichage d'un groupe
+LEDS_VUE = {"fx", "pal", "col", "bri", "sx", "ix", "c1", "c2", "c3", "o1", "o2", "o3", "si", "cct", "rev", "mi", "rY", "mY", "m12"}
+
+
+class LedsError(Exception):
+    pass
+
+
+def leds_etat(ip, g):
+    si = lamp_json(ip, "/json/si")
+    segs = si["state"].get("seg", [])
+    mine = [s for s in segs if s.get("n") in ("▪" + g["seg"], "▫" + g["seg"])]
+    return si, [s for s in segs if s not in mine], mine
+
+
+def leds_montre(ip, g, led, fade):
+    """Affiche le groupe. Une lampe éteinte ne s'allume que pour lui."""
+    si, others, mine = leds_etat(ip, g)
+    info, state = si["info"]["leds"], si["state"]
+    w, h = (info.get("matrix") or {}).get("w") or info["count"], (info.get("matrix") or {}).get("h") or 1
+    if [w, h] != list(g["dim"]):
+        raise LedsError("la taille de la lampe a changé")
+    base = 1 + max([s["id"] for s in others], default=-1)
+    new = {"on": True, "frz": False, "sel": False, "of": 0, "rev": False, "mi": False, "bm": 0, "set": 0, "bri": 255, **({"rY": False, "mY": False, "tp": False, "m12": 0} if h > 1 else {})}
+    segs, off = [], not state.get("on")
+    if led.get("seul") or off or any(s["n"][0] == "▫" for s in mine):
+        segs.append({"start": 0, "stop": w, "grp": 1, "spc": 0, **({"startY": 0, "stopY": h} if h > 1 else {}), **new, "fx": 0, "pal": 0, "col": [[0, 0, 0]] * 3, "n": "▫" + g["seg"]})
+    look = {k: v for k, v in (led.get("vue") or {}).items() if k in LEDS_VUE}
+    segs += [{**m, **new, **look, "n": "▪" + g["seg"]} for m in g["morceaux"]]
+    if base + len(segs) > (info.get("maxseg") or 32):
+        raise LedsError("plus assez de segments libres")
+    segs = [{"id": base + i, **s} for i, s in enumerate(segs)]
+    segs += [{"id": s["id"], "stop": 0} for s in mine if not base <= s["id"] < base + len(segs)]
+    flux_stop(ip)
+    if not mine:
+        with leds_lock:
+            before = json_file(LEDS_FILE)
+            before.pop(g["id"], None)
+            private_write(LEDS_FILE, {**before, **({g["id"]: 1} if off else {})})
+    lamp_json(ip, "/json/state", {"on": True, "seg": segs, "udpn": {"nn": True}, **({} if fade is None else {"tt": int(fade * 10)})})
+
+
+def leds_retire(ip, g, all_off, fade):
+    """Rend ses LED à la lampe, qui s'éteint si elle l'était avant."""
+    _, others, mine = leds_etat(ip, g)
+    if not mine:
+        return  # retiré entre-temps, par une ambiance ou à la main
+    with leds_lock:
+        before = json_file(LEDS_FILE)
+        off = before.pop(g["id"], None) or all_off or not others
+        private_write(LEDS_FILE, before)
+    tt = {} if fade is None else {"tt": int(fade * 10)}
+    lamp_json(ip, "/json/state", {**({"on": False} if off else {}), **({"seg": [{"id": s["id"], "stop": 0} for s in mine]} if others else {}), "udpn": {"nn": True}, **tt})
+
+
+def run_leds(h, tries, pause):
+    name, missing = "Groupe de LED", []
+    try:
+        g = next((g for g in shared_read("groupes") if isinstance(g, dict) and "led:" + str(g.get("id")) == h["action"]), None)
+        if not g:
+            raise ValueError("groupe supprimé")
+        name, ip = g["nom"], g["ip"]
+        for n in range(tries):
+            if n:
+                time.sleep(pause)
+            try:
+                if not private_ip(ip):
+                    raise ValueError("adresse")
+                if g.get("mac") and (probe(ip, 5) or {}).get("mac") != g["mac"]:  # adresse changée par la box
+                    ip = scan_all().get(g["mac"], ip)
+                    if (probe(ip, 5) or {}).get("mac") != g["mac"]:
+                        raise OSError("absente")
+                leds_retire(ip, g, h.get("apres") == "off", h.get("fondu")) if h.get("_fin") else leds_montre(ip, g, h.get("led") or {"vue": g.get("vue")}, h.get("fondu"))
+                missing = []
+                break
+            except LedsError as e:
+                missing = [str(e)]
+                break
+            except (OSError, http.client.HTTPException):
+                missing = [g.get("lampe") or ip]
+    except (OSError, KeyError, TypeError, ValueError, AttributeError) as e:
+        missing = [str(e) or "réglage illisible"]
+    note("Fin de « " + name + " »" if h.get("_fin") else name, missing)
+
+
 def run_end(h, tries=3, pause=20):
     """Fin d'un créneau : éteint ses lampes, ou arrête seulement le GIF."""
     action, name, missing = str(h.get("action")), "créneau", []
@@ -795,7 +881,8 @@ def run_end(h, tries=3, pause=20):
 # ───────── Home Assistant : des valeurs dans un texte défilant ─────────
 HA_FILE, HA_SEEN, TEXTE = os.path.join(DATA, "ha.json"), os.path.join(DATA, "ha-textes.json"), 122  # 122 : effet Scrolling Text
 HA_MARK = re.compile(r"\{([a-z_]+\.[a-z0-9_]+)(?:\.([a-z0-9_]+))?(?:\|(\d))?\}")
-ha_state, ha_lock = {"erreur": None, "textes": {}}, threading.Lock()
+HA_GARDE = 900  # secondes pendant lesquelles la dernière valeur reste affichée si Home Assistant redémarre
+ha_state, ha_lock = {"erreur": None, "textes": {}, "valeurs": {}}, threading.Lock()
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -864,20 +951,32 @@ def plain(s):  # la lampe n'affiche ni accents ni symboles
     return unicodedata.normalize("NFKD", s.replace("°", "").replace("’", "'").replace("œ", "oe")).encode("ascii", "ignore").decode()
 
 
-def ha_text(template, cache):
-    """Remplace {heure}, {capteur}, {capteur.attribut} ou {capteur|décimales} par sa valeur."""
+def ha_text(template, cache, patient=False):
+    """Remplace {heure}, {capteur}, {capteur.attribut} ou {capteur|décimales} par sa valeur.
+    patient : pendant un redémarrage de Home Assistant, garde un moment la dernière valeur connue."""
     def value(m):
         key, attr, dec = m.groups()
         if key not in cache:
             try:
+                if cache.get("panne"):  # une seule attente par passage
+                    raise cache["panne"]
                 cache[key] = ha_get("/api/states/" + key)
             except HaError as e:
                 if str(e) != "introuvable":
-                    raise
+                    if not patient:
+                        raise
+                    cache["panne"] = e
                 cache[key] = {}
         s = cache[key]
         v = (s.get("attributes") or {}).get(attr) if attr else s.get("state")
-        if v in (None, "unknown", "unavailable"):
+        old = ha_state["valeurs"].get((key, attr))
+        if v not in (None, "unknown", "unavailable"):
+            ha_state["valeurs"][key, attr] = v, time.monotonic()
+        elif patient and old and time.monotonic() - old[1] < HA_GARDE:
+            v = old[0]
+        elif cache.get("panne") and not old:  # rien à montrer : le texte affiché reste en place
+            raise cache["panne"]
+        else:
             return "--"
         try:
             n = float(v)
@@ -890,13 +989,16 @@ def ha_text(template, cache):
 
 
 def ha_ours(shown, o):
-    """Vrai si le texte affiché vient de ce modèle, avec d'autres valeurs. Sans mot fixe, seul l'historique compte."""
+    """Vrai si le texte affiché vient de ce modèle, avec d'autres valeurs, même anciennes : une lampe qui redémarre
+    reprend le texte de son préréglage. Un mot seul, sans rien de fixe autour, n'est reconnu que par l'historique."""
     parts = re.split(r"(\{heure\}|" + re.sub(r"\((?!\?)", "(?:", HA_MARK.pattern) + ")", o["texte"])
-    fixed = [plain(p) for p in parts[::2]]
-    if len(re.sub(r"[^A-Za-z]", "", "".join(fixed))) >= 3:
-        holes = [r"\d\d:\d\d" if p == "{heure}" else ".{1,40}" for p in parts[1::2]] + [""]
-        if re.fullmatch("".join(re.escape(f) + g for f, g in zip(fixed, holes)), shown):
-            return True
+    sure = lambda k: len(re.sub(r"[^A-Za-z]", "", "".join(plain(p) for p in parts[:k][::2]))) >= 3
+    form = lambda k, hole: "".join((r"\d\d:\d\d" if p == "{heure}" else hole) if i % 2 else re.escape(plain(p)) for i, p in enumerate(parts[:k]))
+    n = len(parts)
+    if n > 1 and re.fullmatch(form(n, ".{1,40}" if sure(n) else r"(?:-?\d+(?:\.\d+)?|--)"), shown):
+        return True
+    if len(shown) >= 32 and any(sure(k) and re.fullmatch(form(k, ".{1,40}") + ".{0,40}", shown) for k in range(2, n)):
+        return True  # long texte coupé par la lampe
     return any(same_text(shown, x) for x in json_file(HA_SEEN).get(o["id"], []))
 
 
@@ -959,8 +1061,7 @@ def ha_update():
     with ha_lock:
         for o in todo:
             try:
-                text = ha_state["textes"][o["id"]] = ha_text(o["texte"], cache)
-                ha_state["erreur"] = None
+                text = ha_state["textes"][o["id"]] = ha_text(o["texte"], cache, True)
                 ip, state = ha_lamp(o)
                 seg = next((s for s in state.get("seg", []) if s.get("id") == o["seg"]), {})
                 shown = seg.get("n") or ""
@@ -968,11 +1069,11 @@ def ha_update():
                     if not ha_ours(text, o):
                         ha_seen(o["id"], text)
                     lamp_json(ip, "/json/state", {"seg": {"id": o["seg"], "n": text}})
-            except HaError as e:
-                ha_state["erreur"] = str(e)
-                return
+            except HaError:
+                continue  # les autres textes, comme l'heure, continuent
             except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
                 continue  # lampe absente : prochain passage
+        ha_state["erreur"] = str(cache["panne"]) if cache.get("panne") else None
 
 
 def ha_loop():
@@ -994,6 +1095,8 @@ def ha_entities():
 
 def run_event(h, tries=3, pause=20):
     """Exécute une programmation. Une lampe absente est réessayée."""
+    if str(h.get("action")).startswith("led:"):
+        return run_leds(h, tries, pause)
     if h.get("_fin"):
         return run_end(h, tries, pause)
     if str(h.get("action")).startswith("gif:"):
@@ -1301,6 +1404,7 @@ class H(BaseHTTPRequestHandler):
                 if os.path.exists(HA_FILE):
                     os.remove(HA_FILE)
                 ha_state["textes"].clear()
+                ha_state["valeurs"].clear()
             elif name.startswith("montrer/") and self.command == "POST":
                 ha_show(name[8:])
             else:

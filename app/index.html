@@ -49,7 +49,7 @@ fieldset{border:0;background:var(--s1);border-radius:var(--r);padding:16px;margi
 .patch{display:grid;grid-template-columns:minmax(210px,300px) minmax(60px,1fr) minmax(210px,300px);background:var(--s1);border-radius:var(--r);padding:14px}.ph{display:flex;justify-content:space-between;color:var(--mut);font-size:.85rem;padding:0 14px;margin-bottom:-8px}.patch svg{width:100%;height:100%}.patch path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9;animation:flow .7s linear infinite}@keyframes flow{to{stroke-dashoffset:-11}}.colm{display:grid;gap:10px;grid-auto-rows:1fr}.node{background:var(--s2);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;border-right:3px solid var(--lc)}.node.r{border-right:0;grid-template-columns:1fr}.node.mute{border-color:var(--s3)}.node.mute .dots{opacity:.55}.node b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dots{grid-column:1/-1;display:flex;gap:3px}.dots button{flex:1;max-width:30px;height:28px;padding:0;border:0;border-radius:5px;background:var(--s3);color:var(--mut);font-size:.78rem}.dots button[aria-pressed=true]{background:var(--ink);color:#141312;font-weight:700}
 .studio{display:grid;grid-template-columns:300px minmax(0,1fr) 290px;gap:20px;align-items:start}.mid{position:sticky;top:14px}.pv{display:block;width:100%;height:min(62vh,560px);border-radius:var(--r);background:#000;touch-action:none}.drop{display:grid;gap:4px;padding:26px 16px;border:1.5px dashed var(--mut);border-radius:var(--r);background:var(--s1);text-align:center}.drop span{color:var(--mut);font-size:.86rem;overflow-wrap:anywhere}.drop b{overflow-wrap:anywhere}.drop.over{background:var(--s3)}.cin{display:inline-flex;align-items:center;gap:7px;font-size:.88rem}input[type=color]{width:38px;height:34px;padding:2px;border:1px solid var(--s3);border-radius:7px;background:var(--s1)}.frames{display:flex;gap:6px;overflow-x:auto;padding:3px}.frames button{flex:none;width:54px;height:54px;padding:3px;border-radius:7px;border:1px solid var(--s3);background:#000}.frames button[aria-pressed=true]{border-color:var(--ink)}.frames canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}summary{cursor:pointer;margin-bottom:10px}
 .gifout{display:flex;gap:12px;align-items:center}.gifout img{width:72px;min-height:12px;max-height:72px;object-fit:contain;image-rendering:pixelated;background:#000;border-radius:4px;flex:none}.note{background:var(--s2);border-radius:8px;padding:10px 12px;font-size:.9rem}.file{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--s3)}.file span{overflow-wrap:anywhere}.file .btn{justify-self:start}progress{width:100%;accent-color:var(--ink)}
-dialog{border:0;border-radius:14px;background:var(--s1);color:var(--ink);padding:0;width:min(560px,94vw);max-height:90vh}dialog::backdrop{background:#000a}dialog header,dialog footer{display:flex;align-items:center;gap:8px;padding:14px 18px}dialog header{justify-content:space-between}dialog footer{justify-content:flex-end;flex-wrap:wrap}.mbody{padding:4px 18px 10px;display:grid;gap:12px}.mbody form input{width:100%}.x{background:none;border:0;width:36px;height:36px;border-radius:8px}.x:hover{background:var(--s3)}dialog.wide{width:min(980px,96vw)}iframe{width:100%;height:68vh;border:0;border-radius:8px;background:#222}
+dialog{border:0;border-radius:14px;background:var(--s1);color:var(--ink);padding:0;width:min(560px,94vw);max-height:90vh}dialog::backdrop{background:#000a}dialog header,dialog footer{display:flex;align-items:center;gap:8px;padding:14px 18px}dialog header{justify-content:space-between}dialog footer{justify-content:flex-end;flex-wrap:wrap}.mbody{padding:4px 18px 10px;display:grid;gap:12px}.mbody form input{width:100%}.x{background:none;border:0;width:36px;height:36px;border-radius:8px}.x:hover{background:var(--s3)}dialog.wide{width:min(980px,96vw)}dialog.large{width:min(760px,96vw)}.ledwrap{display:grid;justify-items:center}.ledpick{display:block;width:min(100%,56vh);touch-action:none;cursor:crosshair;border-radius:6px;background:#000}.ledpick.fil{width:100%}.ledg{display:grid;grid-template-columns:56px minmax(140px,1fr) auto;gap:14px;align-items:center;background:var(--s1);border-radius:var(--r);padding:12px 14px}.ledg canvas{width:56px;max-height:56px;min-height:8px;object-fit:contain;image-rendering:pixelated;border-radius:4px}.ledg>div:nth-child(2){display:grid;gap:2px}.ledg strong{overflow-wrap:anywhere}@media(max-width:900px){.ledg{grid-template-columns:56px minmax(0,1fr)}.ledg .row{grid-column:1/-1;flex-wrap:wrap}}iframe{width:100%;height:68vh;border:0;border-radius:8px;background:#222}
 #toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:9;max-width:min(420px,90vw)}.toast{background:var(--ink);color:#141312;padding:10px 16px;border-radius:9px;transition:opacity .3s}.toast.err{background:var(--err)}.toast.out{opacity:0}
 @media(max-width:1180px){.studio{grid-template-columns:280px minmax(0,1fr)}.outp{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}.coltab{grid-template-columns:276px minmax(0,1fr)}}
 @media(max-width:900px){body{display:block;padding-bottom:64px}#side{position:static;height:auto}#lamps{flex-direction:row;overflow-x:auto;padding:0 16px 12px}.lamp{flex:0 0 220px}#scan{grid-template-columns:1fr auto;align-items:center;padding:8px 16px}#scan canvas{grid-column:1/-1}#nav{position:fixed;left:0;right:0;bottom:0;background:var(--s1);z-index:5;padding:6px;justify-content:space-around}#nav button{padding:12px 10px;font-size:.88rem}#main{padding:14px 16px 32px}.sceneg,.fxtab,.studio,.coltab{grid-template-columns:minmax(0,1fr)}.params{position:static;max-height:none;order:-1}.params .pals{max-height:170px}.mid{position:static;order:-1}.pv{height:44vh}.fxgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.patch{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);padding:8px}.dots{flex-wrap:wrap}.dots button{flex:0 0 22%;max-width:none}.node{padding:8px}#toasts{bottom:calc(76px + env(safe-area-inset-bottom))}body{padding:0 env(safe-area-inset-right) calc(64px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}#nav{padding-bottom:calc(6px + env(safe-area-inset-bottom));justify-content:space-around;overflow-x:auto}#nav button{padding:12px 8px;font-size:.84rem;white-space:nowrap}body:not(.home) #tout>:not(.onoff),body:not(.home) .lamp .fader,body:not(.home) .lamp small{display:none}body:not(.home) .lamp{flex-basis:180px}.home #main{display:none}.home #tout{display:contents}.home #side{gap:12px;padding-bottom:20px;min-height:calc(100dvh - 64px)}.home #side>:not(header):not(#lamps),.home #tout>*{margin:0 16px}.home #group,.home #scan{padding-left:0;padding-right:0}.home #side header{order:0;padding-bottom:0}.home #tout>h3{order:1}.home .vigs{order:2}.home .vigs>p{display:block;grid-column:1/-1;margin:0}.home .onoff{order:3}.home #lamps{order:4;flex-direction:column;overflow:visible;padding:0 16px;flex:none}.home .lamp{flex:none}.home .lamp canvas{height:28px;border-radius:5px}.home #group{order:5}.home #tout>.fader{order:6}.home #tout>.row{order:7}.home #tout>.onoff{order:3}.home #tout>.acts{order:8}.home #scan{order:9}.home .vigs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.home .vigs button{padding:8px;font-size:1rem;font-weight:600}.home .vues{height:64px}.home .onoff .btn{padding:13px;font-size:1rem}.home #tout .btn{min-height:44px}}
@@ -146,6 +146,51 @@ const Shared = {
 const emit = (n, d) => bus.dispatchEvent(new CustomEvent(n, { detail: d }));
 const on = (n, f) => bus.addEventListener(n, e => f(e.detail));
 const EN = {
+  "Avec WLED 16, un groupe réglé sous 100 % de luminosité laisse voir l’effet placé dessous. Dans le planning, « Éteindre les autres LED » l’évite.": "With WLED 16, a group set below 100 % brightness lets the effect underneath show through. In the planner, “Turn off the other LEDs” prevents this.",
+  "Groupes de LED": "LED groups",
+  "Nouveau groupe de LED": "New LED group",
+  "Modifier le groupe de LED": "Edit LED group",
+  "Régler": "Adjust",
+  "Aucun groupe sur cette lampe. Créez-en un, puis choisissez ses LED une par une ou par zones.": "No group on this lamp. Create one, then pick its LEDs one by one or by area.",
+  "Un groupe affiché devient un bouton au-dessus des onglets : Effets et Couleurs agissent alors sur toutes ses LED.": "A group on display becomes a button above the tabs: Effects and Colors then act on all its LEDs.",
+  "Une playlist tourne sur cette lampe : elle remplacera le groupe à sa prochaine étape.": "A playlist is running on this lamp: it will replace the group at its next step.",
+  "La taille de la lampe a changé : modifiez ce groupe pour rechoisir ses LED.": "The lamp’s size has changed: edit this group to pick its LEDs again.",
+  "La lampe n’a plus assez de segments libres pour ce groupe. Retirez un autre groupe ou un segment.": "The lamp does not have enough free segments for this group. Remove another group or a segment.",
+  "Ce groupe est utilisé dans le planning : ses créneaux seront supprimés avec lui.": "This group is used in the planner: its slots will be deleted with it.",
+  "Les autres LED ne changent pas.": "The other LEDs do not change.",
+  "Choix des LED. Flèches pour se déplacer, Espace pour choisir.": "LED picker. Arrow keys to move, Space to pick.",
+  "Numéros des LED": "LED numbers",
+  "Aucune LED choisie.": "No LED picked.",
+  "Donnez un nom à ce groupe.": "Give this group a name.",
+  "Choisissez au moins une LED.": "Pick at least one LED.",
+  "Un groupe porte déjà ce nom sur cette lampe.": "A group on this lamp already has this name.",
+  "Ces LED sont trop dispersées pour cette lampe. Regroupez-les, ou faites plusieurs groupes.": "These LEDs are too scattered for this lamp. Bring them together, or make several groups.",
+  "Yeux, étagère du haut, bordure…": "Eyes, top shelf, border…",
+  "Une par une": "One by one",
+  "Par zones": "By area",
+  "Aucune": "None",
+  "Une sur deux": "Every other one",
+  "Montrer mon choix sur la lampe": "Show my selection on the lamp",
+  "Vos LED s’allument en blanc, les autres s’éteignent. La lampe reprend son effet quand vous fermez.": "Your LEDs light up white, the others go dark. The lamp goes back to its effect when you close.",
+  "Aspect": "Look",
+  "Une couleur": "One color",
+  "Un effet": "An effect",
+  "Éteintes": "Off",
+  "Éteindre les autres LED de la lampe": "Turn off the lamp’s other LEDs",
+  "Si la lampe est éteinte à ce moment-là, seules ces LED s’allument.": "If the lamp is off at that time, only these LEDs light up.",
+  "Groupe supprimé": "Deleted group",
+  "groupe supprimé": "deleted group",
+  "la taille de la lampe a changé": "the lamp’s size has changed",
+  "plus assez de segments libres": "not enough free segments",
+  "Rendre ces LED à l’effet de la lampe": "Give these LEDs back to the lamp’s effect",
+  "Éteindre toute la lampe": "Turn the whole lamp off",
+  "Aucun. Dans Contrôle, ouvrez l’onglet « Groupes de LED ».": "None. In Control, open the “LED groups” tab.",
+  "Comment piloter seulement certaines LED ?": "How do I control only some LEDs?",
+  "Créez un groupe et dessinez ses LED : une par une, par zones, ou en tapant leurs numéros. Elles n’ont pas besoin de se toucher.": "Create a group and draw its LEDs: one by one, by area, or by typing their numbers. They do not have to touch.",
+  "« Afficher » pose le groupe par-dessus l’effet en cours. « Retirer » rend ces LED à la lampe.": "“Show” places the group on top of the current effect. “Remove” gives those LEDs back to the lamp.",
+  "« Programmer » l’ajoute au planning, avec sa couleur ou son effet. Une ambiance enregistrée retient aussi les groupes affichés.": "“Schedule” adds it to the planner, with its color or effect. A saved scene also remembers the groups on display.",
+  "WLED découpe le groupe en segments rectangulaires, en nombre limité. Un effet se joue dans chaque morceau séparément.": "WLED splits the group into rectangular segments, and their number is limited. An effect plays in each piece separately.",
+  "Glissez une ambiance, un groupe de LED ou un GIF depuis la palette sur un jour. Vous pouvez aussi cliquer sur une heure vide.": "Drag a scene, an LED group or a GIF from the palette onto a day. You can also click on an empty time.",
   "Réglage gardé sur cet appareil : le serveur ne l’a pas enregistré. Nouvel essai automatique.": "Setting kept on this device: the server did not save it. It will retry automatically.",
   "Vitesse": "Speed",
   "Intensité": "Intensity",
@@ -1267,6 +1312,14 @@ const EN = {
   "écriture impossible": "cannot write"
 };
 const EN_MOTIFS = [
+  ["{d} LED en {d} morceau", "{1} LEDs in {2} piece"],
+  ["{d} LED en {d} morceaux", "{1} LEDs in {2} pieces"],
+  ["{d} LED en {d} morceau. La lampe a {d} segments libres.", "{1} LEDs in {2} piece. The lamp has {3} free segments."],
+  ["{d} LED en {d} morceaux. La lampe a {d} segments libres.", "{1} LEDs in {2} pieces. The lamp has {3} free segments."],
+  ["{d} LED en {d} morceaux : trop dispersées, la lampe n’a que {d} segments libres.", "{1} LEDs in {2} pieces: too scattered, the lamp only has {3} free segments."],
+  ["Numéros attendus de 0 à {d}, par exemple : 0-12, 20, 35-40.", "Numbers expected from 0 to {1}, for example: 0-12, 20, 35-40."],
+  ["LED {d}, colonne {d}, ligne {d}", "LED {1}, column {2}, row {3}"],
+  ["Groupe « {} » ({})", "Group “{1}” ({2})"],
   ["Option {d}", "Option {1}"],
   ["Couleur {d}", "Color {1}"],
   ["Couleur #{}", "Color #{1}"],
@@ -2316,7 +2369,8 @@ const AIDE = {
   time: ['Minuterie, transitions, horaires', ['La minuterie amène la lampe vers une luminosité choisie au bout d’un temps donné : idéal pour s’endormir.', 'La transition est le temps que prend tout changement de couleur ou d’effet. À 0, il est immédiat.', 'Les horaires (tous les jours à 19 h, au coucher du soleil) sont gérés par la lampe et lancent un préréglage.']],
   dev: ['Informations et configuration', ['Un signal Wi-Fi sous 40 % explique souvent les saccades et les pertes de connexion.', 'La consommation est une estimation de WLED, pas une mesure.', 'Les boutons ouvrent les pages de configuration de la lampe. Une erreur dans « LED et matériel » ou « Wi-Fi » peut la rendre injoignable : notez les valeurs avant de changer.']],
   info: ['Comment afficher une info de la maison ?', ['Connectez Home Assistant une fois, avec son adresse et un jeton d’accès.', 'Dans Contrôle, choisissez un segment, puis « Afficher des infos » : cochez celles que vous voulez. Vous pouvez aussi créer un texte ici.', 'WLED range le texte dans le nom du segment : renommer ce segment remplace donc le texte.', 'Le serveur relit les valeurs toutes les 30 secondes et corrige le texte s’il a changé. Il ne touche qu’aux textes qu’il a écrits lui-même.', 'Réglez la vitesse et les couleurs dans Contrôle. Pour revoir ce texte plus tard, enregistrez une ambiance et placez-la dans le planning.']],
-  plan: ['Comment programmer mes lampes ?', ['Glissez une ambiance ou un GIF depuis la palette sur un jour. Vous pouvez aussi cliquer sur une heure vide.', 'Faites glisser un créneau pour changer son heure, et son bord bas pour changer sa durée. Avec le clavier : flèches haut et bas.', 'Cliquez sur un créneau pour choisir les jours, le soleil comme repère, ou ce qui se passe à la fin. Un créneau présent sur plusieurs jours se déplace partout à la fois.', 'Votre serveur exécute le planning, même quand cette page est fermée.']],
+  grp: ['Comment piloter seulement certaines LED ?', ['Créez un groupe et dessinez ses LED : une par une, par zones, ou en tapant leurs numéros. Elles n’ont pas besoin de se toucher.', '« Afficher » pose le groupe par-dessus l’effet en cours. « Retirer » rend ces LED à la lampe.', '« Programmer » l’ajoute au planning, avec sa couleur ou son effet. Une ambiance enregistrée retient aussi les groupes affichés.', 'WLED découpe le groupe en segments rectangulaires, en nombre limité. Un effet se joue dans chaque morceau séparément.', 'Avec WLED 16, un groupe réglé sous 100 % de luminosité laisse voir l’effet placé dessous. Dans le planning, « Éteindre les autres LED » l’évite.']],
+  plan: ['Comment programmer mes lampes ?', ['Glissez une ambiance, un groupe de LED ou un GIF depuis la palette sur un jour. Vous pouvez aussi cliquer sur une heure vide.', 'Faites glisser un créneau pour changer son heure, et son bord bas pour changer sa durée. Avec le clavier : flèches haut et bas.', 'Cliquez sur un créneau pour choisir les jours, le soleil comme repère, ou ce qui se passe à la fin. Un créneau présent sur plusieurs jours se déplace partout à la fois.', 'Votre serveur exécute le planning, même quand cette page est fermée.']],
   studio: ['GIF ou streaming : que choisir ?', ['Choisissez une source à gauche : un effet, une image, une vidéo, un texte ou votre dessin.', 'L’aperçu montre le résultat à la taille exacte de la lampe.', '« Jouer sur la lampe » fabrique le GIF et l’enregistre dans la lampe, qui le joue ensuite toute seule. S’il est trop gros, il est envoyé en streaming.', '« Diffuser en direct » envoie les images depuis cette page, qui doit rester ouverte.', '« Diffuser depuis le serveur » confie la boucle au conteneur : vous pouvez fermer la page. Un effet y tourne en boucle sur la durée choisie dans Format.']]
 };
 const TIPS = {
@@ -2394,7 +2448,7 @@ function adapt(p, o) {
   if (p.seg) { const s = structuredClone(Array.isArray(p.seg) ? p.seg[0] : p.seg); for (const k of GEO) delete s[k]; if (s.fx >= o.effects.length) delete s.fx; if (s.pal != null && !o.palettes[s.pal] && !o.customPals[s.pal]) delete s.pal; if (Object.keys(s).length) r.seg = s; }
   return Object.keys(r).length ? r : null;
 }
-const segCmd = (p, opt) => { const s = cur()?.seg; if (s) cmd({ seg: { id: s.id, ...p } }, opt); };
+const segCmd = (p, opt) => { const l = cur(), s = l?.seg; if (!s) return; const g = !['start', 'stop', 'startY', 'stopY', 'grp', 'spc', 'n'].some(k => k in p) && Leds.dugroupe(l, s); cmd({ seg: g ? Leds.morceaux(l, g).map(q => ({ id: q.id, ...p })) : { id: s.id, ...p } }, opt); }; // un groupe de LED : tous ses morceaux
 function choose(ip) { ui.cur = ip; store.set('cur', ip); const l = cur(); if (l) l.curSeg = l.state?.mainseg ?? 0; if (ui.view === 'scene' || ui.view === 'ctl') render(); $$('.lamp').forEach(e => e.classList.toggle('sel', e.dataset.ip === ip)); updateLive(); }
 /* L'aperçu réel n'est demandé qu'aux lampes réellement affichées, pour ne pas charger les ESP */
 function updateLive() { for (const l of lamps.values()) l.live(!document.hidden && ui.mode === 'real' && l.online && !l.streaming && (ui.view === 'scene' || ui.view === 'home' || ui.view === 'ctl' && l.ip === ui.cur)); }
@@ -2477,12 +2531,14 @@ const Boucles = {
   of(action) { return String(action).startsWith('gif:') ? this.list.find(b => 'gif:' + b.id === action) : null; },
   async act(b, method) { try { this.list = await Flux.api('/' + b.id, { method }, 30000, '/api/boucles'); if (method === 'POST') setTimeout(() => Flux.pull(), 1500); return true; } catch (e) { toast(`« ${b.nom} » : ${e.message}.`, 'err'); } }
 };
-const schedName = o => o.action === 'off' ? 'Tout éteindre' : o.action === 'on' ? 'Tout allumer' : String(o.action).startsWith('gif:') ? Boucles.of(o.action)?.nom ?? 'GIF supprimé' : ambiances.find(a => a.id === o.action)?.nom ?? 'Ambiance supprimée';
+const isLed = a => String(a).startsWith('led:');
+const schedName = o => o.action === 'off' ? 'Tout éteindre' : o.action === 'on' ? 'Tout allumer' : String(o.action).startsWith('gif:') ? Boucles.of(o.action)?.nom ?? 'GIF supprimé' : isLed(o.action) ? groupes.find(g => 'led:' + g.id === o.action)?.nom ?? 'Groupe supprimé' : ambiances.find(a => a.id === o.action)?.nom ?? 'Ambiance supprimée';
 const schedDays = o => o.jours.length === 7 ? 'tous les jours' : o.jours.length === 5 && !o.jours.includes(5) && !o.jours.includes(6) ? 'du lundi au vendredi' : o.jours.length === 2 && o.jours.includes(5) && o.jours.includes(6) ? 'le week-end' : [...o.jours].sort().map(i => JOURS[i]).join(', ');
 const schedWhen = o => o.quand === 'heure' ? 'à ' + o.heure : (o.decal ? Math.abs(o.decal) + ' min ' + (o.decal < 0 ? 'avant' : 'après') + ' le ' : 'au ') + (o.quand === 'lever' ? 'lever' : 'coucher') + ' du soleil';
 async function schedEdit(fn) { if (Shared.on) await Shared.pull().catch(() => { }); fn(); Shared.set('horaires', horaires = [...horaires]); clearTimeout(Shared.t); await Shared.push(); }
 const dayTxt = t => { const d = new Date(t * 1000), n = new Date(), k = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(n).setHours(0, 0, 0, 0)) / 864e5); return (k === 0 ? 'aujourd’hui' : k === 1 ? 'demain' : k === -1 ? 'hier' : d.toLocaleDateString('fr-FR', { weekday: 'long' })) + ' à ' + hm(d); };
 const toMin = s => { const [a, b] = String(s).split(':'); return a * 60 + +b; }, minTxt = m => { m = (m % 1440 + 1440) % 1440; return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, durTxt = m => !m ? 'Sans fin' : m < 60 ? m + ' min' : (m / 60 | 0) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+const ledPre = a => isLed(a) ? { led: { vue: Leds.vue(Leds.lampe(groupes.find(g => 'led:' + g.id === a) || {}), groupes.find(g => 'led:' + g.id === a) || { seg: '' }), seul: false }, apres: 'rendre' } : {}, ledPlan = () => groupes.filter(g => /^\d/.test(g.ip)); // pas les lampes virtuelles : le serveur ne les connaît pas
 const isShow = a => a !== 'on' && a !== 'off'; // une ambiance ou un GIF peut avoir une fin
 const Plan = { p: {}, H: 30, STEP: 15, drag: null };
 /* Heure de début affichée, en minutes. Le soleil bouge chaque jour : on montre l'heure d'aujourd'hui. */
@@ -2518,7 +2574,7 @@ function planView() {
     };
     const end = ev => {
       el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', end); el.removeEventListener('pointercancel', end); Plan.drag = null; if (!g) return; g.remove(); el._skip = true; setTimeout(() => el._skip = false, 50); if (!c || ev.type === 'pointercancel') return;
-      const o = planNew({ action, jours: [cols.indexOf(c)], heure: minTxt(m), ...(isShow(action) ? { duree: 120 } : {}) }); schedEdit(() => { horaires.push(o); }).then(draw); toast(`« ${name} » programmé ${JOURSL[o.jours[0]].toLowerCase()} à ${o.heure}. Cliquez sur le créneau pour ajouter des jours.`);
+      const o = planNew({ action, jours: [cols.indexOf(c)], heure: minTxt(m), ...(isShow(action) ? { duree: 120 } : {}), ...ledPre(action) }); schedEdit(() => { horaires.push(o); }).then(draw); toast(`« ${name} » programmé ${JOURSL[o.jours[0]].toLowerCase()} à ${o.heure}. Cliquez sur le créneau pour ajouter des jours.`);
     };
     el.addEventListener('pointermove', mv); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   };
@@ -2542,8 +2598,9 @@ function planView() {
     })); last = -1;
   };
   const palette = () => {
-    const chip = (action, name, pic, b) => { const el = h('button.pchip', { type: 'button', style: { '--pc': planHue({ action }) }, title: 'Glissez sur un jour, ou cliquez pour régler', onclick: () => { if (!el._skip) schedForm(null, { action, ...(isShow(action) ? { duree: 120 } : {}) }); } }, pic || h('i.pdot'), h('span', {}, name)); el.addEventListener('pointerdown', e => grabPal(e, action, name, el)); return b ? h('div.pgif', {}, el, h('button.x', { type: 'button', 'aria-label': 'Jouer ou supprimer ' + name, title: 'Jouer ou supprimer', onclick: () => loopDlg(b) }, '⋯')) : el; };
+    const chip = (action, name, pic, b) => { const el = h('button.pchip', { type: 'button', style: { '--pc': planHue({ action }) }, title: 'Glissez sur un jour, ou cliquez pour régler', onclick: () => { if (!el._skip) schedForm(null, { action, ...(isShow(action) ? { duree: 120 } : {}), ...ledPre(action) }); } }, pic || h('i.pdot'), h('span', {}, name)); el.addEventListener('pointerdown', e => grabPal(e, action, name, el)); return b ? h('div.pgif', {}, el, h('button.x', { type: 'button', 'aria-label': 'Jouer ou supprimer ' + name, title: 'Jouer ou supprimer', onclick: () => loopDlg(b) }, '⋯')) : el; };
     pal.replaceChildren(h('h3', {}, 'Lampes'), chip('on', 'Tout allumer'), chip('off', 'Tout éteindre'), h('h3', {}, 'Ambiances'), ...(ambiances.length ? ambiances.map(a => chip(a.id, a.nom)) : [h('p.dim', {}, 'Aucune. Réglez vos lampes, puis « Enregistrer » dans la colonne de gauche.')]),
+      h('h3', {}, 'Groupes de LED'), ...(ledPlan().length ? ledPlan().map(g => chip('led:' + g.id, g.nom, ledThumb(g))) : [h('p.dim', {}, 'Aucun. Dans Contrôle, ouvrez l’onglet « Groupes de LED ».')]),
       h('h3', {}, 'GIF gardés'), ...(Boucles.list.length ? Boucles.list.map(b => chip('gif:' + b.id, b.nom, loopThumb(b), b)) : [h('p.dim', {}, 'Aucun. Dans Studio GIF, choisissez une image, puis « Garder pour le planning ».')]), btn('Ouvrir le Studio GIF', () => go('studio'), 'sm'));
   };
   const loopDlg = b => { const d = modal(b.nom, [h('div.gifout', {}, loopThumb(b), h('p', {}, `${b.images} image${b.images > 1 ? 's' : ''}, ${(b.images * b.ms / 1000).toFixed(1).replace('.', virg())} s. Pour ${b.lampes.map(l => l.lampe || l.ip).join(', ')}.`)), h('p.dim', {}, horaires.some(o => o.action === 'gif:' + b.id) ? 'Ce GIF est utilisé dans le planning : ses créneaux seront supprimés avec lui.' : 'Ce GIF n’est pas utilisé dans le planning.')], [btn('Supprimer', () => { d.close(); Boucles.act(b, 'DELETE').then(ok => { if (ok) (horaires.some(o => o.action === 'gif:' + b.id) ? schedEdit(() => { horaires = horaires.filter(o => o.action !== 'gif:' + b.id); }) : Promise.resolve()).then(draw); }); }, 'danger'), btn('Jouer maintenant', () => { d.close(); Boucles.act(b, 'POST').then(ok => ok && toast(`Le serveur joue « ${b.nom} ».`)); }, 'main')]); };
@@ -2562,20 +2619,20 @@ function schedForm(old, preset) {
   const o = old ? structuredClone(old) : planNew(preset), L = { ...lieu }, back = () => ui.view === 'plan' ? Plan.draw?.() : go('plan');
   const time = h('label.field', {}, h('span', {}, 'Heure'), h('input', { type: 'time', value: o.heure, onchange: e => { if (e.target.value) o.heure = e.target.value; show(); } })), msg = h('small'), num = (label, get, set) => number(label, get, set, { min: '-180', max: '180', step: 'any' });
   const place = h('div.stack', {}, number('Décalage en minutes (négatif : avant)', () => o.decal, v => { o.decal = clamp(v | 0, -180, 180); show(); }, { min: '-180', max: '180' }), h('div.row', {}, num('Latitude', () => L.lat ?? '', v => L.lat = clamp(v, -89, 89)), num('Longitude', () => L.lon ?? '', v => L.lon = clamp(v, -180, 180))), msg, btn('Utiliser ma position', () => navigator.geolocation?.getCurrentPosition(p => { L.lat = +p.coords.latitude.toFixed(2); L.lon = +p.coords.longitude.toFixed(2); msg.textContent = 'Position trouvée, arrondie au kilomètre.'; syncAll(place); }, () => msg.textContent = 'Le navigateur n’a pas donné la position.'), 'sm'));
-  const fade = fadeSlider(() => o.fondu ?? 3, v => o.fondu = v), till = h('small'), after = h('div'), dur = select('Durée', [...new Set([0, 15, 30, 45, 60, 90, 120, 180, 240, 300, 360, 480, 600, 720, o.duree || 0])].sort((a, b) => a - b).map(m => [m, durTxt(m)]), () => o.duree || 0, v => { o.duree = +v; show(); });
+  const fade = fadeSlider(() => o.fondu ?? 3, v => o.fondu = v), till = h('small'), after = h('div'), look = h('div.stack'), dur = select('Durée', [...new Set([0, 15, 30, 45, 60, 90, 120, 180, 240, 300, 360, 480, 600, 720, o.duree || 0])].sort((a, b) => a - b).map(m => [m, durTxt(m)]), () => o.duree || 0, v => { o.duree = +v; show(); });
   const show = () => {
-    const s = isShow(o.action), gif = String(o.action).startsWith('gif:'); time.hidden = o.quand !== 'heure'; place.hidden = !time.hidden; dur.hidden = !s; till.hidden = after.hidden = !s || !o.duree; if (!gif) o.apres = 'off'; till.textContent = o.duree ? `Fin à ${minTxt(planStart(o) + o.duree)}` + (o.quand === 'heure' ? '.' : ' aujourd’hui, puis selon le soleil.') : '';
-    if (after._k !== gif) { after._k = gif; after.replaceChildren(gif ? select('À la fin', { off: 'Éteindre ces lampes', stop: 'Arrêter le GIF, la lampe reprend son effet' }, () => o.apres || 'off', v => { o.apres = v; show(); }) : h('small', {}, 'À la fin, les lampes de l’ambiance s’éteignent.')); syncAll(after); }
-    fade.hidden = s && !(o.duree && o.apres !== 'stop'); if (!place.hidden && L.lat == null) lampPlace().then(p => { if (p && L.lat == null) { Object.assign(L, p); msg.textContent = 'Position lue dans une de vos lampes.'; syncAll(place); } });
+    const s = isShow(o.action), led = isLed(o.action), gif = led ? 'led' : String(o.action).startsWith('gif:'); if (look._a !== o.action) { look._a = o.action; look.replaceChildren(...(led ? ledLook(o) : [])); look.hidden = !led; } time.hidden = o.quand !== 'heure'; place.hidden = !time.hidden; dur.hidden = !s; till.hidden = after.hidden = !s || !o.duree; if (!gif || led && o.apres !== 'off') o.apres = led ? 'rendre' : 'off'; till.textContent = o.duree ? `Fin à ${minTxt(planStart(o) + o.duree)}` + (o.quand === 'heure' ? '.' : ' aujourd’hui, puis selon le soleil.') : '';
+    if (after._k !== gif) { after._k = gif; after.replaceChildren(led ? select('À la fin', { rendre: 'Rendre ces LED à l’effet de la lampe', off: 'Éteindre toute la lampe' }, () => o.apres, v => { o.apres = v; show(); }) : gif ? select('À la fin', { off: 'Éteindre ces lampes', stop: 'Arrêter le GIF, la lampe reprend son effet' }, () => o.apres || 'off', v => { o.apres = v; show(); }) : h('small', {}, 'À la fin, les lampes de l’ambiance s’éteignent.')); syncAll(after); }
+    fade.hidden = s && !led && !(o.duree && o.apres !== 'stop'); if (!place.hidden && L.lat == null) lampPlace().then(p => { if (p && L.lat == null) { Object.assign(L, p); msg.textContent = 'Position lue dans une de vos lampes.'; syncAll(place); } });
   };
   const days = h('div.chips', {}, JOURS.map((n, i) => h('button', { type: 'button', 'aria-pressed': String(o.jours.includes(i)), onclick: e => { o.jours = o.jours.includes(i) ? o.jours.filter(x => x !== i) : [...o.jours, i]; e.currentTarget.setAttribute('aria-pressed', String(o.jours.includes(i))); } }, n)));
-  const acts = [...ambiances.map(a => [a.id, 'Ambiance « ' + a.nom + ' »']), ...Boucles.list.map(b => ['gif:' + b.id, 'GIF « ' + b.nom + ' »']), ['off', 'Tout éteindre'], ['on', 'Tout allumer']]; if (!acts.some(a => a[0] === o.action)) o.action = acts[0][0];
+  const acts = [...ambiances.map(a => [a.id, 'Ambiance « ' + a.nom + ' »']), ...ledPlan().map(g => ['led:' + g.id, `Groupe « ${g.nom} » (${Leds.lampe(g)?.name || g.lampe})`]), ...Boucles.list.map(b => ['gif:' + b.id, 'GIF « ' + b.nom + ' »']), ['off', 'Tout éteindre'], ['on', 'Tout allumer']]; if (!acts.some(a => a[0] === o.action)) o.action = acts[0][0];
   const ok = () => {
-    if (!o.jours.length) return toast('Choisissez au moins un jour.', 'err'); if (o.quand !== 'heure' && (L.lat == null || L.lon == null)) return toast('Indiquez la position pour calculer le soleil.', 'err'); if (!isShow(o.action)) delete o.duree;
+    if (!o.jours.length) return toast('Choisissez au moins un jour.', 'err'); if (o.quand !== 'heure' && (L.lat == null || L.lon == null)) return toast('Indiquez la position pour calculer le soleil.', 'err'); if (!isShow(o.action)) delete o.duree; if (!isLed(o.action)) delete o.led;
     d.close(); if (o.quand !== 'heure' && (L.lat !== lieu.lat || L.lon !== lieu.lon)) Shared.set('lieu', lieu = { lat: L.lat, lon: L.lon });
     schedEdit(() => { const i = horaires.findIndex(x => x.id === o.id); i < 0 ? horaires.push(o) : horaires[i] = o; }).then(back);
   };
-  const d = modal(old ? 'Modifier le créneau' : 'Nouveau créneau', h('div.stack', {}, old ? toggle('Actif', () => o.actif, v => o.actif = v) : null, select('Quoi', acts, () => o.action, v => { o.action = v; show(); }), select('Quand', { heure: 'À heure fixe', coucher: 'Au coucher du soleil', lever: 'Au lever du soleil' }, () => o.quand, v => { o.quand = v; show(); }), time, place, days, dur, till, after, fade), [old ? btn('Supprimer', () => { d.close(); schedEdit(() => { horaires = horaires.filter(x => x.id !== o.id); }).then(back); }, 'danger') : null, btn('Annuler', () => d.close()), btn('Enregistrer', ok, 'main')]); show();
+  const d = modal(old ? 'Modifier le créneau' : 'Nouveau créneau', h('div.stack', {}, old ? toggle('Actif', () => o.actif, v => o.actif = v) : null, select('Quoi', acts, () => o.action, v => { if (isLed(o.action) || isLed(v)) { delete o.led; delete o.apres; } o.action = v; show(); }), look, select('Quand', { heure: 'À heure fixe', coucher: 'Au coucher du soleil', lever: 'Au lever du soleil' }, () => o.quand, v => { o.quand = v; show(); }), time, place, days, dur, till, after, fade), [old ? btn('Supprimer', () => { d.close(); schedEdit(() => { horaires = horaires.filter(x => x.id !== o.id); }).then(back); }, 'danger') : null, btn('Annuler', () => d.close()), btn('Enregistrer', ok, 'main')]); show();
 }
 /* ───────── Infos de Home Assistant : le serveur lit les valeurs et tient à jour un texte défilant ───────── */
 let infos = store.get('infos', []); Shared.apply.infos = v => { infos = v; };
@@ -2733,8 +2790,131 @@ function sceneView() {
 }
 const modeSeg = () => h('div.row', {}, seg('Aperçu', { real: 'Réel', sim: 'Simulé' }, () => ui.mode, v => { ui.mode = v; store.set('mode', v); updateLive(); }), tip('Aperçu'));
 
+/* ───────── Groupes de LED ─────────
+   Un groupe est un choix libre de LED d'une lampe. WLED ne connaît que des segments rectangulaires : la page découpe
+   le groupe en morceaux, posés par-dessus les autres segments. Leur nom (▪ morceau, ▫ fond noir) permet de les retrouver,
+   ici comme sur le serveur, même après un redémarrage de la lampe. */
+let groupes = store.get('groupes', []); Shared.apply.groupes = v => { groupes = v; };
+const Leds = {
+  avant: new Map(), // lampes éteintes avant l'affichage d'un groupe
+  VUE: ['fx', 'pal', 'col', 'bri', 'sx', 'ix', 'c1', 'c2', 'c3', 'o1', 'o2', 'o3', 'si', 'cct'],
+  lampe: g => [...lamps.values()].find(l => l.info.mac === g.mac) || lamps.get(g.ip),
+  de: l => groupes.filter(g => g.mac ? g.mac === l.info.mac : g.ip === l.ip),
+  taille: (g, l) => g.dim[0] === l.w && g.dim[1] === l.h,
+  nb: g => g.plages.reduce((n, [a, b]) => n + b - a, 0),
+  marque(nom) { let s = ''; for (const c of nom) { if (new TextEncoder().encode(s + c).length > 24) break; s += c; } return s; }, // un nom trop long serait coupé par la lampe
+  a: (s, g) => s.n === '▪' + g.seg || s.n === '▫' + g.seg,
+  morceaux: (l, g) => l.segs.filter(s => s.n === '▪' + g.seg),
+  dugroupe(l, s) { return s?.n?.[0] === '▪' ? this.de(l).find(g => s.n === '▪' + g.seg) : null; },
+  plages(set) { const r = []; for (const i of [...set].sort((a, b) => a - b)) { const p = r[r.length - 1]; if (p && p[1] === i) p[1]++; else r.push([i, i + 1]); } return r; },
+  ensemble(plages) { const s = new Set(); for (const [a, b] of plages) for (let i = a; i < b; i++) s.add(i); return s; },
+  /* Découpe en aussi peu de segments que possible */
+  decoupe(set, w, hh) {
+    if (hh <= 1) {
+      const p = this.plages(set), g = p[0] ? p[0][1] - p[0][0] : 0, e = p[1] ? p[1][0] - p[0][1] : 0; // motif régulier : un seul segment suffit
+      if (p.length > 2 && (g === 1 || p.length > 12) && e < 256 && p.every(([a, b], i) => b - a === g && (!i || a - p[i - 1][1] === e))) return [{ start: p[0][0], stop: p[p.length - 1][1], grp: g, spc: e }];
+      return p.map(([a, b]) => ({ start: a, stop: b, grp: 1, spc: 0 }));
+    }
+    const essai = debout => {
+      const W = debout ? hh : w, H = debout ? w : hh, has = (x, y) => set.has(debout ? x * w + y : y * w + x), vu = new Uint8Array(W * H), r = [];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        if (!has(x, y) || vu[y * W + x]) continue; let a = x, b = y + 1; while (a < W && has(a, y) && !vu[y * W + a]) a++;
+        for (; b < H; b++) { let ok = true; for (let q = x; q < a; q++) if (!has(q, b) || vu[b * W + q]) { ok = false; break; } if (!ok) break; }
+        for (let v = y; v < b; v++) for (let q = x; q < a; q++) vu[v * W + q] = 1;
+        r.push(debout ? { start: y, stop: b, startY: x, stopY: a, grp: 1, spc: 0 } : { start: x, stop: a, startY: y, stopY: b, grp: 1, spc: 0 });
+      }
+      return r;
+    };
+    const a = essai(false), b = essai(true); return b.length < a.length ? b : a;
+  },
+  place(l, g) { const libres = (l.info.leds.maxseg || 32) - 1 - Math.max(-1, ...l.segs.filter(s => !this.a(s, g)).map(s => s.id)); return libres; },
+  /* Commande WLED qui affiche le groupe. Même logique que groupe_affiche() du serveur. */
+  commande(l, g, vue, seul) {
+    const mine = l.segs.filter(s => this.a(s, g)), base = 1 + Math.max(-1, ...l.segs.filter(s => !this.a(s, g)).map(s => s.id));
+    const neuf = { on: true, frz: false, sel: false, of: 0, rev: false, mi: false, bm: 0, set: 0, bri: 255, ...(l.is2D ? { rY: false, mY: false, tp: false, m12: 0 } : {}) }, tout = { start: 0, stop: l.w, grp: 1, spc: 0, ...(l.is2D ? { startY: 0, stopY: l.h } : {}) };
+    const L = [...(seul ? [{ ...tout, ...neuf, fx: 0, pal: 0, col: [[0, 0, 0], [0, 0, 0], [0, 0, 0]], n: '▫' + g.seg }] : []), ...g.morceaux.map(m => ({ ...m, ...neuf, ...structuredClone(vue), n: '▪' + g.seg }))].map((s, i) => ({ id: base + i, ...s }));
+    if (base + L.length > (l.info.leds.maxseg || 32)) return null;
+    return [...L, ...mine.filter(s => s.id >= base + L.length || s.id < base).map(s => ({ id: s.id, stop: 0 }))];
+  },
+  affiche(l, g, vue, seul = false) {
+    if (!this.taille(g, l)) return toast('La taille de la lampe a changé : modifiez ce groupe pour rechoisir ses LED.', 'err');
+    if (Flux.of(l)) Flux.stop(l); const actif = l.segs.some(s => this.a(s, g)), eteinte = !l.state.on; if (!actif) eteinte ? this.avant.set(l.ip + g.id, true) : this.avant.delete(l.ip + g.id);
+    const seg = this.commande(l, g, vue, seul || eteinte || actif && l.segs.some(s => s.n === '▫' + g.seg)); if (!seg) return toast('La lampe n’a plus assez de segments libres pour ce groupe. Retirez un autre groupe ou un segment.', 'err');
+    l.send({ on: true, seg }, { now: true }); l.curSeg = this.morceaux(l, g)[0]?.id; return true;
+  },
+  retire(l, g) {
+    const mine = l.segs.filter(s => this.a(s, g)); if (!mine.length) return; const eteindre = this.avant.get(l.ip + g.id); this.avant.delete(l.ip + g.id);
+    if (mine.length === l.segs.length) return toast('Il faut garder au moins un segment.', 'err'); // la lampe n'a plus que ce groupe
+    l.send({ ...(eteindre ? { on: false } : {}), seg: mine.map(s => ({ id: s.id, stop: 0 })) }, { now: true }); l.curSeg = null;
+  },
+  /* Aspect : ce que montre le groupe en ce moment, sinon le dernier connu */
+  vue(l, g) { const s = l && this.morceaux(l, g)[0]; return structuredClone(s ? Object.fromEntries(this.VUE.filter(k => s[k] !== undefined).map(k => [k, s[k]])) : g.vue || { fx: 0, pal: 0, bri: 255, col: [[255, 160, 0], [0, 0, 0], [0, 0, 0]] }); },
+  async edit(fn) { if (Shared.on) await Shared.pull().catch(() => { }); fn(); Shared.set('groupes', groupes = [...groupes]); },
+  lire(t, n) { // « 0-12, 20 » → Set, ou null
+    const s = new Set(); for (const p of t.replace(/\s*[-–]\s*/g, '-').split(/[,;\s]+/).filter(Boolean)) { const m = /^(\d+)(?:-(\d+))?$/.exec(p); if (!m) return null; const a = +m[1], b = +(m[2] ?? m[1]); if (b < a || b >= n) return null; for (let i = a; i <= b; i++) s.add(i); } return s;
+  },
+  ecrire: set => Leds.plages(set).map(([a, b]) => b - a > 1 ? `${a}-${b - 1}` : a).join(', ')
+};
+const ledThumb = g => { const [w, hh] = g.dim, W = hh > 1 ? w : Math.min(w, 60), H = hh > 1 ? hh : 1, c = h('canvas', { width: W, height: H, 'aria-hidden': 'true' }), x = c.getContext('2d'); x.fillStyle = '#2b2925'; x.fillRect(0, 0, W, H); x.fillStyle = '#ffb347'; for (const i of Leds.ensemble(g.plages)) hh > 1 ? x.fillRect(i % w, i / w | 0, 1, 1) : x.fillRect(i * W / w | 0, 0, Math.max(1, W / w | 0), 1); return c; };
+function tabGrp(l) {
+  const box = h('div.stack'), draw = () => {
+    const L = Leds.de(l); box.replaceChildren(...(L.length ? L.map(g => {
+      const on = Leds.morceaux(l, g).length > 0, bon = Leds.taille(g, l);
+      return h('div.ledg', {}, ledThumb(g), h('div', {}, h('strong', { 'data-nt': '' }, g.nom), h('small', {}, `${Leds.nb(g)} LED en ${g.morceaux.length} morceau${g.morceaux.length > 1 ? 'x' : ''}`), !bon && h('small', {}, 'La taille de la lampe a changé : modifiez ce groupe pour rechoisir ses LED.')),
+        h('div.row', {}, on ? [btn('Régler', () => { l.curSeg = Leds.morceaux(l, g)[0]?.id; ui.tab = 'col'; render(); }, 'sm.main'), btn('Retirer', () => { const v = Leds.vue(l, g); Leds.retire(l, g); Leds.edit(() => { const x = groupes.find(x => x.id === g.id); if (x) x.vue = v; }).then(render); }, 'sm')] : bon && btn('Afficher', () => { if (Leds.affiche(l, g, Leds.vue(l, g))) render(); }, 'sm.main'),
+          RELAIS && !l.demo && btn('Programmer', () => schedForm(null, { action: 'led:' + g.id, led: { vue: Leds.vue(l, g), seul: false }, apres: 'rendre', duree: 120 }), 'sm'), btn('Modifier', () => ledForm(l, g, render), 'sm'),
+          btn('Supprimer', () => confirmDlg(`Supprimer « ${g.nom} » ?`, horaires.some(o => o.action === 'led:' + g.id) ? 'Ce groupe est utilisé dans le planning : ses créneaux seront supprimés avec lui.' : 'Les autres LED ne changent pas.', 'Supprimer', async () => { Leds.retire(l, g); await Leds.edit(() => { groupes = groupes.filter(x => x.id !== g.id); }); if (horaires.some(o => o.action === 'led:' + g.id)) await schedEdit(() => { horaires = horaires.filter(o => o.action !== 'led:' + g.id); }); render(); }), 'sm.danger')));
+    }) : [h('p.dim', {}, 'Aucun groupe sur cette lampe. Créez-en un, puis choisissez ses LED une par une ou par zones.')]));
+  };
+  draw(); const root = h('div.stack', { sync: () => { const k = JSON.stringify([Leds.de(l).map(g => [g.id, g.nom, g.plages, Leds.morceaux(l, g).length > 0])]); if (root_k !== k) { root_k = k; draw(); } } }, h('div.bar', {}, h('p.dim', {}, 'Un groupe affiché devient un bouton au-dessus des onglets : Effets et Couleurs agissent alors sur toutes ses LED.'), btn('Nouveau groupe de LED', () => ledForm(l, null, render), 'main')), l.state.pl > 0 && h('p.note', {}, 'Une playlist tourne sur cette lampe : elle remplacera le groupe à sa prochaine étape.'), box);
+  return root;
+}
+let root_k = '';
+function ledForm(l, old, fini) {
+  const w = l.is2D ? l.w : Math.min(l.n, l.n > 300 ? 50 : 30), n = l.is2D ? l.w * l.h : l.n, H = Math.ceil(n / w), set = old && Leds.taille(old, l) ? Leds.ensemble(old.plages) : new Set(); let nom = old?.nom || '', outil = 'pinceau', cur1 = 0, zone = null, montre = false;
+  const cv = h('canvas.ledpick' + (l.is2D ? '' : '.fil'), { tabindex: '0', role: 'application', 'aria-label': 'Choix des LED. Flèches pour se déplacer, Espace pour choisir.' }), info = h('p.dim', { role: 'status' }), pos = h('small'), liste = h('input', { type: 'text', 'aria-label': 'Numéros des LED', placeholder: '0-12, 20, 35-40' });
+  const essai = () => ({ id: 'essai', seg: '⋯', dim: [l.w, l.h], plages: Leds.plages(set), morceaux: Leds.decoupe(set, l.w, l.h) }), voir = debounce(() => { if (!montre) return; const g = essai(); if (!set.size) return Leds.retire(l, g); Leds.affiche(l, g, { fx: 0, pal: 0, bri: 255, col: [[255, 255, 255], [0, 0, 0], [0, 0, 0]] }, true); }, 250);
+  const paint = () => {
+    const r = cv.getBoundingClientRect(), D = devicePixelRatio || 1; if (!r.width) return; const s = r.width / w * D; cv.width = r.width * D; cv.height = H * s; const x = cv.getContext('2d'), e = Math.max(1, s * .1), z = zone && [Math.min(zone[0], zone[2]), Math.min(zone[1], zone[3]), Math.max(zone[0], zone[2]), Math.max(zone[1], zone[3])];
+    for (let i = 0; i < n; i++) { const X = i % w, Y = i / w | 0, dans = z && X >= z[0] && X <= z[2] && Y >= z[1] && Y <= z[3]; x.fillStyle = (dans ? zone[4] : set.has(i)) ? '#ffb347' : dans ? '#5a5347' : '#2b2925'; x.fillRect(X * s + e / 2, Y * s + e / 2, s - e, s - e); if (!l.is2D && s > 20 * D) { x.fillStyle = set.has(i) ? '#141312' : '#8b8780'; x.font = `${Math.min(11 * D, s * .4)}px system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(i, (X + .5) * s, (Y + .5) * s); } }
+    if (document.activeElement === cv) { x.strokeStyle = '#fff'; x.lineWidth = 2 * D; x.strokeRect(cur1 % w * s + D, (cur1 / w | 0) * s + D, s - 2 * D, s - 2 * D); }
+  };
+  const maj = () => {
+    paint(); if (document.activeElement !== liste) liste.value = Leds.ecrire(set); const m = Leds.decoupe(set, l.w, l.h).length, libres = Leds.place(l, old || { seg: '' });
+    info.textContent = !set.size ? 'Aucune LED choisie.' : m > libres ? `${set.size} LED en ${m} morceaux : trop dispersées, la lampe n’a que ${Math.max(0, libres)} segments libres.` : `${set.size} LED en ${m} morceau${m > 1 ? 'x' : ''}. La lampe a ${libres} segments libres.`; voir();
+  };
+  const at = e => { const r = cv.getBoundingClientRect(), X = clamp((e.clientX - r.left) / r.width * w | 0, 0, w - 1), Y = clamp((e.clientY - r.top) / r.height * H | 0, 0, H - 1); return [X, Y, Y * w + X]; }, dit = i => pos.textContent = i < n ? `LED ${i}` + (l.is2D ? `, colonne ${i % w}, ligne ${i / w | 0}` : '') : '';
+  let mode = null, der = null; cv.onpointerdown = e => { e.preventDefault(); cv.focus(); const [X, Y, i] = at(e); if (i >= n) return; cv.setPointerCapture(e.pointerId); mode = !set.has(i); cur1 = i; der = [X, Y]; if (outil === 'zone') zone = [X, Y, X, Y, mode]; else mode ? set.add(i) : set.delete(i); outil === 'zone' ? paint() : maj(); };
+  cv.onpointermove = e => { const [X, Y, i] = at(e); dit(i); if (mode === null) return; if (zone) { zone[2] = X; zone[3] = Y; return paint(); } const k = Math.max(Math.abs(X - der[0]), Math.abs(Y - der[1]), 1); for (let q = 1; q <= k; q++) { const j = Math.round(der[1] + (Y - der[1]) * q / k) * w + Math.round(der[0] + (X - der[0]) * q / k); if (j < n) mode ? set.add(j) : set.delete(j); } der = [X, Y]; maj(); };
+  cv.onpointerup = cv.onpointercancel = () => { if (zone) { const [a, b, c, d, v] = zone; for (let y = Math.min(b, d); y <= Math.max(b, d); y++) for (let x = Math.min(a, c); x <= Math.max(a, c); x++) if (y * w + x < n) v ? set.add(y * w + x) : set.delete(y * w + x); zone = null; } if (mode !== null) { mode = null; maj(); } };
+  cv.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -w, ArrowDown: w }[e.key]; if (k) { e.preventDefault(); if (cur1 + k >= 0 && cur1 + k < n) cur1 += k; dit(cur1); paint(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); set.has(cur1) ? set.delete(cur1) : set.add(cur1); maj(); } }; cv.onfocus = cv.onblur = paint;
+  liste.onchange = () => { const s = Leds.lire(liste.value, n); if (!s) return toast(`Numéros attendus de 0 à ${n - 1}, par exemple : 0-12, 20, 35-40.`, 'err'); set.clear(); for (const i of s) set.add(i); maj(); };
+  const tous = f => () => { for (let i = 0; i < n; i++) f(i) ? set.add(i) : set.delete(i); maj(); }, ferme = () => { montre = false; if (l.segs.some(s => Leds.a(s, { seg: '⋯' }))) Leds.retire(l, essai()); };
+  const ok = async () => {
+    nom = nom.trim(); if (!nom) return toast('Donnez un nom à ce groupe.', 'err'); if (!set.size) return toast('Choisissez au moins une LED.', 'err'); if (Leds.de(l).some(g => g.id !== old?.id && Leds.marque(g.nom) === Leds.marque(nom))) return toast('Un groupe porte déjà ce nom sur cette lampe.', 'err');
+    const seg = Leds.marque(nom), g = { id: old?.id || Date.now().toString(36), nom, seg, mac: l.info.mac, ip: l.ip, lampe: l.name, dim: [l.w, l.h], plages: Leds.plages(set), morceaux: Leds.decoupe(set, l.w, l.h), vue: Leds.vue(l, old || { seg: '' }) };
+    if (g.morceaux.length > Leds.place(l, old || { seg: '' })) return toast('Ces LED sont trop dispersées pour cette lampe. Regroupez-les, ou faites plusieurs groupes.', 'err');
+    d.close(); const vif = old && Leds.morceaux(l, old).length; if (vif) { const seul = l.segs.some(s => s.n === '▫' + old.seg); if (seg !== old.seg) { const e = Leds.avant.get(l.ip + old.id); Leds.avant.delete(l.ip + old.id); Leds.retire(l, old); if (e) Leds.avant.set(l.ip + old.id, e); } Leds.affiche(l, g, g.vue, seul); }
+    await Leds.edit(() => { const i = groupes.findIndex(x => x.id === g.id); i < 0 ? groupes.push(g) : groupes[i] = g; }); fini?.();
+  };
+  const d = modal(old ? 'Modifier le groupe de LED' : 'Nouveau groupe de LED', h('div.stack', {}, text('Nom', () => nom, v => nom = v, { max: '24', ph: 'Yeux, étagère du haut, bordure…' }), h('div.bar', {}, seg('', { pinceau: 'Une par une', zone: 'Par zones' }, () => outil, v => outil = v), h('div.row', {}, btn('Toutes', tous(() => true), 'sm'), btn('Aucune', tous(() => false), 'sm'), btn('Inverser', tous(i => !set.has(i)), 'sm'), !l.is2D && btn('Une sur deux', tous(i => i % 2 === 0), 'sm'))),
+    h('div.ledwrap', {}, cv), h('div.bar', {}, info, pos), h('label.field', {}, h('span', {}, 'Numéros des LED'), liste), l.online && toggle('Montrer mon choix sur la lampe', () => montre, v => { montre = v; v ? voir() : ferme(); }, 'Vos LED s’allument en blanc, les autres s’éteignent. La lampe reprend son effet quand vous fermez.')), [btn('Annuler', () => d.close()), btn('Enregistrer', ok, 'main')]);
+  d.classList.add('large'); d.addEventListener('close', ferme); new ResizeObserver(paint).observe(cv.parentElement); maj();
+}
+/* Aspect d'un groupe dans un créneau du planning */
+function ledLook(o) {
+  const g = groupes.find(g => 'led:' + g.id === o.action), l = g && Leds.lampe(g); if (!g) return []; o.led ??= { vue: Leds.vue(l, g), seul: false }; const v = () => o.led.vue, noir = () => v().fx === 0 && !v().col[0].some(Boolean), box = h('div.stack');
+  let sorte = noir() ? 'noir' : v().fx === 0 ? 'couleur' : 'effet'; const E = l?.effects?.length ? l.effects : Engine.names, P = l?.palettes?.length ? l.palettes : Engine.pals, F = l?.fxdata?.length ? l.fxdata : Engine.data;
+  const col = (n, i) => h('label.field', {}, h('span', {}, n), h('input', { type: 'color', value: toHex(colArr(v().col[i])), oninput: e => { v().col[i] = fromHex(e.target.value); } }));
+  const choix = () => { if (sorte === 'noir') Object.assign(v(), { fx: 0, pal: 0, bri: 255, col: [[0, 0, 0], [0, 0, 0], [0, 0, 0]] }); else { if (!colArr(v().col[0]).some(Boolean)) v().col[0] = [255, 160, 0]; if (sorte === 'couleur') Object.assign(v(), { fx: 0, pal: 0 }); else if (v().fx === 0) { const i = Math.max(1, E.indexOf('Breathe')); Object.assign(v(), { fx: i, pal: 0 }, fxDefaults(parseFx(F[i]).def)); } } draw(); };
+  const draw = () => { box.replaceChildren(...[select('Aspect', { couleur: 'Une couleur', effet: 'Un effet', noir: 'Éteintes' }, () => sorte, x => { sorte = x; choix(); }),
+    sorte === 'effet' && select('Effet', E.map((n, i) => [i, n]).filter(([i, n]) => i && !['RSVD', '-', 'Image', 'Scrolling Text'].includes(n)).sort((a, b) => a[1].localeCompare(b[1])), () => v().fx, x => { Object.assign(v(), { fx: +x }, fxDefaults(parseFx(F[x]).def)); draw(); }), sorte !== 'noir' && h('div.row', {}, col('Couleur 1', 0), sorte === 'effet' && col('Couleur 2', 1)),
+    sorte === 'effet' && [select('Palette', P.map((n, i) => [i, n]), () => v().pal, x => v().pal = +x), slider('Vitesse', 0, 255, () => v().sx ?? 128, x => v().sx = x), slider('Intensité', 0, 255, () => v().ix ?? 128, x => v().ix = x)], sorte !== 'noir' && slider('Luminosité', 1, 255, () => v().bri ?? 255, x => v().bri = x, { fmt: x => Math.round(x / 2.55) + ' %' }),
+    toggle('Éteindre les autres LED de la lampe', () => o.led.seul, x => o.led.seul = x), h('small', {}, 'Si la lampe est éteinte à ce moment-là, seules ces LED s’allument.')].flat().filter(Boolean)); syncAll(box); };
+  draw(); return [box];
+}
 /* ───────── Vue Contrôle ───────── */
-const TABS = { fx: 'Effets', col: 'Couleurs', seg: 'Segments', pre: 'Préréglages', time: 'Minuterie', mont: 'Montage', dev: 'Appareil' };
+const TABS = { fx: 'Effets', col: 'Couleurs', seg: 'Segments', grp: 'Groupes de LED', pre: 'Préréglages', time: 'Minuterie', mont: 'Montage', dev: 'Appareil' };
 function ctlView() {
   const l = cur(); if (!l) return h('section.empty', {}, h('h1', {}, 'Choisissez une lampe'), h('p', {}, 'Cliquez sur une lampe dans la liste.')); if (!l.state) return h('section.empty', {}, h('h1', {}, l.name), h('p', {}, 'Cette lampe est hors ligne. La connexion reprend dès qu’elle répond.'), btn('Oublier cette lampe', () => { Scan.forget(l); ui.cur = [...lamps.keys()][0]; sidebar(); render(); }));
   const c = h('canvas.stage'), src = h('span.dim.src'); const o = lay(l);
@@ -2743,9 +2923,9 @@ function ctlView() {
     const p = points(oo, l.n, l.w, l.h), S = Math.min(W * .94 / (p.bw * 2 + p.gap), H * .86 / (p.bh * 2 + p.gap)); drawLamp(x, l, px, oo, W / 2, H / 2, S); bloom(x, l.is2D ? .6 : 1);
     const m = l.streaming ? 'Flux envoyé par cette page' : l.demo ? 'Lampe virtuelle, rendue par le moteur WLED' : !px || !l.state.on ? '' : px.sim ? (ui.mode === 'real' ? 'Aperçu réel indisponible : simulation' : 'Simulation du moteur WLED') : 'Image réelle de la lampe'; if (src.textContent !== m) src.textContent = m;
   });
-  const chips = h('div.chips', { sync: e => { const L = l.segs; const k = JSON.stringify(L.map(s => [s.id, s.n, s.sel])) + l.seg?.id; if (e._k === k) return; e._k = k; e.replaceChildren(...(L.length > 1 ? L.map(s => h('button', { type: 'button', 'aria-pressed': String(s === l.seg), onclick: () => { l.curSeg = s.id; l.send({ mainseg: s.id, seg: l.segs.map(q => ({ id: q.id, sel: q === s })) }); render(); } }, s.fx === 122 ? 'Texte ' + s.id : s.n || 'Segment ' + s.id)) : [])); } });
+  const chips = h('div.chips', { sync: e => { const L = l.segs.filter(s => { const g = Leds.dugroupe(l, s); return g ? s === Leds.morceaux(l, g)[0] : s.n?.[0] !== '▫'; }), avec = s => { const g = Leds.dugroupe(l, s); return g ? Leds.morceaux(l, g) : [s]; }; const k = JSON.stringify(L.map(s => [s.id, s.n, s.sel])) + l.seg?.id; if (e._k === k) return; e._k = k; e.replaceChildren(...(L.length > 1 ? L.map(s => h('button', { type: 'button', 'aria-pressed': String(avec(s).includes(l.seg)), onclick: () => { const S = avec(s); l.curSeg = s.id; l.send({ ...(Leds.dugroupe(l, s) ? {} : { mainseg: s.id }), seg: l.segs.map(q => ({ id: q.id, sel: S.includes(q) })) }); render(); } }, Leds.dugroupe(l, s) ? '▪ ' + Leds.dugroupe(l, s).nom : s.fx === 122 ? 'Texte ' + s.id : s.n || 'Segment ' + s.id)) : [])); } });
   const body = h('div.tab', {}, AIDE[ui.tab] && aide(ui.tab)); const tabs = h('div.tabs', { role: 'tablist' }, Object.entries(TABS).map(([k, n]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(ui.tab === k), onclick: () => { ui.tab = k; render(); } }, n)));
-  body.append(...[{ fx: tabFx, col: tabCol, seg: tabSeg, pre: tabPre, time: tabTime, mont: tabMont, dev: tabDev }[ui.tab](l)].flat().filter(Boolean));
+  body.append(...[{ fx: tabFx, col: tabCol, seg: tabSeg, grp: tabGrp, pre: tabPre, time: tabTime, mont: tabMont, dev: tabDev }[ui.tab](l)].flat().filter(Boolean));
   const live = h('div.livewarn', { sync: e => { const L = Flux.of(l) ? 2 : l.info.live && !l.streaming ? 1 : 0; e.hidden = !L; if (e._L === L) return; e._L = L; e.replaceChildren(); if (L === 2) e.append(h('span', {}, 'Le serveur envoie des images à cette lampe : vos réglages ne sont pas visibles.'), btn('Arrêter le flux du serveur', () => Flux.stop(l), 'sm')); else if (L) e.append(h('span', {}, `Cette lampe suit un flux externe (${l.info.lm || 'temps réel'}) : vos réglages ne sont pas visibles.`), btn('Reprendre la main', () => l.send({ lor: 1 }), 'sm'), btn('Jusqu’au redémarrage', () => l.send({ lor: 2 }), 'sm')); } });
   return [h('div.stagewrap', {}, c, h('div.over', {}, h('div', {}, h('h1', {}, l.name), src), h('div.row', {}, !l.is2D && select('', Object.fromEntries(Object.entries(SHAPES).filter(([k]) => k !== 'libre' || o.pts)), () => o.shape, v => { o.shape = v; saveLayout(); }), modeSeg()))), live, h('div.bar', {}, chips, h('div.row', {}, RELAIS && !l.demo && btn('Afficher des infos', () => infoForm(null, { l, seg: l.seg?.id ?? 0 })), btn('Enregistrer dans la lampe', () => saveLampDlg(l), 'main'))), tabs, body];
 }

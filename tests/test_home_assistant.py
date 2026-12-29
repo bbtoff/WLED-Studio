@@ -45,6 +45,19 @@ A.seg0["n"]="Mon texte"; fakeha.ST["sensor.temperature"][0]="22"; S.ha_update();
 A.seg0.update(n="Dehors 21 C",fx=5); S.ha_update(); ok("autre effet respecté",A.seg0["n"]=="Dehors 21 C")
 ok("cadrage",A.cmds[0]["seg"].get("ix")==128 and A.cmds[0]["seg"].get("c1")==0); A.seg0["sx"]=40; A.seg0["fx"]=122; rq("POST","/api/ha/montrer/i1"); ok("vitesse choisie gardée",A.seg0["sx"]==40); A.seg0["n"]="Dehors 5 C"; S.ha_update(); ok("ancienne ambiance rafraîchie",A.seg0["n"]=="Dehors 22 C")
 S.shared_write("infos",json.dumps([{**o,"actif":False}]).encode()); fakeha.ST["sensor.temperature"][0]="23"; S.ha_update(); ok("texte désactivé",A.seg0["n"]=="Dehors 22 C")
+# Redémarrage de Home Assistant et de la lampe
+o2={"id":"i2","actif":True,"ip":"127.0.0.6","mac":"bbbbbbbbbbbb","seg":0,"texte":"{heure}","nom":"B"}; B=fake.Lamp(mac="bbbbbbbbbbbb"); fake.serve(B,"127.0.0.6")
+S.shared_write("infos",json.dumps([o,o2]).encode()); fakeha.ST["sensor.temperature"][0]="24"; rq("POST","/api/ha/montrer/i1"); rq("POST","/api/ha/montrer/i2"); S.ha_update(); ok("avant redémarrage",A.seg0["n"]=="Dehors 24 C",A.seg0["n"])
+vrai=S.ha_get; appels=[]
+def panne(*a): appels.append(a); raise S.HaError("Home Assistant ne répond pas à cette adresse")
+S.ha_get=panne; B.seg0["n"]="03:17"; S.ha_update(); ok("arrêté : l'heure continue",B.seg0["n"]==time.strftime("%H:%M"),B.seg0["n"]); ok("arrêté : dernière valeur gardée",A.seg0["n"]=="Dehors 24 C",A.seg0["n"]); ok("panne signalée, une seule attente","pond pas" in rq("GET","/api/ha")[1]["erreur"] and len(appels)==1,appels)
+g=S.HA_GARDE; S.HA_GARDE=-1; S.ha_update(); ok("panne longue : --",A.seg0["n"]=="Dehors -- C",A.seg0["n"]); S.HA_GARDE=g
+S.ha_get=vrai; S.ha_update(); ok("retour",A.seg0["n"]=="Dehors 24 C" and rq("GET","/api/ha")[1]["erreur"] is None,A.seg0["n"])
+st=fakeha.ST.pop("sensor.temperature"); S.ha_update(); ok("capteur pas encore chargé",A.seg0["n"]=="Dehors 24 C"); fakeha.ST["sensor.temperature"]=st; st[0]="unavailable"; S.ha_update(); ok("capteur indisponible au démarrage",A.seg0["n"]=="Dehors 24 C"); st[0]="25"; S.ha_update(); ok("nouvelle valeur",A.seg0["n"]=="Dehors 25 C")
+S.ha_state["valeurs"].clear(); S.ha_get=panne; A.seg0["n"]="Dehors 24 C"; S.ha_update(); ok("serveur relancé pendant la panne : texte laissé",A.seg0["n"]=="Dehors 24 C"); S.ha_get=vrai; S.ha_update(); ok("puis mis à jour",A.seg0["n"]=="Dehors 25 C")
+S.private_write(S.HA_SEEN,{}); B.seg0["n"]="22:42"; S.ha_update(); ok("lampe redémarrée : vieille heure reconnue",B.seg0["n"]==time.strftime("%H:%M"),B.seg0["n"])
+N={"id":"n","texte":"{heure} {sensor.temperature}"}; ok("formes",S.ha_ours("22:42 -3.5",N) and S.ha_ours("22:42 --",N) and not S.ha_ours("22:42 Bob",N) and S.ha_ours("19",{"id":"n","texte":"{sensor.temperature}"}) and not S.ha_ours("99:99",{"id":"n","texte":"Fixe"}))
+ok("long texte coupé",S.ha_ours("Il fait dehors 19.5 C et dans le s",{"id":"n","texte":"Il fait dehors {sensor.temperature} C et dans le salon {sensor.humidite}"}) and not S.ha_ours("Un tout autre texte assez long pour ca",{"id":"n","texte":"Il fait dehors {sensor.temperature} C et dans le salon {sensor.humidite}"}))
 S.shared_write("infos",json.dumps([o]).encode()); fakeha.JETON="change"; S.ha_update(); ok("jeton révoqué signalé",rq("GET","/api/ha")[1]["erreur"]=="jeton refusé")
 ok("texte inconnu",rq("POST","/api/ha/montrer/zz")[0]==400); ok("oublier",rq("DELETE","/api/ha")[0]==200 and not os.path.exists(S.HA_FILE))
 print("ECHECS:",ascii(bad),flush=True); os._exit(bool(bad))

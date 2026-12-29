@@ -21,7 +21,7 @@
 | [Simulator](#panel-simulator) | Try a panel layout before mounting anything |
 | [Wiring](#guided-wiring) | Describe strips and panels, then check with tests on the lamp |
 | [Room](#room) | See the whole room with the real light of each lamp |
-| [Control](#control) | Effects, colors, segments, presets, playlists, timer |
+| [Control](#control) | Effects, colors, segments, LED groups, presets, playlists, timer |
 | [Sync](#sync) | Make several lamps follow each other |
 | [GIF Studio](#gif-studio) | Animations, images, videos, texts, drawings and streaming |
 | [Planner](#planner) | Schedule the week with the mouse |
@@ -64,9 +64,12 @@ No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 1
 - **Effects**: all of WLED's effects as animated thumbnails, with your colors. Search, favorites, sound, palette and 2D filters.
 - **Colors**: three colors per segment, whites, temperatures, WLED palettes and custom palettes.
 - **Segments**: split with the mouse, mirror, opacity, blend modes. "Save in the lamp" brings them back at startup.
+- **LED groups**: pick the LEDs you want, one by one, by area or by number, even if they do not touch. The group gets its own color or effect on top of the lamp's, and can be scheduled.
 - **Presets and playlists**: created, edited and started from the page, stored in the lamp.
 - **Timer and transitions**: gradual dimming to fall asleep, style of the change between two effects.
 - **Device**: Wi-Fi signal, estimated power use, memory, version, access to WLED's configuration pages.
+
+![Picking the LEDs of a group](docs/groupes-en.jpg)
 
 For all lamps at once:
 
@@ -91,14 +94,15 @@ For all lamps at once:
 
 ## Planner
 
-- Drag a scene or a GIF onto the week, move it, stretch it.
+- Drag a scene, an LED group or a GIF onto the week, move it, stretch it.
 - Set time, sunrise or sunset, several days at once.
-- At the end of a slot: lamps off or, for a GIF, back to the previous effect.
+- At the end of a slot: lamps off or, for a GIF or an LED group, back to the previous effect.
 - Run by the server, with the page closed.
 
 ## Home Assistant
 
 - Tick the time, a temperature or any other sensor: the text appears in the chosen segment and stays up to date, with the page closed.
+- While Home Assistant restarts, the clock keeps running and the last value stays on display for 15 minutes; it then becomes "--" and comes back on its own.
 - The token stays on your server and is never sent back to the page.
 
 To connect Home Assistant:
@@ -168,6 +172,7 @@ The page is then on port 8080.
 
 - WLED's scrolling text shows neither accents nor the ° sign.
 - WLED stores this text in the segment name: renaming the segment therefore replaces the text.
+- An LED group is split into segments, and the lamp limits their number (usually 32): very scattered LEDs may need several groups. An effect plays in each piece separately.
 - Names coming from the lamp (effects, palettes) stay as WLED provides them.
 
 ## Develop
@@ -183,6 +188,7 @@ docs/       presentation images and video
 python tests/test_flux.py app              # streaming by the server
 python tests/test_gif_planning.py app      # GIF search and planner (Internet required)
 python tests/test_home_assistant.py app    # Home Assistant information
+python tests/test_groupes.py app           # scheduled LED groups
 python outils/construire.py                # rebuilds wled-studio-install.sh
 ```
 
