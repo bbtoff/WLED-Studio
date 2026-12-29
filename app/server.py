@@ -200,7 +200,7 @@ class Direct:
                     image = now
 
 
-SHARED = {"layout": dict, "fav": list, "ambiances": list, "bg": str, "horaires": list, "lieu": dict, "infos": list, "groupes": list, "equipes": list}
+SHARED = {"layout": dict, "fav": list, "ambiances": list, "bg": str, "horaires": list, "lieu": dict, "infos": list, "equipes": list}
 shared_lock = threading.Lock()
 
 
@@ -751,94 +751,13 @@ def run_gif(h):
     note(name, missing)
 
 
-# ───────── Groupes de LED : des morceaux posés par-dessus les segments de la lampe (même logique que la page) ─────────
-LEDS_FILE, leds_lock = os.path.join(DATA, "leds.json"), threading.Lock()  # lampes éteintes avant l'affichage d'un groupe
-LEDS_VUE = {"fx", "pal", "col", "bri", "sx", "ix", "c1", "c2", "c3", "o1", "o2", "o3", "si", "cct", "rev", "mi", "rY", "mY", "m12"}
-
-
-class LedsError(Exception):
-    pass
-
-
-def leds_etat(ip, g):
-    si = lamp_json(ip, "/json/si")
-    segs = si["state"].get("seg", [])
-    mine = [s for s in segs if s.get("n") in ("▪" + g["seg"], "▫" + g["seg"])]
-    return si, [s for s in segs if s not in mine], mine
-
-
-def leds_montre(ip, g, led, fade):
-    """Affiche le groupe. Une lampe éteinte ne s'allume que pour lui."""
-    si, others, mine = leds_etat(ip, g)
-    info, state = si["info"]["leds"], si["state"]
-    w, h = (info.get("matrix") or {}).get("w") or info["count"], (info.get("matrix") or {}).get("h") or 1
-    if [w, h] != list(g["dim"]):
-        raise LedsError("la taille de la lampe a changé")
-    base = 1 + max([s["id"] for s in others], default=-1)
-    new = {"on": True, "frz": False, "sel": False, "of": 0, "rev": False, "mi": False, "bm": 0, "set": 0, "bri": 255, **({"rY": False, "mY": False, "tp": False, "m12": 0} if h > 1 else {})}
-    segs, off = [], not state.get("on")
-    if led.get("seul") or off or any(s["n"][0] == "▫" for s in mine):
-        segs.append({"start": 0, "stop": w, "grp": 1, "spc": 0, **({"startY": 0, "stopY": h} if h > 1 else {}), **new, "fx": 0, "pal": 0, "col": [[0, 0, 0]] * 3, "n": "▫" + g["seg"]})
-    look = {k: v for k, v in (led.get("vue") or {}).items() if k in LEDS_VUE}
-    segs += [{**m, **new, **look, "n": "▪" + g["seg"]} for m in g["morceaux"]]
-    if base + len(segs) > (info.get("maxseg") or 32):
-        raise LedsError("plus assez de segments libres")
-    segs = [{"id": base + i, **s} for i, s in enumerate(segs)]
-    segs += [{"id": s["id"], "stop": 0} for s in mine if not base <= s["id"] < base + len(segs)]
-    flux_stop(ip)
-    if not mine:
-        with leds_lock:
-            before = json_file(LEDS_FILE)
-            before.pop(g["id"], None)
-            private_write(LEDS_FILE, {**before, **({g["id"]: 1} if off else {})})
-    lamp_json(ip, "/json/state", {"on": True, "seg": segs, "udpn": {"nn": True}, **({} if fade is None else {"tt": int(fade * 10)})})
-
-
-def leds_retire(ip, g, all_off, fade):
-    """Rend ses LED à la lampe, qui s'éteint si elle l'était avant."""
-    _, others, mine = leds_etat(ip, g)
-    if not mine:
-        return  # retiré entre-temps, par une ambiance ou à la main
-    with leds_lock:
-        before = json_file(LEDS_FILE)
-        off = before.pop(g["id"], None) or all_off or not others
-        private_write(LEDS_FILE, before)
-    tt = {} if fade is None else {"tt": int(fade * 10)}
-    lamp_json(ip, "/json/state", {**({"on": False} if off else {}), **({"seg": [{"id": s["id"], "stop": 0} for s in mine]} if others else {}), "udpn": {"nn": True}, **tt})
-
-
-def run_leds(h, tries, pause):
-    name, missing = "Groupe de LED", []
-    try:
-        g = next((g for g in shared_read("groupes") if isinstance(g, dict) and "led:" + str(g.get("id")) == h["action"]), None)
-        if not g:
-            raise ValueError("groupe supprimé")
-        name, ip = g["nom"], g["ip"]
-        for n in range(tries):
-            if n:
-                time.sleep(pause)
-            try:
-                if not private_ip(ip):
-                    raise ValueError("adresse")
-                if g.get("mac") and (probe(ip, 5) or {}).get("mac") != g["mac"]:  # adresse changée par la box
-                    ip = scan_all().get(g["mac"], ip)
-                    if (probe(ip, 5) or {}).get("mac") != g["mac"]:
-                        raise OSError("absente")
-                leds_retire(ip, g, h.get("apres") == "off", h.get("fondu")) if h.get("_fin") else leds_montre(ip, g, h.get("led") or {"vue": g.get("vue")}, h.get("fondu"))
-                missing = []
-                break
-            except LedsError as e:
-                missing = [str(e)]
-                break
-            except (OSError, http.client.HTTPException):
-                missing = [g.get("lampe") or ip]
-    except (OSError, KeyError, TypeError, ValueError, AttributeError) as e:
-        missing = [str(e) or "réglage illisible"]
-    note("Fin de « " + name + " »" if h.get("_fin") else name, missing)
-
-
 # ───────── Groupes de lampes, ou lampes au choix ─────────
+EQ_VUE = {"fx", "pal", "col", "sx", "ix", "c1", "c2", "c3", "o1", "o2", "o3", "si", "rev", "mi", "rY", "mY", "m12"}
 EQ_FILE, eq_lock = os.path.join(DATA, "equipes-avant.json"), threading.Lock()  # état des lampes avant un créneau
+
+
+class EqError(Exception):
+    pass
 
 
 def eq_memo(key, mac, value=None):
@@ -857,8 +776,8 @@ def eq_joue(h, lamp, ip):
     tt = {"udpn": {"nn": True}, **({} if fade is None else {"tt": int(fade * 10)})}
     si = lamp_json(ip, "/json/si")
     state, segs = si["state"], si["state"].get("seg", [])
-    # les textes et les groupes de LED posés sur la lampe ne sont pas touchés
-    cible = [s for s in segs if s.get("fx") != TEXTE and (s.get("n") or " ")[0] not in "▪▫"] or segs
+    # les textes ne sont pas touchés
+    cible = [s for s in segs if s.get("fx") != TEXTE] or segs
     if h.get("_fin"):
         old = eq_memo(key, mac)
         if h.get("apres") != "rendre":
@@ -876,9 +795,9 @@ def eq_joue(h, lamp, ip):
         eq_memo(key, mac, {"on": on, "bri": state.get("bri", 128), "seg": [{k: v for k, v in s.items() if k not in ("len", "lc", "i")} for s in segs], **({"pl": state["pl"]} if on and (state.get("pl") or 0) > 0 else {})})
     body = {"on": True, **({"bri": max(1, min(255, int(eq["bri"])))} if eq.get("bri") else {}), **tt}
     if eq["faire"] in ("couleur", "effet"):
-        look = {k: v for k, v in eq["vue"].items() if k in LEDS_VUE and k != "bri"}
+        look = {k: v for k, v in eq["vue"].items() if k in EQ_VUE}
         if look.get("fx", 0) >= si["info"].get("fxcount", 0):
-            raise LedsError("effet inconnu de la lampe " + (lamp.get("nom") or ip))
+            raise EqError("effet inconnu de la lampe " + (lamp.get("nom") or ip))
         flux_stop(ip)
         if (state.get("pl") or 0) > 0:
             body["playlist"] = {}  # sinon la playlist reprendrait la main
@@ -907,7 +826,7 @@ def run_equipe(h, tries, pause):
                 if o.get("mac") and (probe(ip, 5) or {}).get("mac") != o["mac"]:
                     return job
                 eq_joue(h, o, ip)
-            except LedsError as e:
+            except EqError as e:
                 missing.append(str(e))
             except (OSError, http.client.HTTPException):
                 return job
@@ -1188,8 +1107,6 @@ def ha_entities():
 
 def run_event(h, tries=3, pause=20):
     """Exécute une programmation. Une lampe absente est réessayée."""
-    if str(h.get("action")).startswith("led:"):
-        return run_leds(h, tries, pause)
     if h.get("action") == "choix" or str(h.get("action")).startswith("eq:"):
         return run_equipe(h, tries, pause)
     if h.get("_fin"):
