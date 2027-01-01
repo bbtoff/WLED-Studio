@@ -116,6 +116,7 @@ Wi-Fi signal, estimated power use, memory, version, access to WLED's configurati
 ### Home Assistant
 
 - Tick the time, a temperature or any other sensor: the text appears in the chosen segment and stays up to date, with the page closed.
+- An animated icon can sit next to the text, on the left, on the right or above: 27 drawings included, your own GIF, or a GIF found online. It is saved in the lamp, which plays it by itself, without streaming. WLED only reads one GIF at a time: one icon per lamp.
 - While Home Assistant restarts, the clock keeps running and the last value stays on display for 15 minutes; it then becomes "--" and comes back on its own.
 - The token stays on your server and is never sent back to the page.
 
@@ -201,6 +202,7 @@ docs/       presentation images and video
 python tests/test_flux.py app              # streaming by the server
 python tests/test_gif_planning.py app      # GIF search and planner (Internet required)
 python tests/test_home_assistant.py app    # Home Assistant information
+python tests/test_icones.py app            # animated icons next to the information
 python tests/test_equipes.py app           # scheduled lamp groups
 python outils/construire.py                # rebuilds wled-studio-install.sh
 ```

@@ -1164,6 +1164,108 @@ def same_text(shown, text):  # la lampe peut couper un long texte
     return shown == text or len(shown) >= 32 and text.startswith(shown)
 
 
+# ───────── Icône à côté du texte : un petit GIF que la lampe lit elle-même, dans son propre segment ─────────
+ICO_FILE, ICO_MAX = os.path.join(DATA, "ha-icones.json"), 60_000
+ICO_NOM = re.compile(r"ico_[0-9a-f]{12}\.gif")
+
+
+def zone(s):
+    return [int(s.get(k, 0)) for k in ("start", "stop", "startY", "stopY")]
+
+
+def ico_plan(z, cote, px):
+    """Partage une zone entre l'icône et le texte : (zone de l'icône, zone du texte). La page fait le même calcul (icoPlan)."""
+    x0, x1, y0, y1 = z
+    w, h = x1 - x0, y1 - y0
+    if cote == "dessus":
+        rows = min(8, h - px)
+        if px > w or rows < 5:
+            raise HaError("l'icône est trop grande pour cette zone")
+        gap = min(1, h - px - rows)
+        y, x = y0 + (h - px - gap - rows) // 2, x0 + (w - px) // 2
+        return [x, x + px, y, y + px], [x0, x1, y + px + gap, y + px + gap + rows]
+    if px > h or w - px - 1 < 10:
+        raise HaError("l'icône est trop grande pour cette zone")
+    y = y0 + (h - px) // 2
+    if cote == "droite":
+        return [x1 - px, x1, y, y + px], [x0, x1 - px - 1, y0, y1]
+    return [x0, x0 + px, y, y + px], [x0 + px + 1, x1, y0, y1]
+
+
+def ico_gif(ico):
+    """Octets et nom du GIF d'un texte. Le nom change avec le dessin : la lampe ne relit pas un fichier du même nom."""
+    try:
+        data = base64.b64decode(ico["gif"], validate=True)
+        cote, px = ico.get("cote", "gauche"), int(ico["px"])
+    except (KeyError, TypeError, ValueError):
+        raise HaError("icône illisible") from None
+    if data[:6] not in (b"GIF89a", b"GIF87a") or cote not in ("gauche", "droite", "dessus") or not 4 <= px <= 64:
+        raise HaError("icône illisible")
+    if len(data) > ICO_MAX:
+        raise HaError("icône trop lourde")
+    return data, "ico_" + hashlib.sha1(data).hexdigest()[:12] + ".gif", cote, px
+
+
+def ico_live(memo, state):
+    """Segments (texte, icône) posés par le serveur et toujours en place, sinon None."""
+    segs = {s.get("id"): s for s in state.get("seg", [])}
+    t, i = segs.get((memo or {}).get("seg")), segs.get((memo or {}).get("ico"))
+    return (t, i) if t and i and i.get("n") == memo.get("nom") and zone(t) == memo.get("texte") else None
+
+
+def ico_files(ip):
+    try:
+        return {str(f.get("name", "")).lstrip("/"): f.get("size") for f in lamp_json(ip, "/edit?func=list&path=/")}
+    except (OSError, ValueError, TypeError, AttributeError, http.client.HTTPException):
+        return None
+
+
+def ico_send(ip, name, data):
+    """Range le GIF dans la mémoire de la lampe s'il n'y est pas déjà."""
+    if (ico_files(ip) or {}).get(name) == len(data):
+        return
+    b = "----" + os.urandom(12).hex()
+    body = f'--{b}\r\nContent-Disposition: form-data; name="data"; filename="/{name}"\r\nContent-Type: image/gif\r\n\r\n'.encode() + data + f"\r\n--{b}--\r\n".encode()
+    c = http.client.HTTPConnection(ip, 80, timeout=20)
+    try:
+        c.request("POST", "/upload", body, {"Content-Type": "multipart/form-data; boundary=" + b, "Connection": "close"})
+        r = c.getresponse()
+        r.read(4096)
+    finally:
+        c.close()
+    if r.status >= 400:
+        raise HaError("la lampe est protégée par un code PIN" if r.status == 401 else "la lampe a refusé l'icône")
+    now = ico_files(ip)
+    if now is not None and now.get(name) != len(data):
+        raise HaError("la mémoire de la lampe est pleine")
+
+
+def ico_off(key):
+    """Retire l'icône d'un texte et rend toute la place au texte. Le fichier reste dans la lampe : un préréglage peut s'en servir."""
+    memos = json_file(ICO_FILE)
+    memo = memos.get(key)
+    if not memo:
+        return
+    ip, state = ha_lamp(memo)
+    live = ico_live(memo, state)
+    if live:
+        z = memo["zone"]
+        lamp_json(ip, "/json/state", {"seg": [{"id": memo["seg"], "start": z[0], "stop": z[1], "startY": z[2], "stopY": z[3]}, {"id": memo["ico"], "stop": 0}]})
+    del memos[key]
+    private_write(ICO_FILE, memos)
+
+
+def ico_clean():
+    """Si l'utilisateur a remplacé le texte par autre chose, l'icône s'en va aussi et la zone retrouve sa taille."""
+    for key, memo in json_file(ICO_FILE).items():
+        try:
+            live = ico_live(memo, ha_lamp(memo)[1])
+            if live and live[0].get("fx") != TEXTE:
+                ico_off(key)
+        except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
+            continue  # lampe absente : prochain passage
+
+
 def ha_show(key):
     o = next((x for x in shared_read("infos") if isinstance(x, dict) and x.get("id") == key), None)
     if not o:
@@ -1171,20 +1273,63 @@ def ha_show(key):
     with ha_lock:
         text = ha_text(o["texte"], {})
         ip, state = ha_lamp(o)
-        seg = next((s for s in state.get("seg", []) if s.get("id") == o["seg"]), {})
+        memos = json_file(ICO_FILE)
+        memo, ico = memos.get(key), o.get("icone")
+        live = ico_live(memo, state) if memo and memo.get("mac") == o.get("mac") and memo["seg"] == o["seg"] else None
+        if memo and not live:  # le texte a changé de lampe ou de zone : l'ancienne retrouve sa taille
+            try:
+                ico_off(key)
+            except (OSError, ValueError, http.client.HTTPException):
+                pass
+            state = ha_lamp(o)[1]
+            memos = json_file(ICO_FILE)
+        segs = state.get("seg", [])
+        seg = next((s for s in segs if s.get("id") == o["seg"]), {})
+        full, extra = memo["zone"] if live else zone(seg), []
+        geo = full
+        if ico:
+            if not seg:
+                raise HaError("cette zone n'existe plus sur la lampe")
+            data, name, cote, px = ico_gif(ico)
+            zi, geo = ico_plan(full, cote, px)
+            names = lamp_json(ip, "/json/effects")
+            if "Image" not in names:
+                raise HaError("cette lampe ne sait pas lire les GIF")
+            fx = names.index("Image")
+            n = memo["ico"] if live else next(i for i in range(len(segs) + 1) if all(s.get("id") != i for s in segs))
+            if any(s.get("fx") == fx and s.get("on", True) and s.get("id") not in (n, o["seg"]) for s in segs):
+                raise HaError("une autre zone de cette lampe joue déjà un GIF, et elle n'en lit qu'un à la fois")
+            ico_send(ip, name, data)
+            extra = [{"id": n, "start": zi[0], "stop": zi[1], "startY": zi[2], "stopY": zi[3], "grp": 1, "spc": 0, "of": 0, "on": True, "frz": False, "sel": False, "bri": seg.get("bri", 255),
+                      "rev": bool(seg.get("rev")), "rY": bool(seg.get("rY")), "mi": False, "mY": False, "tp": False, "n": name, "fx": fx, "sx": 128, "ix": 0}]
+        elif live:
+            extra = [{"id": memo["ico"], "stop": 0}]
         frame = {} if seg.get("fx") == TEXTE else {"sx": 128, "ix": 128, "c1": 0, "c2": 128, "c3": 16}  # texte centré, sans traînée
         flux_stop(ip)
         ha_seen(key, text)
-        rows, size = seg.get("stopY", 0) - seg.get("startY", 0), frame.get("c2", seg.get("c2", 128))
+        rows, size = geo[3] - geo[2], frame.get("c2", seg.get("c2", 128))
         if rows > 0 and (6, 8, 8, 9, 12)[min(4, size * 4 // 255)] > rows:  # police trop haute pour ce segment
             frame["c2"] = 64 if rows >= 8 else 0
-        lamp_json(ip, "/json/state", {"on": True, "seg": {"id": int(o["seg"]), "fx": TEXTE, **frame, "n": text, "frz": False, "on": True}})
+        if extra:
+            frame.update(start=geo[0], stop=geo[1], startY=geo[2], stopY=geo[3])
+        cmd = {"id": int(o["seg"]), "fx": TEXTE, **frame, "n": text, "frz": False, "on": True}
+        if ico:  # noté avant l'envoi : même si la réponse se perd, le serveur saura rendre la place
+            memos[key] = {"ip": ip, "mac": o.get("mac"), "seg": o["seg"], "ico": n, "nom": name, "zone": full, "texte": geo}
+            private_write(ICO_FILE, memos)
+        lamp_json(ip, "/json/state", {"on": True, "seg": [cmd, *extra] if extra else cmd})
+        if live and not ico:
+            del memos[key]
+            private_write(ICO_FILE, memos)
+        if ico and not any(s.get("id") == n and s.get("n") == name for s in lamp_json(ip, "/json/state").get("seg", [])):
+            raise HaError("la lampe n'a plus de segment libre pour l'icône")
         ha_state["textes"][key] = text
 
 
 def ha_update():
     """Corrige les textes affichés. Seuls ceux que le serveur a écrits sont remplacés."""
     todo = [o for o in shared_read("infos") if isinstance(o, dict) and o.get("actif")]
+    with ha_lock:
+        ico_clean()
     if not todo:
         return
     cache = {}
@@ -1524,7 +1669,7 @@ class H(BaseHTTPRequestHandler):
         try:
             if name == "" and self.command == "GET":
                 conf = json_file(HA_FILE)
-                return self.js(200, {"url": conf.get("url", ""), "jeton": bool(conf.get("jeton")), "erreur": ha_state["erreur"], "textes": ha_state["textes"]})
+                return self.js(200, {"url": conf.get("url", ""), "jeton": bool(conf.get("jeton")), "erreur": ha_state["erreur"], "textes": ha_state["textes"], "icones": json_file(ICO_FILE)})
             if name == "entites" and self.command == "GET":
                 return self.js(200, ha_entities())
             if name == "" and self.command == "PUT":
@@ -1537,6 +1682,11 @@ class H(BaseHTTPRequestHandler):
                 ha_state["valeurs"].clear()
             elif name.startswith("montrer/") and self.command == "POST":
                 ha_show(name[8:])
+            elif name.startswith("icone/") and self.command == "DELETE":  # par texte, ou toutes celles d'une lampe
+                with ha_lock:
+                    for k, m in json_file(ICO_FILE).items():
+                        if name[6:] in (k, m.get("mac")):
+                            ico_off(k)
             else:
                 return self.js(405, {"error": "méthode"})
             return self.js(200, {"ok": True})
