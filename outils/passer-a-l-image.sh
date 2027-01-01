@@ -6,7 +6,7 @@ set -eu
 NAME=WLED-Studio; OLD=WLED-Studio-ancien
 IMG=${IMAGE:-ghcr.io/bbtoff/wled-studio:latest}
 APP=${APPDATA:-/mnt/user/appdata/wled-studio}; TPL=${TPLDIR:-/boot/config/plugins/dockerMan/templates-user}/my-WLED-Studio.xml
-MODELE=${MODELE:-https://raw.githubusercontent.com/bbtoff/WLED-Studio/main/templates/wled-studio.xml}
+MODELE=${MODELE:-https://raw.githubusercontent.com/bbtoff/unraid-templates/main/templates/wled-studio.xml}
 stop() { echo "$1" >&2; exit 1; }
 docker inspect "$NAME" >/dev/null 2>&1 || stop "Conteneur $NAME introuvable. / Container not found."
 ! docker inspect "$OLD" >/dev/null 2>&1 || stop "Un conteneur $OLD existe déjà : supprimez-le d'abord. / Remove it first."
@@ -42,7 +42,7 @@ trap retour ERR
 docker run -d --name "$NAME" --net=bridge -p "$PORT:8080" -v "$APP/data:/data" -e PASSWORD -e SUBNETS -e FUSEAU -e TZ \
   --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=256m --restart=unless-stopped \
   -l net.unraid.docker.managed=dockerman -l "net.unraid.docker.webui=http://[IP]:[PORT:8080]/" \
-  -l net.unraid.docker.icon=https://raw.githubusercontent.com/bbtoff/WLED-Studio/main/docs/icone.png "$IMG" >/dev/null
+  -l net.unraid.docker.icon=https://raw.githubusercontent.com/bbtoff/unraid-templates/main/wled-studio.png "$IMG" >/dev/null
 OK=""; for i in $(seq 15); do sleep 1; if curl -fs -m 2 "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1; then OK=1; break; fi; done
 [ -n "$OK" ] || retour
 [ ! -f "$TPL" ] || cp "$TPL" "$APP/ancien-modele.xml" && chmod 600 "$APP/ancien-modele.xml" 2>/dev/null || true
