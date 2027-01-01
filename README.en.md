@@ -100,7 +100,7 @@ No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 1
 - **Images, GIFs and videos**: framing, brightness, contrast, saturation and gamma.
 - **GIF search** by format, on GifCities and Wikimedia Commons.
 - Scrolling **text** and frame-by-frame **drawing**.
-- **Three ways to play**: GIF saved in the lamp, streaming from the page, or streaming from the server, which goes on with the page closed.
+- **Three ways to play**: GIF saved in the lamp, streaming from the page, or streaming from the server, which goes on with the page closed. The GIF in the lamp is the smoothest: streaming goes over Wi-Fi and may stutter. Home animations are kept in the lamp when it allows it.
 - **One image across several lamps**, spread according to their place in the room.
 
 ### Sync

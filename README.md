@@ -106,7 +106,7 @@ Pas de matériel sous la main ? Créez un ruban (jusqu'à 1500 LED) ou une matri
 - **Images, GIF et vidéos** : cadrage, luminosité, contraste, saturation et gamma.
 - **Recherche de GIF** par format, sur GifCities et Wikimedia Commons.
 - **Texte** défilant et **dessin** image par image.
-- **Trois façons de jouer** : GIF enregistré dans la lampe, streaming depuis la page, ou streaming depuis le serveur, qui continue page fermée.
+- **Trois façons de jouer** : GIF enregistré dans la lampe, streaming depuis la page, ou streaming depuis le serveur, qui continue page fermée. Le GIF dans la lampe est le plus fluide : le streaming passe par le Wi-Fi et peut ramer. Les animations de Maison sont gardées dans la lampe quand elle le permet.
 - **Une image sur plusieurs lampes**, répartie selon leur place dans la scène.
 
 ### Synchro

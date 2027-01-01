@@ -44,6 +44,6 @@ PASSWORD="$PASS" docker run -d --name "$NAME" --net=bridge -p "$PORT:8080" -v "$
   python:3.13-alpine python -B -u /app/server.py >/dev/null
 OK=""; for i in 1 2 3 4 5 6 7 8 9 10; do sleep 1; curl -fs -m 2 "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1 && { OK=1; break; }; done
 [ -n "$OK" ] || { t "Le conteneur ne répond pas. Son journal :" "The container is not responding. Its log:"; docker logs --tail 20 "$NAME"; exit 1; }
-echo; t "WLED Studio fonctionne." "WLED Studio is running."; t "  Adresse locale : http://$IP:$PORT" "  Local address : http://$IP:$PORT"; t "  Mot de passe   : $SHOW" "  Password      : $SHOW"; echo
+echo; t "WLED Studio version @VERSION@ fonctionne." "WLED Studio version @VERSION@ is running."; t "  Adresse locale : http://$IP:$PORT" "  Local address : http://$IP:$PORT"; t "  Mot de passe   : $SHOW" "  Password      : $SHOW"; echo
 exit 0
 __ARCHIVE__

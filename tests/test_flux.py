@@ -43,6 +43,10 @@ gr=bytes(range(256))*48; lots=list(S.ddp_lots(gr,[[0,len(gr)]],1410)); ok("un lo
 mi=[bytes(1536)]; [mi.append(mi[-1][:k*30]+b"\xff\x10\x20"+mi[-1][k*30+3:]) for k in range(1,40)]; L.frames.clear(); rq("POST",Q,zlib.compress(b"".join(mi))); time.sleep(3); f=L.frames[:]
 ok("images allégées exactes",len(f)>50 and all(x in mi for _,x in f),len(f)); F=S.Flux({"ip":IP,"mac":"","taille":N,"ms":40},b"".join(mi)); p=sum(len(x) for x in F.lots(mi[5],mi[4],L.info,0,0)); ok("bien moins d'octets",p<N/8,p)
 _g=S.led_delai; S.led_delai=lambda ip: 123; L.frames.clear(); rq("POST",Q,zlib.compress(b"".join(mi))); time.sleep(4); f=L.frames[1:]; r=(len(f)-1)/(f[-1][0]-f[0][0]); ok("cadence des LED respectée",6<r<8,round(r,1)); S.led_delai=_g; rq("DELETE",f"/api/flux/{IP}")
+# aperçu partagé : pendant un flux, les images viennent du serveur, la lampe n'a rien à renvoyer
+rq("POST",Q,z); time.sleep(1.5); L.cmds.clear(); hub=S.Direct.join(IP); time.sleep(1.5); ok("aperçu sans la lampe",hub.seq>10 and hub.frame[:4]==bytes([76,2,32,16]) and hub.frame[4:] in fr and not any("lv" in c for c in L.cmds),hub.seq)
+rq("DELETE",f"/api/flux/{IP}"); time.sleep(2.5); ok("après le flux, la lampe reprend l'aperçu",{"lv":True} in L.cmds); hub.leave(); time.sleep(1.5)
+ok("numéro de version lu dans la page",S.page_version(open(sys.argv[1]+"/index.html",encoding="utf-8").read()).isdigit())
 # ancienne lampe
 L.info.update(ver="0.15.3",vid=2508020); L.frames.clear(); rq("POST",Q,z); time.sleep(3); f=L.frames; ok("JSON ancien",len(f)>15 and all(x in fr for _,x in f),len(f))
 S.play({"on":True,"seg":[{"id":0}]},IP,None); ok("ambiance arrête le flux",not S.fluxes)

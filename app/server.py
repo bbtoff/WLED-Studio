@@ -150,9 +150,28 @@ class Direct:
                 self.pump()
             except (OSError, ValueError):
                 pass
-            time.sleep(1.5)
+            time.sleep(.1 if self.flux() else 1.5)
+
+    def flux(self):
+        """Flux du serveur en cours sur cette lampe. Ses images sont déjà ici : les redemander à la lampe doublerait le trafic Wi-Fi et la ferait ramer."""
+        return next((f for f in list(fluxes.values()) if f.ip == self.ip and f.state == "diffuse" and f.vue is not None), None)
+
+    def montrer(self, f):
+        vue = None
+        while self.viewers > 0 and f.state == "diffuse" and not f.halt.is_set():
+            i = f.vue
+            if i != vue:
+                vue, (w, hh) = i, f.dim
+                tete = bytes([76, 2, w, hh]) if 0 < w < 256 and 1 < hh < 256 and w * hh * 3 == f.size else bytes([76, 1])
+                with self.cond:
+                    self.seq, self.frame = self.seq + 1, tete + f.image(i)
+                    self.cond.notify_all()
+            time.sleep(.04)
 
     def pump(self):
+        f = self.flux()
+        if f:
+            return self.montrer(f)
         with socket.create_connection((self.ip, 80), 8) as s:
             key = base64.b64encode(os.urandom(16)).decode()
             s.sendall(f"GET /ws HTTP/1.1\r\nHost: {self.ip}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n".encode())
@@ -171,6 +190,9 @@ class Direct:
             s.settimeout(1)
             image = heard = time.monotonic()
             while self.viewers > 0:
+                if self.flux():
+                    s.sendall(ws_frame(1, b'{"lv":false}', True))
+                    return
                 try:
                     b = s.recv(65536)
                     if not b:
@@ -343,6 +365,7 @@ class Flux:
         self.count = len(frames) // self.size
         self.state, self.halt, self.quiet, self.looked = "attente", threading.Event(), False, 0
         self.pace = self.leds = 0
+        self.vue, self.dim = None, None  # image montrée en ce moment, et taille du panneau
         self.thread = threading.Thread(target=self.run, daemon=True)
 
     def run(self):
@@ -402,6 +425,8 @@ class Flux:
         info = self.locate()
         if not info:
             raise OSError("lampe absente")
+        m = (info.get("leds") or {}).get("matrix") or {}
+        self.dim = (int(m.get("w") or 0), int(m.get("h") or 0))
         delai = led_delai(self.ip)
         self.leds = base = max(self.ms, 0 if self.binary(info) else 110, delai * 1.1 + 4 if delai else 0) / 1000  # aller plus vite que les LED ferait sauter des images au hasard
         pace, frein, vus, rates, mesure, tenir, calme = base, 0, 0, 0, time.monotonic(), 20, time.monotonic()
@@ -441,7 +466,7 @@ class Flux:
                             else:
                                 for lot in self.lots(d, None if shown is None else self.image(shown), info, seg, tour):
                                     s.sendall(lot, EOR)
-                                vus, shown, sent, tour, attend = vus + (attend != slot), i, now, tour + 1, None
+                                vus, shown, sent, tour, attend, self.vue = vus + (attend != slot), i, now, tour + 1, None, i
                         if now - mesure > 3 and vus:  # cadence régulière que le Wi-Fi peut tenir, plutôt que des à-coups
                             if rates > vus * .2 and frein < 4:
                                 frein, calme, tenir = frein + 1, now, min(600, tenir * 2)
@@ -789,6 +814,15 @@ def flux_restore():
             f.thread.start()
         except (OSError, ValueError, KeyError, TypeError, OverflowError, zlib.error) as e:
             print("flux illisible :", n, repr(e), flush=True)
+
+
+VERSION = ""
+
+
+def page_version(page):
+    """Numéro de version : il n'est écrit que dans la page, balise « version »."""
+    m = re.search(r'<meta name="version" content="([^"]*)"', page)
+    return m.group(1) if m else ""
 
 
 def flux_list():
@@ -1483,7 +1517,7 @@ class H(BaseHTTPRequestHandler):
     def flux(self, name, q, data):
         """Flux joués par le serveur : GET donne la liste, POST /api/flux/<ip> en lance un, DELETE l'arrête."""
         if not name:
-            return self.js(200, flux_list()) if self.command == "GET" else self.js(405, {"error": "méthode"})
+            return self.js(200, flux_list(), [("X-Version", VERSION)]) if self.command == "GET" else self.js(405, {"error": "méthode"})
         return self.guard(lambda: self.flux_do(name, q, data))
 
     def ha(self, name, data):
@@ -1682,11 +1716,12 @@ if __name__ == "__main__":
         sys.exit("PASSWORD manquant ou trop court (8 caractères au moins) : WLED Studio ne démarre pas sans protection.")
     with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
         page = f.read()
+    VERSION = page_version(page)
     tag = "<script>window.WLED_RELAIS=" + json.dumps({"nets": [n for n in SUBNETS if private_ip(n + ".1")]}).replace("<", "\\u003c") + "</script>"
     i = page.index("<script")
     PAGE = (page[:i] + tag + page[i:]).encode()
     threading.Thread(target=scheduler, daemon=True).start()
     flux_restore()
     threading.Thread(target=ha_loop, daemon=True).start()
-    print(f"WLED Studio écoute sur le port {PORT}", flush=True)
+    print(f"WLED Studio {VERSION} écoute sur le port {PORT}", flush=True)
     Server(("0.0.0.0", PORT), H).serve_forever()
