@@ -13,7 +13,7 @@ class Lamp:
         s.points(d)
         if "bri" in d: s.bri = d["bri"]
         g = d.get("seg"); g = next((q for q in g if not q.get("id")), None) if isinstance(g, list) else g; s.main = d.get("mainseg", getattr(s,"main",0))
-        if isinstance(g, dict) and not g.get("id"): s.seg0.update({k: g[k] for k in ("fx","n","frz","on","sx","ix","col","c2","pal","bm","bri","sel","start","stop","startY","stopY") if k in g})
+        if isinstance(g, dict) and not g.get("id"): s.seg0.update({k: g[k] for k in ("fx","n","frz","on","sx","ix","c1","c2","c3","o1","o2","o3","col","pal","bm","bri","sel","start","stop","startY","stopY") if k in g})
         if d.get("psave"):
             s.presets[str(d["psave"])]={"n":d["n"],"on":s.on,"seg":s.state()["seg"]+[{"stop":0}]*3}; s.info["fs"]["pmt"]+=1
             if "bootps" in d: s.info["leds"]["bootps"]=d["bootps"]
