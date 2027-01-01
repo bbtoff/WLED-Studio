@@ -4,11 +4,11 @@
 
 **A single web page, hosted at home, to control, compose and schedule your [WLED](https://github.com/wled/WLED) lamps.**
 
-![Simulated WLED Studio demo](docs/demo.webp)
+![Simulated WLED Studio demo](docs/demo-en.webp)
 
-⬇️ [Download the video in better quality (MP4, 11 MB)](https://github.com/bbtoff/WLED-Studio/raw/main/docs/demo.mp4)
+⬇️ [Download the video in better quality (MP4, 5 MB)](https://github.com/bbtoff/WLED-Studio/raw/main/docs/demo-en.mp4)
 
-> **Simulated** demo: the lamps and the Home Assistant values are fictional. Effects are computed by the real WLED engine, embedded in the page. The video still shows the previous layout of the interface, in French; the screenshots below are up to date.
+> **Simulated** demo: the lamps and the Home Assistant values are fictional. Effects are computed by the real WLED engine, embedded in the page.
 
 ![English interface](docs/interface-en.jpg)
 
@@ -31,6 +31,8 @@ Tap a lamp: its panel asks two questions.
 - **What?** An effect, a color, an animation, a text, home information or a preset.
 - **When?** Now, with a turn-off after a delay, or every week: the planner reuses what the lamp is showing.
 
+![Animations](docs/animations-en.jpg)
+
 Also there:
 
 - **Search**: type what you want to do, such as "temperature" or "timer", and the right setting opens.
@@ -44,13 +46,17 @@ Also there:
 - **Presets and playlists**: created, edited and started from the page, stored in the lamp.
 - **Timer and transitions**: gradual dimming to fall asleep, style of the change between two effects.
 
+Here, a text sits in front of an effect, with the "Stencil" blend:
+
+![Zones, front and back](docs/zones-en.jpg)
+
 On a phone, the lamp list comes first, then the panel takes the whole screen.
 
-![On a phone](docs/telephone.jpg)
+![On a phone](docs/telephone-en.jpg)
 
 ## Planner
 
-![Planner](docs/planning.jpg)
+![Planner](docs/planning-en.jpg)
 
 - Drag a scene, a lamp group or a GIF onto the week, move it, stretch it. Tap a slot to edit it in the panel, next to the week.
 - A group, or lamps of your choice: turn on, turn off, a color or an effect, at the brightness you want.
@@ -78,6 +84,10 @@ Tools to prepare, wire and create.
 - **Warnings**: overlapping panels, layouts too big for WLED.
 - **Back and forth with the lamp**: start from an existing lamp's layout, then copy the result into Wiring. Nothing is sent without your confirmation.
 
+| Panel turned, WLED not set up yet | Same layout in Wiring |
+|---|---|
+| ![Before setup](docs/simulateur-avant-en.jpg) | ![Wiring](docs/montage-en.jpg) |
+
 #### Virtual lamps
 
 No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 128 × 128). They are controlled like real lamps, with effects, segments and presets.
@@ -91,10 +101,14 @@ No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 1
 
 ### Room
 
+![Room](docs/scene-en.jpg)
+
 - Each lamp with its shape: line, TV frame, circle, shelf, spiral, star, heart, matrix, or a path drawn by hand.
 - Photo of the room in the background, full screen, real or simulated light.
 
 ### GIF Studio
+
+![GIF Studio](docs/studio-gif-en.jpg)
 
 - **50 ready-made animations**, redrawn for the panel size and sorted by type: nature, space, games, fun, holidays, travel and patterns.
 - **Images, GIFs and videos**: framing, brightness, contrast, saturation and gamma.
@@ -105,6 +119,8 @@ No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 1
 
 ### Sync
 
+![Sync](docs/synchro-en.jpg)
+
 - Choose a leader and its followers: the link is kept by the lamps themselves, with the page closed.
 - Diagram of the links, summary in plain sentences and warnings about inconsistent settings.
 - "Realign" puts all animations back in phase.
@@ -114,6 +130,8 @@ No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 1
 Wi-Fi signal, estimated power use, memory, version, access to WLED's configuration pages.
 
 ### Home Assistant
+
+![Home Assistant](docs/home-assistant-en.jpg)
 
 - Tick the time, a temperature or any other sensor: the text appears in the chosen segment and stays up to date, with the page closed.
 - An icon, animated or still, can sit next to the text, on the left, on the right or above: 27 drawings included, your own picture or GIF, or a GIF found online. An animated icon is played by the lamp itself, which only reads one GIF at a time. A still icon works with every animation; after a power cut, the server draws it again within about thirty seconds.

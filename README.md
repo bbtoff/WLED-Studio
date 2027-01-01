@@ -6,9 +6,9 @@
 
 ![Démonstration simulée de WLED Studio](docs/demo.webp)
 
-⬇️ [Télécharger la vidéo en meilleure qualité (MP4, 11 Mo)](https://github.com/bbtoff/WLED-Studio/raw/main/docs/demo.mp4)
+⬇️ [Télécharger la vidéo en meilleure qualité (MP4, 5 Mo)](https://github.com/bbtoff/WLED-Studio/raw/main/docs/demo.mp4)
 
-> Démonstration **simulée** : les lampes et les valeurs de Home Assistant sont fictives. Les effets sont calculés par le vrai moteur de WLED, embarqué dans la page. La vidéo montre encore l'ancienne disposition de l'interface ; les captures ci-dessous sont à jour.
+> Démonstration **simulée** : les lampes et les valeurs de Home Assistant sont fictives. Les effets sont calculés par le vrai moteur de WLED, embarqué dans la page.
 
 *English documentation: [README.en.md](README.en.md). The interface is available in English and French.*
 
@@ -43,6 +43,10 @@ Touchez une lampe : son panneau pose deux questions.
 - **Zones** : découpage de la lampe en segments à la souris, par le bouton « Zones (segments) » de la lampe. « Mettre devant » et « Mettre derrière » choisissent celui qu'on voit quand deux segments se chevauchent, et « Pochoir » laisse voir le fond autour d'un texte. Miroir, opacité, modes de mélange expliqués. « Enregistrer dans la lampe » les fait revenir au démarrage.
 - **Préréglages et playlists** : créés, modifiés et lancés depuis la page, stockés dans la lampe.
 - **Minuterie et transitions** : baisse progressive pour s'endormir, style de passage entre deux effets.
+
+Ici, un texte passe devant un effet, en mélange « Pochoir » :
+
+![Zones, devant et derrière](docs/zones.jpg)
 
 Sur téléphone, la liste des lampes s'affiche d'abord, puis le panneau occupe tout l'écran.
 
@@ -101,6 +105,8 @@ Pas de matériel sous la main ? Créez un ruban (jusqu'à 1500 LED) ou une matri
 - Photo de la pièce en fond, plein écran, lumière réelle ou simulée.
 
 ### Studio GIF
+
+![Studio GIF](docs/studio-gif.jpg)
 
 - **50 animations prêtes**, redessinées selon la taille du panneau et classées par type : nature, espace, jeux, drôles, fêtes, voyage et motifs.
 - **Images, GIF et vidéos** : cadrage, luminosité, contraste, saturation et gamma.
