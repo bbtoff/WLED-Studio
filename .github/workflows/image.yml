@@ -1,0 +1,50 @@
+name: Image Docker
+# Sur main : essaie puis publie ghcr.io/bbtoff/wled-studio (latest et numéro de version).
+# Sur les autres branches : essaie seulement.
+on:
+  push:
+    paths: [app/**, Dockerfile, .dockerignore, .github/workflows/image.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: image-${{ github.ref }}
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - id: version
+        run: |
+          V=$(sed -n 's/.*<meta name="version" content="\([0-9][0-9.]*\)".*/\1/p' app/index.html | head -1)
+          test -n "$V"
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: essai
+      - name: Essai
+        run: |
+          docker run -d --name essai -p 8080:8080 --read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=256m \
+            -e PASSWORD=essai-automatique -e SUBNETS=10.254.254 essai
+          for i in $(seq 15); do curl -fs http://127.0.0.1:8080/healthz && exit 0; sleep 1; done
+          docker logs essai; exit 1
+      - if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.ref == 'refs/heads/main' }}
+          tags: |
+            ghcr.io/bbtoff/wled-studio:latest
+            ghcr.io/bbtoff/wled-studio:${{ steps.version.outputs.v }}

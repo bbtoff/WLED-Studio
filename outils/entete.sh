@@ -40,7 +40,7 @@ sed "s|@PORT@|$PORT|;s|@PASS@|$(esc "$PASS")|;s|@NET@|$(esc "$NET")|" "$APP/$(t 
 docker rm -f "$NAME" >/dev/null 2>&1 || true
 PASSWORD="$PASS" docker run -d --name "$NAME" --net=bridge -p "$PORT:8080" -v "$APP:/app:ro" -v "$APP/data:/data" -e PASSWORD -e SUBNETS="$NET" \
   --read-only --cap-drop=ALL --security-opt=no-new-privileges --user 99:100 --memory=256m --restart=unless-stopped \
-  -l net.unraid.docker.managed=dockerman -l "net.unraid.docker.webui=http://[IP]:[PORT:8080]/" -l net.unraid.docker.icon=https://raw.githubusercontent.com/wled/WLED/main/images/wled_logo_akemi.png \
+  -l net.unraid.docker.managed=dockerman -l "net.unraid.docker.webui=http://[IP]:[PORT:8080]/" -l net.unraid.docker.icon=https://raw.githubusercontent.com/bbtoff/WLED-Studio/main/docs/icone.png \
   python:3.13-alpine python -B -u /app/server.py >/dev/null
 OK=""; for i in 1 2 3 4 5 6 7 8 9 10; do sleep 1; curl -fs -m 2 "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1 && { OK=1; break; }; done
 [ -n "$OK" ] || { t "Le conteneur ne répond pas. Son journal :" "The container is not responding. Its log:"; docker logs --tail 20 "$NAME"; exit 1; }

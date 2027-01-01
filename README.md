@@ -159,6 +159,24 @@ bash wled-studio-install.sh
 
 Le script crée le conteneur, choisit un port libre et affiche le mot de passe. Ses messages suivent la langue d'Unraid (français ou anglais) ; pour choisir, ajoutez `fr` ou `en` à la fin de la commande. Relancez une version plus récente pour mettre à jour : le mot de passe, le port et vos réglages sont conservés.
 
+Pour passer une installation faite par ce script à l'image Docker publique, sans perdre vos réglages :
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/bbtoff/WLED-Studio/main/outils/passer-a-l-image.sh
+bash passer-a-l-image.sh
+```
+
+Le mot de passe, le port et les réseaux sont conservés, les réglages sont copiés par précaution, et l'ancien conteneur est remis en route si le nouveau ne répond pas.
+
+### Image Docker
+
+L'image publique est `ghcr.io/bbtoff/wled-studio:latest` (amd64 et arm64) :
+
+```bash
+docker run -d --name wled-studio -p 8788:8080 -v wled-studio:/data \
+  -e PASSWORD=un-long-mot-de-passe -e SUBNETS=192.168.1 --restart=unless-stopped ghcr.io/bbtoff/wled-studio:latest
+```
+
 ### Docker Compose
 
 ```bash
@@ -187,7 +205,8 @@ La page est alors sur le port 8080.
 | `SUBNETS` | Trois premiers nombres de l'adresse des lampes, séparés par des virgules |
 | `PORT` | Port d'écoute, 8080 par défaut |
 | `DATA` | Dossier des réglages, `/data` par défaut |
-| `FUSEAU` | Fuseau horaire au format POSIX, heure de Paris par défaut |
+| `TZ` | Fuseau horaire, par exemple `Europe/Paris` ; Unraid le fournit. Heure de Paris par défaut |
+| `FUSEAU` | Fuseau horaire au format POSIX, prioritaire sur `TZ` |
 
 ## Sécurité et vie privée
 

@@ -9,7 +9,7 @@
   <Overview>Graphical interface for WLED lamps: effects, sync, editing, GIFs and streaming. The container relays commands to the lamps on the local network and asks for a password.</Overview>
   <Category>HomeAutomation:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
-  <Icon>https://raw.githubusercontent.com/wled/WLED/main/images/wled_logo_akemi.png</Icon>
+  <Icon>https://raw.githubusercontent.com/bbtoff/WLED-Studio/main/docs/icone.png</Icon>
   <ExtraParams>--read-only --cap-drop=ALL --security-opt=no-new-privileges --user 99:100 --memory=256m --restart=unless-stopped</ExtraParams>
   <PostArgs>python -B -u /app/server.py</PostArgs>
   <Config Name="Web port" Target="8080" Default="8787" Mode="tcp" Description="Interface port" Type="Port" Display="always" Required="true" Mask="false">@PORT@</Config>

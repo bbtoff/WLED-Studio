@@ -11,7 +11,9 @@ PORT = int(os.environ.get("PORT", "8080"))
 DATA = os.environ.get("DATA", "/data")  # réglages partagés entre les appareils
 KEY = hashlib.pbkdf2_hmac("sha256", PASSWORD.encode(), b"wled-studio-session", 200_000)
 DAYS = 30
-os.environ["TZ"] = os.environ.get("FUSEAU") or "CET-1CEST,M3.5.0,M10.5.0/3"  # heure de Paris par défaut
+TZ = os.environ.get("TZ", "")
+# FUSEAU d'abord, puis TZ (fourni par Unraid) s'il est connu du système, sinon l'heure de Paris
+os.environ["TZ"] = os.environ.get("FUSEAU") or (TZ if re.fullmatch(r"[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*", TZ) and os.path.isfile("/usr/share/zoneinfo/" + TZ) else "") or "CET-1CEST,M3.5.0,M10.5.0/3"
 if hasattr(time, "tzset"):
     time.tzset()
 MAX_BODY = 8 << 20
@@ -1991,7 +1993,7 @@ class Server(ThreadingHTTPServer):
 
 if __name__ == "__main__":
     if len(PASSWORD) < 8:
-        sys.exit("PASSWORD manquant ou trop court (8 caractères au moins) : WLED Studio ne démarre pas sans protection.")
+        sys.exit("PASSWORD manquant ou trop court (8 caractères au moins) : WLED Studio ne démarre pas sans protection.\nPASSWORD missing or too short (at least 8 characters): WLED Studio does not start unprotected.")
     with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
         page = f.read()
     VERSION = page_version(page)

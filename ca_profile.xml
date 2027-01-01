@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Hi, I'm bbtoff, an Unraid user who likes LED lamps. I share WLED Studio, the web interface I use at home to control, compose and schedule WLED lamps.</Profile>
+  <Icon>https://raw.githubusercontent.com/bbtoff/WLED-Studio/main/docs/icone.png</Icon>
+  <WebPage>https://github.com/bbtoff/WLED-Studio</WebPage>
+</CommunityApplications>

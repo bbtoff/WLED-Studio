@@ -148,6 +148,24 @@ bash wled-studio-install.sh
 
 The script creates the container, picks a free port and shows the password. Its messages follow the Unraid language (French or English); to choose, add `en` or `fr` at the end of the command. Run a newer version to update: password, port and settings are kept.
 
+To move an install made by this script to the public Docker image without losing your settings:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/bbtoff/WLED-Studio/main/outils/passer-a-l-image.sh
+bash passer-a-l-image.sh
+```
+
+Password, port and networks are kept, settings are backed up first, and the previous container is started again if the new one does not respond.
+
+### Docker image
+
+The public image is `ghcr.io/bbtoff/wled-studio:latest` (amd64 and arm64):
+
+```bash
+docker run -d --name wled-studio -p 8788:8080 -v wled-studio:/data \
+  -e PASSWORD=a-long-password -e SUBNETS=192.168.1 --restart=unless-stopped ghcr.io/bbtoff/wled-studio:latest
+```
+
 ### Docker Compose
 
 ```bash
@@ -176,7 +194,8 @@ The page is then on port 8080.
 | `SUBNETS` | First three numbers of the lamps' addresses, separated by commas |
 | `PORT` | Listening port, 8080 by default |
 | `DATA` | Settings folder, `/data` by default |
-| `FUSEAU` | Time zone in POSIX format, Paris time by default |
+| `TZ` | Time zone, for example `America/New_York`; Unraid provides it. Paris time by default |
+| `FUSEAU` | Time zone in POSIX format, takes priority over `TZ` |
 
 ## Security and privacy
 

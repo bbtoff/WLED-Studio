@@ -5,8 +5,9 @@ racine = pathlib.Path(__file__).resolve().parent.parent
 sortie = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else racine / "wled-studio-install.sh")
 tampon = io.BytesIO()
 with tarfile.open(fileobj=tampon, mode="w:gz", compresslevel=9) as t:
+    # Les modèles portent l'extension .modele dans le dépôt : le magasin d'Unraid prendrait tout .xml pour une application
     for nom in ("index.html", "server.py", "template.xml", "template.en.xml"):
-        data = (racine / "app" / nom).read_bytes().replace(b"\r\n", b"\n")
+        data = (racine / "app" / nom.replace(".xml", ".modele")).read_bytes().replace(b"\r\n", b"\n")
         info = tarfile.TarInfo(nom)
         info.size, info.mode = len(data), 0o644
         t.addfile(info, io.BytesIO(data))
