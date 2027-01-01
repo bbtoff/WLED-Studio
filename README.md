@@ -126,7 +126,8 @@ Signal Wi-Fi, consommation estimée, mémoire, version, accès aux pages de conf
 ![Home Assistant](docs/home-assistant.jpg)
 
 - Cochez l'heure, une température ou tout autre capteur : le texte s'affiche dans le segment choisi et reste à jour, page fermée.
-- Une icône animée peut accompagner le texte, à gauche, à droite ou au-dessus : 27 dessins fournis, votre propre GIF, ou un GIF trouvé en ligne. Elle est enregistrée dans la lampe, qui la joue elle-même, sans streaming. WLED ne lit qu'un GIF à la fois : une icône par lampe.
+- Une icône, animée ou fixe, peut accompagner le texte, à gauche, à droite ou au-dessus : 27 dessins fournis, votre propre image ou GIF, ou un GIF trouvé en ligne. Une icône animée est jouée par la lampe elle-même, qui ne lit qu'un GIF à la fois. Une icône fixe se combine avec toutes les animations ; après une coupure, le serveur la redessine en une trentaine de secondes.
+- Le texte peut passer devant l'effet en cours au lieu de le remplacer (WLED 16 ou plus récent).
 - Pendant un redémarrage de Home Assistant, l'heure continue et la dernière valeur reste affichée 15 minutes ; elle devient ensuite « -- », puis revient seule.
 - Le jeton reste sur votre serveur et n'est jamais renvoyé à la page.
 
@@ -214,6 +215,7 @@ python tests/test_flux.py app              # streaming par le serveur
 python tests/test_gif_planning.py app      # recherche de GIF et planning (Internet requis)
 python tests/test_home_assistant.py app    # infos Home Assistant
 python tests/test_icones.py app            # icônes animées à côté des infos
+python tests/test_icones_fixes.py app      # icônes fixes et texte devant un effet
 python tests/test_equipes.py app           # groupes de lampes programmés
 python outils/construire.py                # refait wled-studio-install.sh
 ```

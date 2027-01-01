@@ -8,7 +8,9 @@ class Lamp:
     def si(s): return {"state":s.state(),"info":s.info}
     def apply(s, d):
         if set(d) - {"v","time"}: s.cmds.append(d)
+        if d.get("on") is False: [q.update(frz=False) for q in (s.seg0,*getattr(s,"extra",[]))]
         if "on" in d: s.on = d["on"]
+        s.points(d)
         if "bri" in d: s.bri = d["bri"]
         g = d.get("seg"); g = next((q for q in g if not q.get("id")), None) if isinstance(g, list) else g; s.main = d.get("mainseg", getattr(s,"main",0))
         if isinstance(g, dict) and not g.get("id"): s.seg0.update({k: g[k] for k in ("fx","n","frz","on","sx","ix","col","c2","pal","bm","bri","sel","start","stop","startY","stopY") if k in g})
@@ -23,6 +25,19 @@ class Lamp:
                     if q.get("stop")!=0 and (old or q.get("stop")): E[q["id"]]={**old,**q}
                     s.extra=[E[k] for k in sorted(E)]
         s.push()
+    def points(s, d):
+        """Points posés un par un. Comme la vraie lampe, un segment neuf ou changé est effacé à l'image suivante."""
+        L=d.get("seg") or []; s.pix=getattr(s,"pix",{}); s.neuf=getattr(s,"neuf",{})
+        for q in L if isinstance(L, list) else [L]:
+            old=next((x for x in s.state()["seg"] if x["id"]==q.get("id")),{}); i=q.pop("i",None)
+            if any(k in q and q[k]!=old.get(k) for k in ("start","stop","startY","stopY","fx")): s.neuf[q.get("id")]=time.time(); s.pix[q.get("id")]={}
+            if i is None: continue
+            if not old.get("frz"): s.pix[q["id"]]={}
+            q["frz"]=True; P={}; r=[]
+            for x in i:
+                if isinstance(x,int): r.append(x)
+                else: P.update({k: x for k in range(r[0], r[1] if len(r)>1 else r[0]+1)}); r=[]
+            if time.time()-s.neuf.get(q["id"],0)>.1: s.pix[q["id"]].update(P)
     def push(s):
         for c in list(s.ws):
             try: c.text(json.dumps(s.si()))

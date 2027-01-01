@@ -5,7 +5,7 @@ import fake, fakeha
 D=tempfile.mkdtemp(); os.environ.update(PASSWORD="motdepassetest", DATA=D, SUBNETS="", PORT="18796")
 import server as S
 _p=S.private_ip; S.private_ip=lambda s: s if str(s).startswith("127.0.0.") else _p(s)
-IP="127.0.0.6"; A=fake.Lamp(mac="bbbbbbbbbbbb",w=32,h=32); fake.serve(A,IP); fakeha.serve(18124); S.PAGE=b"x"
+IP="127.0.0.11"; A=fake.Lamp(mac="bbbbbbbbbbbb",w=32,h=32); fake.serve(A,IP); fakeha.serve(18124); S.PAGE=b"x"
 srv=S.Server(("127.0.0.1",18796),S.H); threading.Thread(target=srv.serve_forever,daemon=True).start()
 exp=str(int(time.time())+999); CK=f"wledstudio={exp}.{S.sign(exp)}"
 def rq(m,p,d=None):
