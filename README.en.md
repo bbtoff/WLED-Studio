@@ -8,7 +8,7 @@
 
 ⬇️ [Download the video in better quality (MP4, 11 MB)](https://github.com/bbtoff/WLED-Studio/raw/main/docs/demo.mp4)
 
-> **Simulated** demo: the lamps and the Home Assistant values are fictional. Effects are computed by the real WLED engine, embedded in the page. The video and most screenshots show the French interface.
+> **Simulated** demo: the lamps and the Home Assistant values are fictional. Effects are computed by the real WLED engine, embedded in the page. The video still shows the previous layout of the interface, in French; the screenshots below are up to date.
 
 ![English interface](docs/interface-en.jpg)
 
@@ -16,18 +16,53 @@
 
 ## At a glance
 
-| Screen | What it is for |
-|---|---|
-| [Simulator](#panel-simulator) | Try a panel layout before mounting anything |
-| [Wiring](#guided-wiring) | Describe strips and panels, then check with tests on the lamp |
-| [Room](#room) | See the whole room with the real light of each lamp |
-| [Control](#control) | Effects, colors, segments, lamp groups, presets, playlists, timer |
-| [Sync](#sync) | Make several lamps follow each other |
-| [GIF Studio](#gif-studio) | Animations, images, videos, texts, drawings and streaming |
-| [Planner](#planner) | Schedule the week with the mouse |
-| [Home Assistant](#home-assistant) | Show the time and your sensor values |
+Three tabs are enough, and they all work the same way: what you are looking at on the left, a single panel for every setting on the right.
 
-## Panel simulator
+| Tab | What it is for |
+|---|---|
+| [Home](#home) | See the room, tap a lamp, and set everything in one place: effect, color, animation, text, information, schedule |
+| [Planner](#planner) | Schedule the week with the mouse |
+| [Workshop](#workshop) | [GIF Studio](#gif-studio), [Room](#room), [Wiring](#guided-wiring), [Simulator](#panel-simulator), [Sync](#sync), Device and [Home Assistant](#home-assistant) |
+
+## Home
+
+Tap a lamp: its panel asks two questions.
+
+- **What?** An effect, a color, an animation, a text, home information or a preset.
+- **When?** Now, with a turn-off after a delay, or every week: the planner reuses what the lamp is showing.
+
+Also there:
+
+- **Search**: type what you want to do, such as "temperature" or "timer", and the right setting opens.
+- **Several lamps together**: add them with "Set together with", copy the first one's state, or keep them in sync even with the page closed.
+- **Lamp groups**: name a selection (lounge, upstairs…), then find it again in one click. A lamp can be in several groups.
+- **Scenes**: one button puts several lamps back in the saved state.
+- **Whole home**: all on, all off, turn off later, overall brightness.
+- **Effects**: all of WLED's effects as animated thumbnails, with your colors. Search, favorites, sound, palette and 2D filters.
+- **Colors**: three colors per segment, whites, temperatures, WLED palettes and custom palettes.
+- **Zones**: split the lamp into segments with the mouse, mirror, opacity, blend modes. "Save in the lamp" brings them back at startup.
+- **Presets and playlists**: created, edited and started from the page, stored in the lamp.
+- **Timer and transitions**: gradual dimming to fall asleep, style of the change between two effects.
+
+On a phone, the lamp list comes first, then the panel takes the whole screen.
+
+![On a phone](docs/telephone.jpg)
+
+## Planner
+
+![Planner](docs/planning.jpg)
+
+- Drag a scene, a lamp group or a GIF onto the week, move it, stretch it. Tap a slot to edit it in the panel, next to the week.
+- A group, or lamps of your choice: turn on, turn off, a color or an effect, at the brightness you want.
+- Set time, sunrise or sunset, several days at once.
+- At the end of a slot: lamps off or, if you prefer, back to what they were doing before.
+- Run by the server, with the page closed.
+
+## Workshop
+
+Tools to prepare, wire and create.
+
+### Panel simulator
 
 **"What would it look like if I placed my panels like this?"** The simulator answers without connecting anything, with a real WLED effect shown on your layout.
 
@@ -43,62 +78,42 @@
 - **Warnings**: overlapping panels, layouts too big for WLED.
 - **Back and forth with the lamp**: start from an existing lamp's layout, then copy the result into Wiring. Nothing is sent without your confirmation.
 
-### Virtual lamps
+#### Virtual lamps
 
 No hardware at hand? Create a virtual strip (up to 1500 LEDs) or matrix (up to 128 × 128). They are controlled like real lamps, with effects, segments and presets.
 
-## Guided wiring
+### Guided wiring
 
 - Strips and panels described on an animated diagram that follows the data path.
 - Chip type, pin, color order, direction, LEDs to skip, several outputs and current limit, each setting with its explanation.
 - **Tests on the lamp**: orientation, line alignment, colors, direction and LED count. Say what you see, the page corrects the diagram.
 - Warnings: pin used twice, unprotected power supply, too many LEDs on one output.
 
-## Room
+### Room
 
 - Each lamp with its shape: line, TV frame, circle, shelf, spiral, star, heart, matrix, or a path drawn by hand.
 - Photo of the room in the background, full screen, real or simulated light.
 
-## Control
+### GIF Studio
 
-- **Effects**: all of WLED's effects as animated thumbnails, with your colors. Search, favorites, sound, palette and 2D filters.
-- **Colors**: three colors per segment, whites, temperatures, WLED palettes and custom palettes.
-- **Segments**: split with the mouse, mirror, opacity, blend modes. "Save in the lamp" brings them back at startup.
-- **Lamp groups**: name a selection of lamps (lounge, upstairs…), then control it in one click. A lamp can be in several groups; its groups are shown when you select it.
-- **Presets and playlists**: created, edited and started from the page, stored in the lamp.
-- **Timer and transitions**: gradual dimming to fall asleep, style of the change between two effects.
-- **Device**: Wi-Fi signal, estimated power use, memory, version, access to WLED's configuration pages.
-
-For all lamps at once:
-
-- **All on, all off, turn off later**, overall brightness.
-- **Scenes**: one button puts several lamps back in the saved state.
-- **Group control**: tick lamps to adjust them together, or copy one lamp's state to the others.
-
-## Sync
-
-- Choose a leader and its followers: the link is kept by the lamps themselves, with the page closed.
-- Diagram of the links, summary in plain sentences and warnings about inconsistent settings.
-- "Realign" puts all animations back in phase.
-
-## GIF Studio
-
-- **50 ready-made animations**, sorted by type: nature, space, games, fun, holidays, travel and patterns.
+- **50 ready-made animations**, redrawn for the panel size and sorted by type: nature, space, games, fun, holidays, travel and patterns.
 - **Images, GIFs and videos**: framing, brightness, contrast, saturation and gamma.
 - **GIF search** by format, on GifCities and Wikimedia Commons.
 - Scrolling **text** and frame-by-frame **drawing**.
 - **Three ways to play**: GIF saved in the lamp, streaming from the page, or streaming from the server, which goes on with the page closed.
 - **One image across several lamps**, spread according to their place in the room.
 
-## Planner
+### Sync
 
-- Drag a scene, a lamp group or a GIF onto the week, move it, stretch it.
-- A group, or lamps of your choice: turn on, turn off, a color or an effect, at the brightness you want.
-- Set time, sunrise or sunset, several days at once.
-- At the end of a slot: lamps off or, if you prefer, back to what they were doing before.
-- Run by the server, with the page closed.
+- Choose a leader and its followers: the link is kept by the lamps themselves, with the page closed.
+- Diagram of the links, summary in plain sentences and warnings about inconsistent settings.
+- "Realign" puts all animations back in phase.
 
-## Home Assistant
+### Device
+
+Wi-Fi signal, estimated power use, memory, version, access to WLED's configuration pages.
+
+### Home Assistant
 
 - Tick the time, a temperature or any other sensor: the text appears in the chosen segment and stays up to date, with the page closed.
 - While Home Assistant restarts, the clock keeps running and the last value stays on display for 15 minutes; it then becomes "--" and comes back on its own.
@@ -107,8 +122,8 @@ For all lamps at once:
 To connect Home Assistant:
 
 1. In Home Assistant: your profile › Security › Long-lived access tokens › Create token.
-2. In WLED Studio: **Home Assistant** tab, paste the address and the token.
-3. In **Control**, choose a segment, then **Show information**.
+2. In WLED Studio: **Workshop**, then **Home Assistant**: paste the address and the token.
+3. In **Home**, tap a lamp, then **Home info** and **Choose the info**.
 
 ## Everywhere
 
@@ -119,7 +134,7 @@ To connect Home Assistant:
 
 ## Install
 
-You need at least one WLED lamp on your local network. Nothing has to be installed in the lamp. The installer's own messages are in French.
+You need at least one WLED lamp on your local network. Nothing has to be installed in the lamp.
 
 ### Unraid
 
@@ -129,7 +144,7 @@ Download [`wled-studio-install.sh`](wled-studio-install.sh), copy it to your ser
 bash wled-studio-install.sh
 ```
 
-The script creates the container, picks a free port and shows the password ("Mot de passe"). Run a newer version to update: password, port and settings are kept.
+The script creates the container, picks a free port and shows the password. Its messages follow the Unraid language (French or English); to choose, add `en` or `fr` at the end of the command. Run a newer version to update: password, port and settings are kept.
 
 ### Docker Compose
 

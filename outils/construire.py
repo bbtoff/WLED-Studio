@@ -5,11 +5,11 @@ racine = pathlib.Path(__file__).resolve().parent.parent
 sortie = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else racine / "wled-studio-install.sh")
 tampon = io.BytesIO()
 with tarfile.open(fileobj=tampon, mode="w:gz", compresslevel=9) as t:
-    for nom in ("index.html", "server.py", "template.xml"):
+    for nom in ("index.html", "server.py", "template.xml", "template.en.xml"):
         data = (racine / "app" / nom).read_bytes().replace(b"\r\n", b"\n")
         info = tarfile.TarInfo(nom)
         info.size, info.mode = len(data), 0o644
         t.addfile(info, io.BytesIO(data))
 entete = (racine / "outils" / "entete.sh").read_bytes().replace(b"\r\n", b"\n")
 sortie.write_bytes(entete + base64.encodebytes(tampon.getvalue()))
-print(sortie, sortie.stat().st_size, "octets")
+print(sortie, sortie.stat().st_size, "octets / bytes")

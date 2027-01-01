@@ -8,24 +8,61 @@
 
 ⬇️ [Télécharger la vidéo en meilleure qualité (MP4, 11 Mo)](https://github.com/bbtoff/WLED-Studio/raw/main/docs/demo.mp4)
 
-> Démonstration **simulée** : les lampes et les valeurs de Home Assistant sont fictives. Les effets sont calculés par le vrai moteur de WLED, embarqué dans la page.
+> Démonstration **simulée** : les lampes et les valeurs de Home Assistant sont fictives. Les effets sont calculés par le vrai moteur de WLED, embarqué dans la page. La vidéo montre encore l'ancienne disposition de l'interface ; les captures ci-dessous sont à jour.
 
 *English documentation: [README.en.md](README.en.md). The interface is available in English and French.*
 
 ## En bref
 
-| Écran | À quoi il sert |
-|---|---|
-| [Simulateur](#simulateur-de-panneaux) | Essayer une disposition de panneaux avant de les poser |
-| [Montage](#montage-guidé) | Décrire rubans et panneaux, puis vérifier avec des tests sur la lampe |
-| [Scène](#scène) | Voir toute la pièce avec la lumière réelle de chaque lampe |
-| [Contrôle](#contrôle) | Effets, couleurs, segments, groupes de lampes, préréglages, playlists, minuterie |
-| [Synchro](#synchro) | Faire suivre plusieurs lampes |
-| [Studio GIF](#studio-gif) | Animations, images, vidéos, textes, dessins et streaming |
-| [Planning](#planning) | Programmer la semaine à la souris |
-| [Home Assistant](#home-assistant) | Afficher l'heure et les valeurs de vos capteurs |
+Trois onglets suffisent, avec le même principe partout : à gauche ce que vous regardez, à droite un seul panneau pour tout régler.
 
-## Simulateur de panneaux
+![Maison](docs/maison.jpg)
+
+| Onglet | À quoi il sert |
+|---|---|
+| [Maison](#maison) | Voir la pièce, toucher une lampe, et tout régler au même endroit : effet, couleur, animation, texte, infos, horaires |
+| [Planning](#planning) | Programmer la semaine à la souris |
+| [Atelier](#atelier) | [Studio GIF](#studio-gif), [Scène](#scène), [Montage](#montage-guidé), [Simulateur](#simulateur-de-panneaux), [Synchro](#synchro), Appareil et [Home Assistant](#home-assistant) |
+
+## Maison
+
+Touchez une lampe : son panneau pose deux questions.
+
+- **Quoi ?** Un effet, une couleur, une animation, un texte, les infos de la maison ou un préréglage.
+- **Quand ?** Maintenant, avec une extinction après un délai, ou chaque semaine : le planning reprend ce que la lampe montre.
+
+![Animations](docs/animations.jpg)
+
+- **Recherche** : tapez ce que vous voulez faire, par exemple « température » ou « minuterie », et le bon réglage s'ouvre.
+- **Plusieurs lampes ensemble** : ajoutez-les avec « Régler avec », copiez l'état de la première, ou gardez-les synchronisées même page fermée.
+- **Groupes de lampes** : donnez un nom à une sélection (salon, étage…), puis retrouvez-la d'un clic. Une lampe peut être dans plusieurs groupes.
+- **Ambiances** : un bouton remet plusieurs lampes dans l'état enregistré.
+- **Toute la maison** : tout allumer, tout éteindre, éteindre plus tard, luminosité générale.
+- **Effets** : tous ceux de WLED en vignettes animées, avec vos couleurs. Recherche, favoris, filtres son, palette et 2D.
+- **Couleurs** : trois couleurs par segment, blancs, températures, palettes de WLED et création de palettes.
+- **Zones** : découpage de la lampe en segments à la souris, miroir, opacité, modes de mélange. « Enregistrer dans la lampe » les fait revenir au démarrage.
+- **Préréglages et playlists** : créés, modifiés et lancés depuis la page, stockés dans la lampe.
+- **Minuterie et transitions** : baisse progressive pour s'endormir, style de passage entre deux effets.
+
+Sur téléphone, la liste des lampes s'affiche d'abord, puis le panneau occupe tout l'écran.
+
+![Sur téléphone](docs/telephone.jpg)
+
+## Planning
+
+![Planning](docs/planning.jpg)
+
+- Glissez une ambiance, un groupe de lampes ou un GIF sur la semaine, déplacez-le, étirez-le. Touchez un créneau pour le régler dans le panneau, à côté de la semaine.
+- Un groupe, ou des lampes au choix : allumer, éteindre, une couleur ou un effet, avec la luminosité voulue.
+- Heure fixe, lever ou coucher du soleil, plusieurs jours à la fois.
+- À la fin d'un créneau : lampes éteintes ou, au choix, retour à ce qu'elles faisaient avant.
+- Exécuté par le serveur, page fermée.
+
+## Atelier
+
+Les outils pour préparer, brancher et créer.
+
+### Simulateur de panneaux
 
 **« Qu'est-ce que ça donnerait si je posais mes panneaux comme ça ? »** Le simulateur répond sans rien brancher, avec un vrai effet WLED affiché sur votre disposition.
 
@@ -45,43 +82,34 @@
 |---|---|
 | ![Avant réglage](docs/simulateur-avant.jpg) | ![Montage](docs/montage.jpg) |
 
-### Lampes virtuelles
+#### Lampes virtuelles
 
 Pas de matériel sous la main ? Créez un ruban (jusqu'à 1500 LED) ou une matrice (jusqu'à 128 × 128) virtuels. Ils se pilotent comme de vraies lampes, avec effets, segments et préréglages.
 
-## Montage guidé
+### Montage guidé
 
 - Rubans et panneaux décrits sur un schéma animé qui suit le trajet des données.
 - Type de puce, broche, ordre des couleurs, sens, LED à ignorer, plusieurs sorties et limite de courant, chaque réglage avec son explication.
 - **Tests sur la lampe** : orientation, alignement des lignes, couleurs, sens et comptage des LED. Dites ce que vous voyez, la page corrige le schéma.
 - Alertes : broche utilisée deux fois, alimentation sans protection, trop de LED sur une sortie.
 
-## Scène
+### Scène
 
 ![Scène](docs/scene.jpg)
 
 - Chaque lampe avec sa forme : ligne, cadre de télé, cercle, étagère, spirale, étoile, cœur, matrice, ou tracé dessiné à la main.
 - Photo de la pièce en fond, plein écran, lumière réelle ou simulée.
 
-## Contrôle
+### Studio GIF
 
-![Effets](docs/effets.jpg)
+- **50 animations prêtes**, redessinées selon la taille du panneau et classées par type : nature, espace, jeux, drôles, fêtes, voyage et motifs.
+- **Images, GIF et vidéos** : cadrage, luminosité, contraste, saturation et gamma.
+- **Recherche de GIF** par format, sur GifCities et Wikimedia Commons.
+- **Texte** défilant et **dessin** image par image.
+- **Trois façons de jouer** : GIF enregistré dans la lampe, streaming depuis la page, ou streaming depuis le serveur, qui continue page fermée.
+- **Une image sur plusieurs lampes**, répartie selon leur place dans la scène.
 
-- **Effets** : tous ceux de WLED en vignettes animées, avec vos couleurs. Recherche, favoris, filtres son, palette et 2D.
-- **Couleurs** : trois couleurs par segment, blancs, températures, palettes de WLED et création de palettes.
-- **Segments** : découpage à la souris, miroir, opacité, modes de mélange. « Enregistrer dans la lampe » les fait revenir au démarrage.
-- **Groupes de lampes** : donnez un nom à une sélection de lampes (salon, étage…), puis pilotez-la d'un clic. Une lampe peut être dans plusieurs groupes ; ses groupes s'affichent quand vous la choisissez.
-- **Préréglages et playlists** : créés, modifiés et lancés depuis la page, stockés dans la lampe.
-- **Minuterie et transitions** : baisse progressive pour s'endormir, style de passage entre deux effets.
-- **Appareil** : signal Wi-Fi, consommation estimée, mémoire, version, accès aux pages de configuration de WLED.
-
-Pour toutes les lampes à la fois :
-
-- **Tout allumer, tout éteindre, éteindre plus tard**, luminosité générale.
-- **Ambiances** : un bouton remet plusieurs lampes dans l'état enregistré.
-- **Pilotage groupé** : cochez des lampes pour les régler ensemble, ou copiez l'état de l'une vers les autres.
-
-## Synchro
+### Synchro
 
 ![Synchro](docs/synchro.jpg)
 
@@ -89,28 +117,11 @@ Pour toutes les lampes à la fois :
 - Schéma des liaisons, résumé en phrases claires et signalement des réglages incohérents.
 - « Recaler » remet toutes les animations en phase.
 
-## Studio GIF
+### Appareil
 
-![Animations](docs/animations.jpg)
+Signal Wi-Fi, consommation estimée, mémoire, version, accès aux pages de configuration de WLED.
 
-- **50 animations prêtes**, classées par type : nature, espace, jeux, drôles, fêtes, voyage et motifs.
-- **Images, GIF et vidéos** : cadrage, luminosité, contraste, saturation et gamma.
-- **Recherche de GIF** par format, sur GifCities et Wikimedia Commons.
-- **Texte** défilant et **dessin** image par image.
-- **Trois façons de jouer** : GIF enregistré dans la lampe, streaming depuis la page, ou streaming depuis le serveur, qui continue page fermée.
-- **Une image sur plusieurs lampes**, répartie selon leur place dans la scène.
-
-## Planning
-
-![Planning](docs/planning.jpg)
-
-- Glissez une ambiance, un groupe de lampes ou un GIF sur la semaine, déplacez-le, étirez-le.
-- Un groupe, ou des lampes au choix : allumer, éteindre, une couleur ou un effet, avec la luminosité voulue.
-- Heure fixe, lever ou coucher du soleil, plusieurs jours à la fois.
-- À la fin d'un créneau : lampes éteintes ou, au choix, retour à ce qu'elles faisaient avant.
-- Exécuté par le serveur, page fermée.
-
-## Home Assistant
+### Home Assistant
 
 ![Home Assistant](docs/home-assistant.jpg)
 
@@ -121,8 +132,8 @@ Pour toutes les lampes à la fois :
 Pour relier Home Assistant :
 
 1. Dans Home Assistant : votre profil › Sécurité › Jetons d'accès longue durée › Créer un jeton.
-2. Dans WLED Studio : onglet **Home Assistant**, collez l'adresse et le jeton.
-3. Dans **Contrôle**, choisissez un segment, puis **Afficher des infos**.
+2. Dans WLED Studio : **Atelier**, puis **Home Assistant** : collez l'adresse et le jeton.
+3. Dans **Maison**, touchez une lampe, puis **Infos maison** et **Choisir les infos**.
 
 ## Et partout
 
@@ -144,7 +155,7 @@ Téléchargez [`wled-studio-install.sh`](wled-studio-install.sh), copiez-le sur 
 bash wled-studio-install.sh
 ```
 
-Le script crée le conteneur, choisit un port libre et affiche le mot de passe. Relancez une version plus récente pour mettre à jour : le mot de passe, le port et vos réglages sont conservés.
+Le script crée le conteneur, choisit un port libre et affiche le mot de passe. Ses messages suivent la langue d'Unraid (français ou anglais) ; pour choisir, ajoutez `fr` ou `en` à la fin de la commande. Relancez une version plus récente pour mettre à jour : le mot de passe, le port et vos réglages sont conservés.
 
 ### Docker Compose
 
