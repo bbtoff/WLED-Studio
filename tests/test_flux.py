@@ -37,6 +37,12 @@ S.fluxes.clear(); L.cmds.clear(); n=len(L.frames); S.flux_restore(); time.sleep(
 rq("POST",Q.replace("ms=40","ms=1000"),zlib.compress(fr[3])); time.sleep(.3); L.frames.clear(); time.sleep(5); g=[b[0]-a[0] for a,b in zip(L.frames,L.frames[1:])]; ok("image fixe entretenue",g and max(g)<2.2,[round(x,2) for x in g])
 L.cmds.clear(); r=rq("DELETE",f"/api/flux/{IP}"); ok("arrêt",r[1]=={"arrete":True} and {"live":False} in L.cmds and not os.listdir(D+"/flux"),L.cmds)
 n=len(L.frames); time.sleep(1.2); ok("plus rien ensuite",len(L.frames)==n and rq("GET","/api/flux")[1]=={})
+# envoi allégé : seuls les points qui changent, un message jamais coupé entre deux paquets réseau
+im=bytes(N); mo=bytearray(im); mo[300:303]=b"abc"; mo=bytes(mo); ok("zones",S.zones(mo,im)==[[288,312]] and S.zones(im,im)==[] and S.zones(im,im,(0,))==[[0,24]])
+gr=bytes(range(256))*48; lots=list(S.ddp_lots(gr,[[0,len(gr)]],1410)); ok("un lot tient dans un paquet",max(map(len,lots))<=1430 and len(lots)==9,[len(x) for x in lots])
+mi=[bytes(1536)]; [mi.append(mi[-1][:k*30]+b"\xff\x10\x20"+mi[-1][k*30+3:]) for k in range(1,40)]; L.frames.clear(); rq("POST",Q,zlib.compress(b"".join(mi))); time.sleep(3); f=L.frames[:]
+ok("images allégées exactes",len(f)>50 and all(x in mi for _,x in f),len(f)); F=S.Flux({"ip":IP,"mac":"","taille":N,"ms":40},b"".join(mi)); p=sum(len(x) for x in F.lots(mi[5],mi[4],L.info,0,0)); ok("bien moins d'octets",p<N/8,p)
+_g=S.led_delai; S.led_delai=lambda ip: 123; L.frames.clear(); rq("POST",Q,zlib.compress(b"".join(mi))); time.sleep(4); f=L.frames[1:]; r=(len(f)-1)/(f[-1][0]-f[0][0]); ok("cadence des LED respectée",6<r<8,round(r,1)); S.led_delai=_g; rq("DELETE",f"/api/flux/{IP}")
 # ancienne lampe
 L.info.update(ver="0.15.3",vid=2508020); L.frames.clear(); rq("POST",Q,z); time.sleep(3); f=L.frames; ok("JSON ancien",len(f)>15 and all(x in fr for _,x in f),len(f))
 S.play({"on":True,"seg":[{"id":0}]},IP,None); ok("ambiance arrête le flux",not S.fluxes)

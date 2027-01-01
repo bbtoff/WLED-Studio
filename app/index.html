@@ -1593,6 +1593,8 @@ const EN_MOTIFS = [
   ["{}, {}, {d} image‹s›", "{1t}, {2t}, {3} frame{3#|s}"],
   ["{}, {d} image‹s›", "{1t}, {2} frame{2#|s}"],
   ["Gardé pour {}. Vous pouvez maintenant le placer dans le planning.", "Kept for {1}. You can now place it in the planner."],
+  ["{d} images/s", "{1} fps"],
+  ["Image ramenée à {d} × {d}, la taille de la lampe : plus grande, elle la ralentirait pour rien.", "Image reduced to {1} × {2}, the lamp's size: a larger one would only slow it down."],
   ["Le serveur diffuse vers {}. Vous pouvez fermer cette page.", "The server is streaming to {1}. You can close this page."],
   ["La boucle est longue : elle est jouée à {d} images par seconde.", "The loop is long: it plays at {1} frames per second."],
   ["Enregistré sur la lampe sous le nom {}. Il continue de tourner même si vous fermez cette page.", "Saved on the lamp as {1}. It keeps playing even if you close this page."],
@@ -2032,16 +2034,20 @@ const Gif = {
   encode(frames, w, hh, { colors = 256, dither = false } = {}) {
     // regroupe les images identiques qui se suivent
     const fr = []; for (const f of frames) { const p = fr[fr.length - 1]; if (p && p.ms + f.ms < 60000 && same(p.d, f.d)) p.ms += f.ms; else fr.push({ d: f.d, ms: f.ms }); }
-    const pal = quantize(fr, Math.min(colors, 256)); let bits = 1; while (1 << bits < pal.length) bits++;
+    const pal = quantize(fr, Math.min(colors, 255)), T = pal.length; let bits = 1; while (1 << bits < pal.length + 1) bits++; // T : la couleur « inchangé »
     const out = new Bytes(); out.str('GIF89a'); out.u16(w); out.u16(hh); out.u8(0x80 | (bits - 1)); out.u8(0); out.u8(0);
     for (let i = 0; i < 1 << bits; i++) { const c = pal[i] || [0, 0, 0]; out.u8(c[0]); out.u8(c[1]); out.u8(c[2]); }
     out.u8(0x21); out.u8(0xFF); out.u8(11); out.str('NETSCAPE2.0'); out.u8(3); out.u8(1); out.u16(0); out.u8(0);
-    const near = nearest(pal); let acc = 0, spent = 0;
-    for (const f of fr) {
-      acc += f.ms; const cs = Math.max(2, Math.round(acc / 10) - spent); spent += cs;
-      out.u8(0x21); out.u8(0xF9); out.u8(4); out.u8(4); out.u16(cs); out.u8(0); out.u8(0);
-      out.u8(0x2C); out.u16(0); out.u16(0); out.u16(w); out.u16(hh); out.u8(0);
-      lzw(out, index(f.d, w, hh, pal, near, dither), Math.max(2, bits));
+    const near = nearest(pal); let acc = 0, spent = 0, av = null;
+    for (const f of fr) { // après la première image, seul le rectangle qui change est écrit : la lampe a bien moins à décoder
+      acc += f.ms; const cs = Math.max(2, Math.round(acc / 10) - spent), px = index(f.d, w, hh, pal, near, dither); spent += cs; let x0 = 0, y0 = 0, W = w, H = hh, z = px;
+      if (av) {
+        let x1 = -1, y1 = -1; x0 = w; y0 = hh; for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) if (px[y * w + x] !== av[y * w + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; }
+        if (x1 < 0) x0 = y0 = x1 = y1 = 0; W = x1 - x0 + 1; H = y1 - y0 + 1; z = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y + y0) * w + x + x0; z[y * W + x] = px[k] === av[k] ? T : px[k]; }
+      }
+      out.u8(0x21); out.u8(0xF9); out.u8(4); out.u8(av ? 5 : 4); out.u16(cs); out.u8(av ? T : 0); out.u8(0);
+      out.u8(0x2C); out.u16(x0); out.u16(y0); out.u16(W); out.u16(H); out.u8(0);
+      lzw(out, z, Math.max(2, bits)); av = px;
     }
     out.u8(0x3B); return out.done();
     function same(a, b) { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
@@ -2636,6 +2642,8 @@ const Stream = {
 addEventListener('pagehide', () => Stream.stop(true));
 
 /* ───────── Flux du serveur : la page fabrique la boucle une fois, le conteneur la joue ensuite sans elle ───────── */
+/* Garde la couleur précédente d'un point quand l'écart ne se voit pas : la lampe n'a alors rien à recevoir pour lui. L'écart ne s'accumule pas. */
+function poser(im, av, tol = 5) { for (let i = 0; i < im.length; i += 3) if (Math.abs(im[i] - av[i]) <= tol && Math.abs(im[i + 1] - av[i + 1]) <= tol && Math.abs(im[i + 2] - av[i + 2]) <= tol && (im[i] | im[i + 1] | im[i + 2])) { im[i] = av[i]; im[i + 1] = av[i + 1]; im[i + 2] = av[i + 2]; } return im; }
 const Flux = {
   list: {}, busy: false, MAX: 24 << 20,
   of(l) { return RELAIS && !l.demo && this.list[l.ip] || null; },
@@ -2653,7 +2661,7 @@ const Flux = {
     let D = dur * 1000, n; if (kind === 'media' || kind === 'anim') D = src.dur; else if (kind === 'txt') D = src.durFor(w, hh); // image fixe ou texte immobile : 0
     if (kind === 'draw') { D = src.dur; n = src.frames.length; } else n = D ? Math.max(1, Math.round(D * fps / 1000)) : 1; if (n > max) { if (kind === 'draw') throw new Error('le dessin a trop d’images'); n = max; }
     const ms = D ? clamp(D / n, 20, 60000) : 1000, s = kind === 'fx' ? new FxSource(structuredClone(src.seg)) : src, out = [];
-    try { for (let i = 0; i < n; i++) { const t = (i + (kind === 'fx' ? 0 : .001)) * ms; if (s.seek) await s.seek(t); const d = s.draw(w, hh, t); out.push(spread ? fromScene(l, d) : d.slice()); if (i % 12 === 0) { step(i / n); await sleep(0); } } } finally { s.endExport?.(); }
+    try { for (let i = 0; i < n; i++) { const t = (i + (kind === 'fx' ? 0 : .001)) * ms; if (s.seek) await s.seek(t); const d = s.draw(w, hh, t), im = spread ? fromScene(l, d) : d.slice(); if (kind !== 'draw' && out.length) poser(im, out[out.length - 1]); out.push(im); if (i % 12 === 0) { step(i / n); await sleep(0); } } } finally { s.endExport?.(); }
     return { size, ms, n, z: await new Response(new Blob(out).stream().pipeThrough(new CompressionStream('deflate'))).blob(), slow: kind !== 'draw' && D && n / D * 1000 < fps * .9 ? n / D * 1000 : 0 };
   },
   async start(src, kind, targets, opt, step = () => { }) {
@@ -3617,7 +3625,7 @@ function studioView() {
   };
   /* choix automatique : mémoire de la lampe si possible, sinon streaming */
   const play = async () => {
-    const l = T(); if (!l) return toast('Aucune lampe connectée.', 'err'); const g = await make(); if (!g) return; const fx = imageFx(l);
+    const l = T(); if (!l) return toast('Aucune lampe connectée.', 'err'); if (l.is2D && (st.w > l.w || st.h > l.h)) { [st.w, st.h] = targetSize(l); dirty(); buildSrc(); syncAll(right); toast(`Image ramenée à ${st.w} × ${st.h}, la taille de la lampe : plus grande, elle la ralentirait pour rien.`); } const g = await make(); if (!g) return; const fx = imageFx(l);
     const why = l.demo ? 'Lampe virtuelle' : fx < 0 ? 'Le micrologiciel de cette lampe ne sait pas lire les GIF' : !fits(l, g.b) ? 'Le GIF est trop gros pour la mémoire de la lampe' : st.w > 320 || st.h > 320 ? 'Le GIF dépasse 320 pixels, la limite de WLED' : null;
     const go2 = m => { st.stream = new Set([l.ip]); if (RELAIS && !l.demo) return serve(m + '. '); startStream(); syncAll(right); report(g, [h('p.note', {}, m + ' : il est envoyé en streaming. Gardez cette page ouverte.')]); }; if (why) return go2(why);
     const name = st.name.replace(/[^\w-]/g, '_').slice(0, 24) + '.gif'; Stream.stop(); if (Flux.of(l)) await Flux.stop(l); report(g, [h('p', {}, 'Envoi vers la lampe…')]);
@@ -3630,7 +3638,7 @@ function studioView() {
     h('fieldset', {}, h('legend', {}, 'Format'), h('div.stack', {}, L.length ? select('Pour la lampe', L.map(l => [l.ip, `${l.name} (${l.w} × ${l.h})`]), () => st.target, v => { const old = st.target; st.target = v; if (st.stream.size === 1 && st.stream.has(old)) st.stream = new Set([v]); [st.w, st.h] = targetSize(T()); dirty(); render(); }) : null, h('div.nums', {}, number('Largeur', () => st.w, v => { st.w = clamp(v, 1, 320); dirty(); buildSrc(); }, { min: '1', max: '320' }), number('Hauteur', () => st.h, v => { st.h = clamp(v, 1, 320); dirty(); buildSrc(); }, { min: '1', max: '320' })), slider('Images par seconde', 1, 40, () => st.fps, v => { st.fps = v; dirty(); if (Stream.on) startStream(); }), st.kind !== 'draw' && slider('Durée', .1, 60, () => st.dur, v => { st.dur = v; dirty(); }, { step: .1, fmt: v => v.toFixed(1).replace('.', virg()) + ' s' }), select('Couleurs', { 256: '256', 128: '128', 64: '64', 32: '32', 16: '16', 8: '8' }, () => st.colors, v => { st.colors = v; dirty(); }), toggle('Tramage', () => st.dither, v => { st.dither = v; dirty(); }, 'Adoucit les dégradés, mais alourdit le fichier'))),
     h('fieldset', {}, h('legend', {}, 'GIF'), h('div.stack', {}, L.length ? btn('Jouer sur la lampe', play, 'main') : null, btn('Télécharger le GIF', dl), res, files)),
     L.length ? h('fieldset', {}, h('legend', {}, 'Streaming'), h('div.stack', {}, h('p', {}, 'Cette page calcule les images et les envoie en continu. Pas de limite de taille, et la lampe n’a rien à stocker.'), h('div.checks', {}, L.map(l => toggle(l.name, () => st.stream.has(l.ip), v => { v ? st.stream.add(l.ip) : st.stream.delete(l.ip); if (Stream.on) startStream(); }))), L.length > 1 && toggle('Répartir l’image selon la scène', () => st.spread, v => { st.spread = v; if (Stream.on) startStream(); }, 'Chaque lampe affiche le morceau d’image correspondant à sa place dans la scène'), h('button.btn', { type: 'button', sync: e => { e.textContent = Stream.on ? 'Arrêter le flux' : 'Diffuser en direct'; e.classList.toggle('main', Stream.on); }, onclick: () => Stream.on ? Stream.stop() : startStream() }), stat, RELAIS ? h('p', {}, 'Le serveur peut aussi garder la boucle et la jouer sans cette page, même après un redémarrage. Éteindre la lampe met le flux en pause, la rallumer le reprend.') : null, RELAIS ? btn('Diffuser depuis le serveur', () => serve(), 'main') : null, RELAIS ? btn('Garder pour le planning', () => serve('', Date.now().toString(36))) : null,
-      RELAIS ? h('div', { sync: e => { if (e._k === Flux.key) return; e._k = Flux.key; e.replaceChildren(...Object.entries(Flux.list).map(([ip, f]) => { const l = lamps.get(ip) || { ip, name: ip }; return h('div.file', {}, h('span', {}, `${l.name} : ${f.nom}`), h('small', {}, { diffuse: 'en cours', eteinte: 'en pause', attente: 'connexion…' }[f.etat] || ''), btn('Arrêter', () => Flux.stop(l), 'sm')); })); } }) : null, select('Protocole', { auto: 'Automatique', ddp: 'DDP binaire (WLED 16 et plus)', json: 'JSON (anciennes versions, lent)' }, () => store.get('proto', 'auto'), v => store.set('proto', v)))) : null);
+      RELAIS ? h('div', { sync: e => { if (e._k === Flux.key) return; e._k = Flux.key; e.replaceChildren(...Object.entries(Flux.list).map(([ip, f]) => { const l = lamps.get(ip) || { ip, name: ip }; return h('div.file', {}, h('span', {}, `${l.name} : ${f.nom}`), h('small', {}, { diffuse: 'en cours', eteinte: 'en pause', attente: 'connexion…' }[f.etat] || ''), h('small', {}, f.etat === 'diffuse' && f.ips ? `${Math.round(f.ips)} images/s` : ''), btn('Arrêter', () => Flux.stop(l), 'sm')); })); } }) : null, select('Protocole', { auto: 'Automatique', ddp: 'DDP binaire (WLED 16 et plus)', json: 'JSON (anciennes versions, lent)' }, () => store.get('proto', 'auto'), v => store.set('proto', v)))) : null);
   setTimeout(buildSrc); setTimeout(fileList, 50);
   return atelier('studio', [pv, aide('studio')], [h('h3', {}, 'Quoi ?'), h('div.chips', {}, Object.entries(S).map(([k, n]) => h('button', { type: 'button', 'aria-pressed': String(st.kind === k), onclick: () => { st.kind = k; if (Stream.on && srcOf()) startStream(); render(); } }, n))), left, right]);
 }

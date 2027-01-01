@@ -264,6 +264,7 @@ def scan_all():
 # ───────── Flux joués par le serveur : la boucle d'images est gardée ici et continue page fermée ─────────
 FLUX_DIR = os.path.join(DATA, "flux")
 FLUX_MAX, FLUX_TOTAL = 24 << 20, 96 << 20  # octets d'images décompressées : par lampe, et en tout
+EOR = getattr(socket, "MSG_EOR", 0) if sys.platform == "linux" else 0  # chaque envoi garde son propre paquet réseau
 fluxes, flux_lock = {}, threading.RLock()  # mac de la lampe → Flux
 
 
@@ -279,6 +280,60 @@ def ws_send(op, data):
     return bytes([head[0], head[1] | 128]) + head[2:] + key + xor(data, key)
 
 
+BLOC = 24  # 8 points : plus petite zone comparée d'une image à l'autre
+SEGMENT = 1428  # un envoi tient dans un seul paquet réseau de l'ESP32, qui ignore les messages coupés en deux
+
+
+def zones(new, old, force=()):
+    """Zones [début, fin[ de new qui diffèrent de old ; force : blocs envoyés de toute façon. Deux zones presque voisines sont réunies."""
+    out = []
+    for o in range(0, len(new), BLOC):
+        if new[o:o + BLOC] != old[o:o + BLOC] or o // BLOC in force:
+            if out and o - out[-1][1] <= BLOC:
+                out[-1][1] = min(len(new), o + BLOC)
+            else:
+                out.append([o, min(len(new), o + BLOC)])
+    return out
+
+
+def ddp_lots(d, spans, step):
+    """Messages DDP groupés en lots d'un paquet réseau au plus. Le dernier message porte l'ordre d'afficher."""
+    parts = [(o, min(b, o + step)) for a, b in spans for o in range(a, b, step)]
+    lot = b""
+    for n, (a, b) in enumerate(parts):
+        m = ws_send(2, bytes([2, 0x40 | (n == len(parts) - 1), 0, 0x0B, 1]) + a.to_bytes(4, "big") + (b - a).to_bytes(2, "big") + d[a:b])
+        if lot and len(lot) + len(m) > SEGMENT:
+            yield lot
+            lot = b""
+        lot += m
+    if lot:
+        yield lot
+
+
+def en_route(s):
+    """Octets envoyés que la lampe n'a pas encore reçus. 0 si le système ne sait pas le dire."""
+    try:
+        import fcntl
+        return int.from_bytes(fcntl.ioctl(s, 0x5411, b"\0\0\0\0"), sys.byteorder)  # SIOCOUTQ
+    except (ImportError, OSError):
+        return 0
+
+
+def led_delai(ip):
+    """Millisecondes qu'il faut à la lampe pour rafraîchir ses LED, d'après son montage. 0 si inconnu, ou pour un panneau HUB75."""
+    c = http.client.HTTPConnection(ip, 80, timeout=5)
+    try:
+        c.request("GET", "/json/cfg", headers={"Connection": "close"})
+        r = c.getresponse()
+        ins = json.loads(r.read(1 << 18))["hw"]["led"]["ins"] if r.status == 200 else []
+        us = {21: 30, 22: 30, 23: 30, 24: 60, 25: 30, 26: 60, 27: 30, 28: 60, 29: 80, 30: 40, 31: 40, 32: 50, 33: 30, 34: 100}  # par LED, selon la puce
+        return max((int(b.get("len", 0)) * us.get(int(b.get("type", 0)) & 127, 0) / 1000 for b in ins), default=0)  # les sorties travaillent en même temps
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, http.client.HTTPException):
+        return 0
+    finally:
+        c.close()
+
+
 class Flux:
     """Joue une boucle d'images sur une lampe. L'horloge est commune : deux lampes qui jouent la même boucle restent ensemble."""
 
@@ -287,6 +342,7 @@ class Flux:
         self.ip, self.size, self.ms = meta["ip"], int(meta["taille"]), float(meta["ms"])
         self.count = len(frames) // self.size
         self.state, self.halt, self.quiet, self.looked = "attente", threading.Event(), False, 0
+        self.pace = self.leds = 0
         self.thread = threading.Thread(target=self.run, daemon=True)
 
     def run(self):
@@ -315,18 +371,26 @@ class Flux:
                 return probe(ip, 5)
         return None
 
-    def packets(self, i, info, seg):
-        d, old = self.frames[i * self.size:(i + 1) * self.size], info.get("arch") == "esp8266"
+    def image(self, i):
+        return self.frames[i * self.size:(i + 1) * self.size]
+
+    def lots(self, d, old, info, seg, tour):
+        """Ce qu'il faut envoyer pour passer de l'image old à l'image d. old à None : image entière."""
+        ancienne = info.get("arch") == "esp8266"
         if self.binary(info):
-            step = 510 if old else 1410
-            for o in range(0, len(d), step):
-                part = d[o:o + step]
-                yield 2, bytes([2, 0x40 | (o + step >= len(d)), 0, 0x0B, 1]) + o.to_bytes(4, "big") + len(part).to_bytes(2, "big") + part
+            if old is None:
+                spans = [[0, len(d)]]
+            else:  # en plus des changements, un quarantième de l'image à chaque fois : une zone perdue se répare seule en 2 s
+                n = -(-len(d) // BLOC)
+                spans = zones(d, old, range(n * (tour % 40) // 40, n * (tour % 40 + 1) // 40))
+                if sum(b - a + 19 for a, b in spans) > len(d):
+                    spans = [[0, len(d)]]
+            yield from ddp_lots(d, spans or [[0, min(len(d), BLOC)]], 510 if ancienne else 1410)
         else:
-            step = 45 if old else 140
+            step = 45 if ancienne else 140
             for a in range(0, len(d) // 3, step):
                 leds = [d[k * 3:k * 3 + 3].hex().upper() for k in range(a, min(len(d) // 3, a + step))]
-                yield 1, json.dumps({"seg": {"id": seg, "i": [a, *leds]}}, separators=(",", ":")).encode()
+                yield ws_send(1, json.dumps({"seg": {"id": seg, "i": [a, *leds]}}, separators=(",", ":")).encode())
 
     def binary(self, info):
         if self.meta.get("proto") in ("ddp", "json"):
@@ -338,7 +402,9 @@ class Flux:
         info = self.locate()
         if not info:
             raise OSError("lampe absente")
-        pace = max(self.ms, 0 if self.binary(info) else 110) / 1000
+        delai = led_delai(self.ip)
+        self.leds = base = max(self.ms, 0 if self.binary(info) else 110, delai * 1.1 + 4 if delai else 0) / 1000  # aller plus vite que les LED ferait sauter des images au hasard
+        pace, frein, vus, rates, mesure, tenir, calme = base, 0, 0, 0, time.monotonic(), 20, time.monotonic()
         with socket.create_connection((self.ip, 80), 8) as s:
             s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             s.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 16384)  # Wi-Fi saturé : on saute des images plutôt que de prendre du retard
@@ -359,25 +425,41 @@ class Flux:
                 self.wake = False
             s.sendall(ws_send(1, b'{"v":true}'))
             heard = asked = time.monotonic()
-            lit, seg, shown, sent = None, 0, None, 0.0
+            lit, seg, shown, sent, tour, attend = None, 0, None, 0.0, 0, None
             try:
                 while not self.halt.is_set():
                     now, clock = time.monotonic(), time.time()
                     slot = int(clock / pace)
                     if lit:  # lampe éteinte : le flux attend qu'on la rallume
                         i = int(slot * pace * 1000 / self.ms + 1e-6) % self.count
-                        new = i != shown and (shown is None or self.frames[i * self.size:(i + 1) * self.size] != self.frames[shown * self.size:(shown + 1) * self.size])
-                        if new or now - sent > 1:  # sans nouvelle image, la lampe quitterait le flux après 2,5 s
-                            for op, data in self.packets(i, info, seg):
-                                s.sendall(ws_send(op, data))
-                            shown, sent = i, now
+                        if now - sent > 1.5:
+                            shown = None
+                        d = self.image(i)
+                        if shown is None or i != shown and d != self.image(shown) or now - sent > 1:  # sans nouvelle image, la lampe quitterait le flux après 2,5 s
+                            if shown is not None and en_route(s) > 2 * SEGMENT:  # la lampe n'a pas fini de recevoir : on patiente plutôt que de prendre du retard
+                                vus, rates, attend = vus + (attend != slot), rates + (attend != slot), slot
+                            else:
+                                for lot in self.lots(d, None if shown is None else self.image(shown), info, seg, tour):
+                                    s.sendall(lot, EOR)
+                                vus, shown, sent, tour, attend = vus + (attend != slot), i, now, tour + 1, None
+                        if now - mesure > 3 and vus:  # cadence régulière que le Wi-Fi peut tenir, plutôt que des à-coups
+                            if rates > vus * .2 and frein < 4:
+                                frein, calme, tenir = frein + 1, now, min(600, tenir * 2)
+                            elif rates > vus * .05:
+                                calme = now
+                            elif frein and now - calme > tenir:
+                                frein, calme = frein - 1, now
+                            pace, mesure, vus, rates = base * (1, 1.5, 2, 3, 4)[frein], now, 0, 0
+                    else:
+                        shown = attend = None
+                    self.pace = pace
                     self.state = "attente" if lit is None else "diffuse" if lit else "eteinte"
                     if now - asked > 10:
                         s.sendall(ws_send(1, b'{"v":true}'))
                         asked = now
                     if now - heard > 35:
                         raise OSError("lampe muette")
-                    wait = min(.5, (slot + 1) * pace - time.time()) if lit else .5
+                    wait = (.008 if attend is not None else min(.5, (slot + 1) * pace - time.time())) if lit else .5
                     if not select.select([s], [], [], max(0, wait))[0]:
                         continue
                     b = s.recv(65536)
@@ -396,6 +478,8 @@ class Flux:
                         if fin and kind == 1:
                             st = json.loads(msg).get("state")
                             if isinstance(st, dict):
+                                if tour > 20 and (json.loads(msg).get("info") or {}).get("live") is False:
+                                    shown = None  # la lampe a quitté le direct : elle a besoin de l'image entière
                                 lit, seg = bool(st.get("on")), max(0, int(st.get("mainseg") or 0))
             finally:
                 if self.halt.is_set() and not self.quiet:
@@ -709,7 +793,7 @@ def flux_restore():
 
 def flux_list():
     with flux_lock:
-        return {f.ip: {"nom": f.meta["nom"], "images": f.count, "ms": f.ms, "etat": f.state} for f in fluxes.values()}
+        return {f.ip: {"nom": f.meta["nom"], "images": f.count, "ms": f.ms, "etat": f.state, "ips": round(1 / f.pace, 1) if f.pace else 0, "ipsmax": round(1 / f.leds, 1) if f.leds else 0} for f in fluxes.values()}
 
 
 journal = collections.deque(maxlen=20)
