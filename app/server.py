@@ -1326,12 +1326,44 @@ def ha_fond(key, o, ip, state):
         raise HaError("la lampe n'a plus de segment libre")
     suite = {"seg": n, "base": fond["id"], "cree": True}
     o.update(suite)
+    ha_change(key, suite)
+    return state
+
+
+def ha_change(key, suite, retire=()):
+    """Note dans les textes partagés ce que le serveur vient de faire de l'un d'eux."""
     infos = shared_read("infos")
     for x in infos:
         if isinstance(x, dict) and x.get("id") == key:
             x.update(suite)
+            for k in retire:
+                x.pop(k, None)
     shared_write("infos", json.dumps(infos).encode())
-    return state
+
+
+HA_STYLE = {"sx": 255, "ix": 255, "c1": 255, "c2": 255, "c3": 31, "pal": 255}  # vitesse, hauteur, traînée, police, sens des lettres, palette
+
+
+def ha_style(o, seg):
+    """Apparence choisie pour un texte, en réglages WLED. Seul ce que l'utilisateur a choisi est envoyé."""
+    st = o.get("style")
+    if not isinstance(st, dict):
+        return {}
+    try:
+        out = {k: max(0, min(top, int(st[k]))) for k, top in HA_STYLE.items() if k in st}
+        out.update({k: bool(st[k]) for k in ("o1", "o3") if k in st})
+        choix = {i: [max(0, min(255, int(v))) for v in st[k]] for i, k in ((0, "coul"), (1, "fond"), (2, "coul2")) if k in st}
+    except (TypeError, ValueError):
+        raise HaError("réglages du texte illisibles") from None
+    if any(len(c) != 3 for c in choix.values()):
+        raise HaError("réglages du texte illisibles")
+    if choix:
+        if seg.get("bm") == 16:  # texte posé devant un effet : seul un fond noir laisse voir derrière
+            choix[1] = [0, 0, 0]
+        cols = [c if isinstance(c, list) and c else [0, 0, 0] for c in seg.get("col") or []]
+        cols += [[0, 0, 0]] * (3 - len(cols))
+        out["col"] = [choix.get(i, c) for i, c in enumerate(cols)]
+    return out
 
 
 def ha_retire(key):
@@ -1362,7 +1394,8 @@ def ha_show(key):
                 pass
             state = ha_lamp(o)[1]
             memos = json_file(ICO_FILE)
-        if o.get("fond") and not any(s.get("id") == o["seg"] and s.get("fx") == TEXTE for s in state.get("seg", [])):
+        neuf = not any(s.get("id") == o["seg"] and s.get("fx") == TEXTE for s in state.get("seg", []))
+        if o.get("fond") and neuf:
             if live:
                 ico_off(key)
                 live, memos, state = None, json_file(ICO_FILE), ha_lamp(o)[1]
@@ -1392,7 +1425,9 @@ def ha_show(key):
                       "rev": bool(seg.get("rev")), "rY": bool(seg.get("rY")), "mi": False, "mY": False, "tp": False, **({"bm": seg["bm"]} if "bm" in seg else {}), "n": name, **look}]
         elif live:
             extra = [{"id": memo["ico"], "stop": 0}]
-        frame = {} if seg.get("fx") == TEXTE else {"sx": 128, "ix": 128, "c1": 0, "c2": 128, "c3": 16}  # texte centré, sans traînée
+        frame = {} if seg.get("fx") == TEXTE else {"sx": 128, "ix": 128, "c1": 0, "c2": 128, "c3": 16, "o1": False, "o2": False, "o3": False}  # texte centré, sans traînée
+        if neuf or o.get("attente"):  # sinon, ce qui a été réglé depuis sur la lampe reste
+            frame.update(ha_style(o, seg))
         flux_stop(ip)
         ha_seen(key, text)
         rows, size = geo[3] - geo[2], frame.get("c2", seg.get("c2", 128))
@@ -1405,6 +1440,8 @@ def ha_show(key):
             memos[key] = {"ip": ip, "mac": o.get("mac"), "seg": o["seg"], "ico": n, "nom": name, "zone": full, "texte": geo, **({"points": ico["points"]} if fixe else {})}
             private_write(ICO_FILE, memos)
         lamp_json(ip, "/json/state", {"on": True, "seg": [cmd, *extra] if extra else cmd})
+        if o.get("attente"):
+            ha_change(key, {}, ("attente",))
         if live and not ico:
             del memos[key]
             private_write(ICO_FILE, memos)

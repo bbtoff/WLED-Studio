@@ -134,6 +134,7 @@ Wi-Fi signal, estimated power use, memory, version, access to WLED's configurati
 ![Home Assistant](docs/home-assistant-en.jpg)
 
 - Tick the time, a temperature or any other sensor: the text appears in the chosen segment and stays up to date, with the page closed.
+- **Appearance**: font, single color, gradient or palette, speed, position, trail and letter direction are set for each text, with the preview above.
 - An icon, animated or still, can sit next to the text, on the left, on the right or above: 27 drawings included, your own picture or GIF, or a GIF found online. An animated icon is played by the lamp itself, which only reads one GIF at a time. A still icon works with every animation; after a power cut, the server draws it again within about thirty seconds.
 - The text can sit in front of the current effect instead of replacing it (WLED 16 or later).
 - While Home Assistant restarts, the clock keeps running and the last value stays on display for 15 minutes; it then becomes "--" and comes back on its own.
@@ -242,6 +243,7 @@ python tests/test_gif_planning.py app      # GIF search and planner (Internet re
 python tests/test_home_assistant.py app    # Home Assistant information
 python tests/test_icones.py app            # animated icons next to the information
 python tests/test_icones_fixes.py app      # still icons and text in front of an effect
+python tests/test_style.py app             # font, colors and speed of the texts
 python tests/test_equipes.py app           # scheduled lamp groups
 python outils/construire.py                # rebuilds wled-studio-install.sh
 ```
