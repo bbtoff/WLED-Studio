@@ -1325,6 +1325,34 @@ def ha_show(key):
         ha_state["textes"][key] = text
 
 
+def ha_ordre(d):
+    """Met des segments devant ou derrière d'autres en échangeant leurs numéros {ancien: nouveau}. Les textes et les icônes suivent."""
+    ids = {int(k): int(v) for k, v in d["ids"].items()}
+    if not ids or set(ids) != set(ids.values()):
+        raise ValueError("numéros")
+    lampe = {"ip": str(d["ip"]), "mac": str(d.get("mac") or "")}
+    with ha_lock:
+        ip, state = ha_lamp(lampe)
+        segs = {s.get("id"): s for s in state.get("seg", [])}
+        if not set(ids) <= set(segs):
+            raise HaError("les zones de la lampe ont changé, réessayez")
+        main = state.get("mainseg", 0)
+        # le nom est toujours envoyé : sans lui, la lampe garderait celui de l'autre segment
+        seg = [{"n": "", **{k: v for k, v in segs[a].items() if k not in ("len", "lc", "i")}, "id": n} for a, n in ids.items()]
+        lamp_json(ip, "/json/state", {**({"mainseg": ids[main]} if main in ids else {}), "seg": seg})
+        ici = lambda o: o.get("mac") == lampe["mac"] if o.get("mac") and lampe["mac"] else o.get("ip") in (ip, lampe["ip"])
+        infos = shared_read("infos")
+        for o in infos:
+            if isinstance(o, dict) and ici(o):
+                o["seg"] = ids.get(o.get("seg"), o.get("seg"))
+        shared_write("infos", json.dumps(infos).encode())
+        memos = json_file(ICO_FILE)
+        for m in memos.values():
+            if ici(m):
+                m.update(seg=ids.get(m["seg"], m["seg"]), ico=ids.get(m["ico"], m["ico"]))
+        private_write(ICO_FILE, memos)
+
+
 def ha_update():
     """Corrige les textes affichés. Seuls ceux que le serveur a écrits sont remplacés."""
     todo = [o for o in shared_read("infos") if isinstance(o, dict) and o.get("actif")]
@@ -1682,6 +1710,8 @@ class H(BaseHTTPRequestHandler):
                 ha_state["valeurs"].clear()
             elif name.startswith("montrer/") and self.command == "POST":
                 ha_show(name[8:])
+            elif name == "ordre" and self.command == "POST":
+                ha_ordre(json.loads(data))
             elif name.startswith("icone/") and self.command == "DELETE":  # par texte, ou toutes celles d'une lampe
                 with ha_lock:
                     for k, m in json_file(ICO_FILE).items():

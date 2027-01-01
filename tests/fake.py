@@ -4,14 +4,14 @@ class Lamp:
     def __init__(s, ver="16.1.0", vid=2612240, mac="aabbccddeeff", w=32, h=16):
         s.on, s.frames, s.cmds, s.ws, s.cur = True, [], [], [], bytearray(w*h*3)
         s.seg0 = {}; s.files = {}; s.segs=None; s.presets={"0":{},"5":{"n":"Playlist 5","playlist":{"ps":[1],"dur":[300]}}}; s.w, s.h, s.info = w, h, {"ver":ver,"vid":vid,"mac":mac,"name":"Fausse","arch":"esp32","fxcount":123,"palcount":2,"live":False,"fs":{"u":10,"t":983,"pmt":1},"leds":{"count":w*h,"matrix":{"w":w,"h":h},"lc":1,"bootps":5,"maxseg":32,"pwr":10,"maxpwr":850},"wifi":{"signal":80},"uptime":100,"freeheap":100000}
-    def state(s): return {"on":s.on,"bri":getattr(s,"bri",128),"mainseg":0,"lor":0,"nl":{"on":False,"dur":60,"mode":1,"tbri":0},"udpn":{},"ps":-1,"pl":-1,"seg":[{"id":0,"start":0,"stop":s.w,"startY":0,"stopY":s.h,"grp":1,"spc":0,"of":0,"on":True,"frz":False,"bri":255,"col":[[255,160,0],[0,0,0],[0,0,0]],"fx":0,"sx":128,"ix":128,"pal":0,"sel":True,**s.seg0}]+[{**{"start":0,"stop":s.w,"startY":0,"stopY":s.h,"grp":1,"spc":0,"of":0,"on":True,"frz":False,"bri":255,"fx":0,"sx":128,"ix":128,"pal":0,"sel":False,"col":[[0,0,255],[0,0,0],[0,0,0]]},**x} for x in getattr(s,"extra",[])]}
+    def state(s): return {"on":s.on,"bri":getattr(s,"bri",128),"mainseg":getattr(s,"main",0),"lor":0,"nl":{"on":False,"dur":60,"mode":1,"tbri":0},"udpn":{},"ps":-1,"pl":-1,"seg":[{"id":0,"start":0,"stop":s.w,"startY":0,"stopY":s.h,"grp":1,"spc":0,"of":0,"on":True,"frz":False,"bri":255,"bm":0,"col":[[255,160,0],[0,0,0],[0,0,0]],"fx":0,"sx":128,"ix":128,"pal":0,"sel":True,**s.seg0}]+[{**{"start":0,"stop":s.w,"startY":0,"stopY":s.h,"grp":1,"spc":0,"of":0,"on":True,"frz":False,"bri":255,"bm":0,"fx":0,"sx":128,"ix":128,"pal":0,"sel":False,"col":[[0,0,255],[0,0,0],[0,0,0]]},**x} for x in getattr(s,"extra",[])]}
     def si(s): return {"state":s.state(),"info":s.info}
     def apply(s, d):
         if set(d) - {"v","time"}: s.cmds.append(d)
         if "on" in d: s.on = d["on"]
         if "bri" in d: s.bri = d["bri"]
-        g = d.get("seg"); g = g[0] if isinstance(g, list) and g else g
-        if isinstance(g, dict) and not g.get("id"): s.seg0.update({k: g[k] for k in ("fx","n","frz","on","sx","ix","col","c2","pal","start","stop","startY","stopY") if k in g})
+        g = d.get("seg"); g = next((q for q in g if not q.get("id")), None) if isinstance(g, list) else g; s.main = d.get("mainseg", getattr(s,"main",0))
+        if isinstance(g, dict) and not g.get("id"): s.seg0.update({k: g[k] for k in ("fx","n","frz","on","sx","ix","col","c2","pal","bm","bri","sel","start","stop","startY","stopY") if k in g})
         if d.get("psave"):
             s.presets[str(d["psave"])]={"n":d["n"],"on":s.on,"seg":s.state()["seg"]+[{"stop":0}]*3}; s.info["fs"]["pmt"]+=1
             if "bootps" in d: s.info["leds"]["bootps"]=d["bootps"]

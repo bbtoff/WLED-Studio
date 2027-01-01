@@ -40,7 +40,7 @@ Also there:
 - **Whole home**: all on, all off, turn off later, overall brightness.
 - **Effects**: all of WLED's effects as animated thumbnails, with your colors. Search, favorites, sound, palette and 2D filters.
 - **Colors**: three colors per segment, whites, temperatures, WLED palettes and custom palettes.
-- **Zones**: split the lamp into segments with the mouse, mirror, opacity, blend modes. "Save in the lamp" brings them back at startup.
+- **Zones**: split the lamp into segments with the mouse, from the lamp's "Zones (segments)" button. "Bring to front" and "Send to back" choose which one you see when two segments overlap, and "Stencil" lets the background show around a text. Mirror, opacity, explained blend modes. "Save in the lamp" brings them back at startup.
 - **Presets and playlists**: created, edited and started from the page, stored in the lamp.
 - **Timer and transitions**: gradual dimming to fall asleep, style of the change between two effects.
 

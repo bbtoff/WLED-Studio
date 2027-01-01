@@ -40,7 +40,7 @@ Touchez une lampe : son panneau pose deux questions.
 - **Toute la maison** : tout allumer, tout éteindre, éteindre plus tard, luminosité générale.
 - **Effets** : tous ceux de WLED en vignettes animées, avec vos couleurs. Recherche, favoris, filtres son, palette et 2D.
 - **Couleurs** : trois couleurs par segment, blancs, températures, palettes de WLED et création de palettes.
-- **Zones** : découpage de la lampe en segments à la souris, miroir, opacité, modes de mélange. « Enregistrer dans la lampe » les fait revenir au démarrage.
+- **Zones** : découpage de la lampe en segments à la souris, par le bouton « Zones (segments) » de la lampe. « Mettre devant » et « Mettre derrière » choisissent celui qu'on voit quand deux segments se chevauchent, et « Pochoir » laisse voir le fond autour d'un texte. Miroir, opacité, modes de mélange expliqués. « Enregistrer dans la lampe » les fait revenir au démarrage.
 - **Préréglages et playlists** : créés, modifiés et lancés depuis la page, stockés dans la lampe.
 - **Minuterie et transitions** : baisse progressive pour s'endormir, style de passage entre deux effets.
 

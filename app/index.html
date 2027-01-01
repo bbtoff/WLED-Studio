@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- WLED Studio. Le moteur d'effets embarqué est compilé depuis WLED 16.1.0 (https://github.com/wled/WLED), licence EUPL-1.2. -->
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WLED Studio</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icone-180.png"><meta name="theme-color" content="#141312"><meta name="version" content="21"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WLED Studio"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>WLED Studio</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icone-180.png"><meta name="theme-color" content="#141312"><meta name="version" content="22"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="WLED Studio"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141312'/><circle cx='8' cy='16' r='4' fill='%23ff5a36'/><circle cx='16' cy='16' r='4' fill='%23ffc24a'/><circle cx='24' cy='16' r='4' fill='%234aa8ff'/></svg>">
 <style>:root{--bg:#141312;--s1:#1b1a18;--s2:#25231f;--s3:#33302b;--ink:#ece7df;--mut:#a39b90;--err:#ff9077;--r:10px;color-scheme:dark;font:15px/1.45 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;display:grid;grid-template-columns:296px minmax(0,1fr);min-height:100vh}
@@ -33,7 +33,7 @@ fieldset{border:0;background:var(--s1);border-radius:var(--r);padding:16px;margi
 .slots{display:flex;gap:8px;flex-wrap:wrap}.slot{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid transparent;border-radius:8px;padding:5px 12px 5px 5px;font-size:.88rem}.slot i{width:30px;height:30px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px #ffffff26}.slot[aria-pressed=true]{border-color:var(--ink)}
 .palw{display:grid;gap:8px}.pals{max-height:300px;overflow:auto;display:grid;gap:2px;position:relative}.pals button{display:grid;grid-template-columns:44% 1fr;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:6px;padding:4px;font-size:.86rem}.pals button:hover{background:var(--s2)}.pals button[aria-selected=true]{background:var(--ink);color:#141312;font-weight:600}.pals i{height:20px;border-radius:4px}.pals span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .coltab{display:grid;grid-template-columns:276px minmax(220px,1fr) minmax(220px,320px);gap:28px;align-items:start}.wheel{width:260px;height:260px;touch-action:none;border-radius:50%;cursor:crosshair}.coltab .pals{max-height:420px}.sw{display:flex;flex-wrap:wrap;gap:6px}.sw button{width:30px;height:30px;border-radius:6px;border:1px solid #ffffff30;padding:0}.sw:empty{display:none}.coltab .row input{width:104px}
-.segmap{background:var(--s1);border-radius:var(--r);padding:8px 0;position:relative;touch-action:none;user-select:none}.segmap.d2{padding:0;max-height:420px;margin:0 auto;width:100%;max-width:760px}.lane{position:relative;height:44px;margin:4px 0}.sg{position:absolute;height:100%;background:color-mix(in srgb,var(--sc) 24%,var(--s2));border:1px solid var(--sc);border-radius:6px;cursor:grab;overflow:hidden;display:flex;align-items:center;padding:0 16px;font-size:.85rem;white-space:nowrap}.sg[aria-pressed=true]{background:var(--sc);color:#141312;font-weight:600}.sg i{position:absolute;width:12px;top:0;bottom:0;cursor:ew-resize;background:linear-gradient(var(--sc),var(--sc)) center/2px 50% no-repeat}.sg[aria-pressed=true] i{background-image:linear-gradient(#141312,#141312)}.sg .a{left:0}.sg .b{right:0}.d2 .sg{align-items:flex-start;padding:8px 18px;opacity:.85}.d2 .sg i{width:18px;height:18px;bottom:auto;cursor:nwse-resize;background-size:8px 8px}.d2 .sg .b{top:auto;bottom:0}
+.segmap{background:var(--s1);border-radius:var(--r);padding:8px 0;position:relative;touch-action:none;user-select:none}.segmap.d2{padding:0;max-height:420px;margin:0 auto;width:100%;max-width:760px}.lane{position:relative;height:44px;margin:4px 0}.sg{position:absolute;height:100%;background:color-mix(in srgb,var(--sc) 24%,var(--s2));border:1px solid var(--sc);border-radius:6px;cursor:grab;overflow:hidden;display:flex;align-items:center;padding:0 16px;font-size:.85rem;white-space:nowrap}.sg[aria-pressed=true]{background:var(--sc);color:#141312;font-weight:600}.sg i{position:absolute;width:12px;top:0;bottom:0;cursor:ew-resize;background:linear-gradient(var(--sc),var(--sc)) center/2px 50% no-repeat}.sg[aria-pressed=true] i{background-image:linear-gradient(#141312,#141312)}.sg .a{left:0}.sg .b{right:0}.d2 .sg{align-items:flex-start;padding:8px 18px;opacity:.85}.d2 .sg i{width:18px;height:18px;bottom:auto;cursor:nwse-resize;background-size:8px 8px}.d2 .sg .b{top:auto;bottom:0}.segmap.d2 .sg[aria-pressed=true]{z-index:1}.couches{display:grid;gap:6px;margin:0;padding:0;list-style:none}.couches button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 12px;border:1px solid var(--s3);border-radius:8px;background:var(--s2);text-align:left}.couches button::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;background:var(--sc)}.couches b{font-weight:600}.couches small{color:var(--mut);margin-left:auto;text-align:right}.couches button[aria-pressed=true]{border-color:#ffa000}.melange{display:grid;gap:6px}.melange button{display:grid;gap:2px;padding:9px 12px;border:1px solid var(--s3);border-radius:8px;background:var(--s2);text-align:left}.melange button small{color:var(--mut)}.melange button[aria-checked=true]{border-color:#ffa000;box-shadow:inset 0 0 0 1px #ffa000}
 .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.preset{position:relative;background:var(--s1);border-radius:var(--r);border:1px solid transparent}.preset.on{border-color:var(--ink)}.go{display:grid;gap:6px;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:var(--r)}.go:hover{background:var(--s2)}.go canvas,.go .nocv{width:100%;height:46px;object-fit:cover;border-radius:5px;background:#000;image-rendering:pixelated}.go strong{font-weight:600;padding-right:28px;overflow:hidden;text-overflow:ellipsis}.more{position:absolute;right:6px;bottom:22px;width:32px;height:32px;background:none;border:0;border-radius:6px}.more:hover{background:var(--s3)}
 .steps{margin:0;padding-left:20px;display:grid;gap:10px}.steps li>*{display:inline-grid;vertical-align:bottom;margin-right:8px}.steps select{max-width:190px}
 .info{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 24px}.info dt{font-size:.8rem;color:var(--mut)}.info dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.pages{display:flex;flex-wrap:wrap;gap:8px}
@@ -295,7 +295,6 @@ const EN = {
   "lampes": "lamps",
   "Régler avec": "Set together with",
   "Garder ces lampes synchronisées, même page fermée": "Keep these lamps in sync, even with the page closed",
-  "Zone": "Zone",
   "Quoi ?": "What?",
   "Quand ?": "When?",
   "Animation": "Animation",
@@ -304,7 +303,38 @@ const EN = {
   "Éteindre dans…": "Turn off in…",
   "Chaque semaine": "Every week",
   "Plus de réglages": "More settings",
-  "Découper en zones": "Split into zones",
+  "Mettre un segment devant un autre": "Put one segment in front of another",
+  "Devant ou derrière": "In front or behind",
+  "Mettre devant": "Bring to front",
+  "Mettre derrière": "Send to back",
+  "De devant à derrière :": "From front to back:",
+  "Ce segment n’en touche aucun autre : l’ordre ne change rien.": "This segment touches no other: the order changes nothing.",
+  "Un préréglage garde son propre ordre. Pour retrouver celui-ci au démarrage, utilisez « Enregistrer dans la lampe ».": "A preset keeps its own order. To get this one back at startup, use “Save in the lamp”.",
+  "Mélange avec ce qui est derrière": "Blending with what is behind",
+  "Rien n’est derrière ce segment. Choisissez le mélange sur celui de devant.": "Nothing is behind this segment. Choose the blending on the one in front.",
+  "Rien n’est derrière ce segment : gardez « Normal ».": "Nothing is behind this segment: keep “Normal”.",
+  "Il cache ce qui est derrière, même avec ses parties noires.": "It hides what is behind, even with its black parts.",
+  "Ses parties noires laissent voir derrière. Idéal pour un texte ou une icône sur un fond animé.": "Its black parts let you see behind. Ideal for text or an icon over an animated background.",
+  "Les deux lumières s’additionnent.": "The two lights add up.",
+  "Chaque point garde la plus forte des deux lumières.": "Each dot keeps the stronger of the two lights.",
+  "Autres mélanges": "Other blends",
+  "Rangement": "Organization",
+  "les zones de la lampe ont changé, réessayez": "the lamp's zones have changed, try again",
+  "Moyenne : moitié de chaque": "Average: half of each",
+  "Assombrir : garde la plus faible des deux lumières": "Darken: keeps the weaker of the two lights",
+  "Multiplier : ses parties noires cachent, ses parties blanches laissent voir": "Multiply: its black parts hide, its white parts let you see",
+  "Écran : éclaircit en douceur": "Screen: brightens gently",
+  "Soustraire : retire ses couleurs à celles de derrière": "Subtract: removes its colors from those behind",
+  "Différence : montre l’écart entre les deux": "Difference: shows the gap between the two",
+  "Incrustation : renforce le contraste de ce qui est derrière": "Overlay: boosts the contrast of what is behind",
+  "Lumière dure : contraste fort": "Hard light: strong contrast",
+  "Lumière douce : contraste léger": "Soft light: slight contrast",
+  "Diviser : éclaircit fortement derrière": "Divide: strongly brightens what is behind",
+  "Densité − : éclaircit selon ses couleurs": "Dodge: brightens according to its colors",
+  "Densité + : assombrit selon ses couleurs": "Burn: darkens according to its colors",
+  "Dessous : il devient invisible": "Bottom: it becomes invisible",
+  "Zones (segments)": "Zones (segments)",
+  "Zone à régler": "Zone to set",
   "Réglages": "Settings",
   "Hors ligne": "Offline",
   "Couleur unie": "Solid color",
@@ -459,8 +489,9 @@ const EN = {
   "Un segment est un morceau du ruban qui a son propre effet, ses couleurs et sa luminosité. Une seule lampe peut ainsi en imiter plusieurs.": "A segment is a piece of the strip with its own effect, colors and brightness. A single lamp can therefore act like several.",
   "Exemple : sur 90 LED, un segment de 0 à 45 pour l’étagère du bas et un autre de 45 à 90 pour celle du haut.": "Example: on 90 LEDs, one segment from 0 to 45 for the lower shelf and another from 45 to 90 for the upper one.",
   "La fin n’est pas comprise : « 0 à 45 » allume les LED 0 à 44, et le segment suivant commence à 45.": "The end is not included: “0 to 45” lights LEDs 0 to 44, and the next segment starts at 45.",
-  "Deux segments peuvent se chevaucher. Le mode de mélange décide alors du résultat.": "Two segments can overlap. The blend mode then decides the result.",
-  "Dans Maison, « Zone » choisit le segment que vous réglez.": "In Home, “Zone” picks the segment you are setting.",
+  "Deux segments peuvent se chevaucher : « Mettre devant » et « Mettre derrière » choisissent celui qu’on voit.": "Two segments can overlap: “Bring to front” and “Send to back” choose which one you see.",
+  "Pour un texte sur un fond animé, mettez le texte devant et choisissez « Pochoir » : le fond reste visible autour des lettres.": "For text over an animated background, bring the text to the front and choose “Stencil”: the background stays visible around the letters.",
+  "Dans Maison, « Zone à régler » choisit le segment que vous réglez.": "In Home, “Zone to set” picks the segment you are setting.",
   "Préréglages et playlists": "Presets and playlists",
   "Un préréglage mémorise l’état complet de la lampe, dans la lampe. Il marche donc sans cette page, avec un bouton ou Home Assistant.": "A preset stores the complete state of the lamp, inside the lamp. It therefore works without this page, with a button or Home Assistant.",
   "Une playlist enchaîne plusieurs préréglages, chacun avec sa durée.": "A playlist chains several presets, each with its own duration.",
@@ -532,7 +563,6 @@ const EN = {
   "Effet 1D sur la matrice": "1D effect on the matrix",
   "Comment étaler un effet prévu pour un ruban : pixel par pixel, en barres, en arcs, depuis un coin ou en moulin.": "How to spread an effect made for a strip: pixel by pixel, in bars, in arcs, from a corner or as a pinwheel.",
   "Transparence du segment par rapport à ceux qu’il recouvre. Seul, elle agit comme sa luminosité.": "Transparency of the segment over those it covers. On its own, it acts as its brightness.",
-  "Calcul utilisé quand ce segment en recouvre un autre. « Normal » : il le cache.": "Calculation used when this segment covers another. “Normal”: it hides it.",
   "Groupe de segments": "Segment set",
   "Étiquette de rangement, utilisée surtout par des outils externes.": "Sorting label, mostly used by external tools.",
   "Étiquette rapide": "Quick label",
@@ -877,20 +907,7 @@ const EN = {
   "Coin": "Corner",
   "Moulin": "Pinwheel",
   "Normal": "Normal",
-  "Dessous": "Bottom",
-  "Soustraire": "Subtract",
-  "Différence": "Difference",
-  "Moyenne": "Average",
-  "Multiplier": "Multiply",
-  "Diviser": "Divide",
   "Éclaircir": "Lighten",
-  "Assombrir": "Darken",
-  "Écran": "Screen",
-  "Incrustation": "Overlay",
-  "Lumière dure": "Hard light",
-  "Lumière douce": "Soft light",
-  "Densité −": "Burn",
-  "Densité +": "Dodge",
   "Pochoir": "Stencil",
   "Aucun segment.": "No segments.",
   "Allumé": "On",
@@ -909,9 +926,7 @@ const EN = {
   "Inverser Y": "Reverse Y",
   "Miroir Y": "Mirror Y",
   "Transposer": "Transpose",
-  "Mélange": "Blending",
   "Opacité": "Opacity",
-  "Mode": "Mode",
   "Aucun": "None",
   "Couper en deux": "Split in two",
   "Répéter jusqu’au bout": "Repeat to the end",
@@ -1470,7 +1485,12 @@ const EN_MOTIFS = [
   ["Animation non lancée : {}.", "Animation not started: {1t}."],
   ["Planning non modifié : {}.", "Planner not changed: {1t}."],
   ["Ajouté au planning : {}, de {h} à {h}.", "Added to the planner: {1t}, {2} to {3}."],
-  ["Zones de {}", "Zones of {1}"],
+  ["Zones (segments) de {}", "Zones (segments) of {1}"],
+  ["« {} » est passé devant.", "“{1}” is now in front."],
+  ["« {} » est passé derrière.", "“{1}” is now behind."],
+  ["Il passe devant {}.", "It is in front of {1q}."],
+  ["Il passe derrière {}.", "It is behind {1q}."],
+  ["Ordre non modifié : {}.", "Order not changed: {1t}."],
   ["Allumer ou éteindre {}", "Turn {1} on or off"],
   ["Groupe de lampes « {} »", "Lamp group “{1}”"],
   ["Option {d}", "Option {1}"],
@@ -1836,7 +1856,7 @@ function mergeState(st, patch, lamp) {
         if (Array.isArray(v) || p.id != null) {
           const id = p.id ?? i; let s = st.seg.find(s => s.id === id);
           if (p.stop === 0) { st.seg = st.seg.filter(s => s.id !== id); return; }
-          if (!s) { if (!p.stop) return; s = { id, start: 0, stop: 1, startY: 0, stopY: lamp.h, grp: 1, spc: 0, of: 0, on: true, frz: false, bri: 255, cct: 127, col: [[255, 160, 0], [0, 0, 0], [0, 0, 0]], fx: 0, pal: 0, sel: true, ...fxDefaults({}) }; st.seg.push(s); }
+          if (!s) { if (!p.stop) return; s = { id, start: 0, stop: 1, startY: 0, stopY: lamp.h, grp: 1, spc: 0, of: 0, on: true, frz: false, bri: 255, cct: 127, col: [[255, 160, 0], [0, 0, 0], [0, 0, 0]], fx: 0, pal: 0, sel: true, ...fxDefaults({}) }; st.seg.push(s); st.seg.sort((a, b) => a.id - b.id); }
           mergeSeg(s, p, lamp);
         } else st.seg.filter(s => s.sel).forEach(s => mergeSeg(s, p, lamp));
       });
@@ -2801,7 +2821,7 @@ const AIDE = {
   scene: ['À quoi sert la scène ?', ['Elle reproduit votre pièce : chaque lampe y apparaît avec sa forme et la lumière qu’elle produit.', 'Faites glisser une lampe pour la placer. La molette change sa taille, un double-clic ouvre ses réglages.', 'Choisissez la forme qui correspond à votre montage, ou utilisez « Dessiner le tracé réel » pour suivre le parcours exact du ruban.', 'Une photo de la pièce en fond aide à placer les lampes au bon endroit. ' + (RELAIS ? 'Elle est enregistrée sur votre serveur, comme le placement, et visible sur tous vos appareils.' : 'Elle reste dans votre navigateur.'), 'Le placement sert aussi au Studio GIF : une image peut être répartie sur toutes les lampes selon leur position.']],
   fx: ['Comment choisir un effet ?', ['Chaque vignette montre le vrai mouvement de l’effet, calculé par le moteur de WLED avec vos couleurs.', 'Cliquez sur une vignette pour lancer l’effet sur la lampe. Les réglages en dessous changent selon l’effet.', 'La note ♪ signale un effet qui réagit au son. Sans micro sur la lampe, WLED simule une musique.', 'L’étoile range l’effet dans vos favoris.']],
   col: ['Comment fonctionnent les couleurs ?', ['Un segment a trois couleurs. La plupart des effets utilisent la première, et la deuxième comme fond.', 'Une palette est un dégradé prêt à l’emploi. Quand l’effet en utilise une, elle remplace vos couleurs.', 'Pour garder vos propres couleurs dans un effet à palette, prenez « Mes couleurs » ou « Dégradé des couleurs ».']],
-  seg: ['Qu’est-ce qu’un segment ?', ['Un segment est un morceau du ruban qui a son propre effet, ses couleurs et sa luminosité. Une seule lampe peut ainsi en imiter plusieurs.', 'Exemple : sur 90 LED, un segment de 0 à 45 pour l’étagère du bas et un autre de 45 à 90 pour celle du haut.', 'La fin n’est pas comprise : « 0 à 45 » allume les LED 0 à 44, et le segment suivant commence à 45.', 'Deux segments peuvent se chevaucher. Le mode de mélange décide alors du résultat.', 'Dans Maison, « Zone » choisit le segment que vous réglez.']],
+  seg: ['Qu’est-ce qu’un segment ?', ['Un segment est un morceau du ruban qui a son propre effet, ses couleurs et sa luminosité. Une seule lampe peut ainsi en imiter plusieurs.', 'Exemple : sur 90 LED, un segment de 0 à 45 pour l’étagère du bas et un autre de 45 à 90 pour celle du haut.', 'La fin n’est pas comprise : « 0 à 45 » allume les LED 0 à 44, et le segment suivant commence à 45.', 'Deux segments peuvent se chevaucher : « Mettre devant » et « Mettre derrière » choisissent celui qu’on voit.', 'Pour un texte sur un fond animé, mettez le texte devant et choisissez « Pochoir » : le fond reste visible autour des lettres.', 'Dans Maison, « Zone à régler » choisit le segment que vous réglez.']],
   pre: ['Préréglages et playlists', ['Un préréglage mémorise l’état complet de la lampe, dans la lampe. Il marche donc sans cette page, avec un bouton ou Home Assistant.', 'Une playlist enchaîne plusieurs préréglages, chacun avec sa durée.', 'L’étiquette rapide est un raccourci d’un ou deux caractères, repris par l’interface d’origine de WLED.', 'Le bouton ⋯ permet de renommer, remplacer ou supprimer.']],
   time: ['Minuterie, transitions, horaires', ['La minuterie amène la lampe vers une luminosité choisie au bout d’un temps donné : idéal pour s’endormir.', 'La transition est le temps que prend tout changement de couleur ou d’effet. À 0, il est immédiat.', 'Les horaires (tous les jours à 19 h, au coucher du soleil) sont gérés par la lampe et lancent un préréglage.']],
   dev: ['Informations et configuration', ['Un signal Wi-Fi sous 40 % explique souvent les saccades et les pertes de connexion.', 'La consommation est une estimation de WLED, pas une mesure.', 'Les boutons ouvrent les pages de configuration de la lampe. Une erreur dans « LED et matériel » ou « Wi-Fi » peut la rendre injoignable : notez les valeurs avant de changer.']],
@@ -2819,7 +2839,7 @@ const TIPS = {
   // couleurs
   'Luminosité de la couleur': 'Assombrit cette couleur seulement. La luminosité générale est en bas de Maison.', Température: 'Du blanc chaud (bougie, 1900 K) au blanc froid (ciel couvert, 10000 K), imité avec le rouge, le vert et le bleu.', Blanc: 'Puissance de la LED blanche dédiée, présente sur les rubans RGBW.', 'Blanc chaud ↔ froid': 'Équilibre entre les LED blanc chaud et blanc froid.',
   // segments
-  'Nom ou texte': 'Nom du segment. Il sert aussi de texte à l’effet Scrolling Text et de nom de fichier à l’effet Image.', Figé: 'Le segment garde son image actuelle.', Sélectionné: 'Seuls les segments sélectionnés reçoivent les commandes groupées et celles des autres lampes.', 'Fin (exclue)': 'Numéro de la LED juste après la dernière. Pour allumer les LED 0 à 44, mettez 45.', Décalage: 'Fait démarrer l’effet quelques LED plus loin, en boucle dans le segment.', Groupe: 'Nombre de LED voisines qui affichent la même couleur. 3 donne des blocs de trois LED.', Espace: 'Nombre de LED laissées éteintes après chaque groupe.', Inverser: 'Joue l’effet dans l’autre sens.', Miroir: 'Joue l’effet sur la moitié du segment et le reflète sur l’autre.', Transposer: 'Échange les lignes et les colonnes de la matrice.', 'Effet 1D sur la matrice': 'Comment étaler un effet prévu pour un ruban : pixel par pixel, en barres, en arcs, depuis un coin ou en moulin.', Opacité: 'Transparence du segment par rapport à ceux qu’il recouvre. Seul, elle agit comme sa luminosité.', Mode: 'Calcul utilisé quand ce segment en recouvre un autre. « Normal » : il le cache.', 'Groupe de segments': 'Étiquette de rangement, utilisée surtout par des outils externes.',
+  'Nom ou texte': 'Nom du segment. Il sert aussi de texte à l’effet Scrolling Text et de nom de fichier à l’effet Image.', Figé: 'Le segment garde son image actuelle.', Sélectionné: 'Seuls les segments sélectionnés reçoivent les commandes groupées et celles des autres lampes.', 'Fin (exclue)': 'Numéro de la LED juste après la dernière. Pour allumer les LED 0 à 44, mettez 45.', Décalage: 'Fait démarrer l’effet quelques LED plus loin, en boucle dans le segment.', Groupe: 'Nombre de LED voisines qui affichent la même couleur. 3 donne des blocs de trois LED.', Espace: 'Nombre de LED laissées éteintes après chaque groupe.', Inverser: 'Joue l’effet dans l’autre sens.', Miroir: 'Joue l’effet sur la moitié du segment et le reflète sur l’autre.', Transposer: 'Échange les lignes et les colonnes de la matrice.', 'Effet 1D sur la matrice': 'Comment étaler un effet prévu pour un ruban : pixel par pixel, en barres, en arcs, depuis un coin ou en moulin.', Opacité: 'Transparence du segment par rapport à ceux qu’il recouvre. Seul, elle agit comme sa luminosité.', 'Groupe de segments': 'Étiquette de rangement, utilisée surtout par des outils externes.',
   // préréglages
   'Étiquette rapide': 'Un emoji ou deux lettres, affichés comme raccourci.', Numéro: 'Place du préréglage dans la lampe, de 1 à 250. Réutiliser un numéro remplace l’ancien.', 'Inclure la luminosité': 'Désactivé, le préréglage change l’effet sans toucher à la luminosité en cours.', 'Inclure les limites des segments': 'Désactivé, le préréglage s’applique au découpage déjà en place.', 'Seulement les segments sélectionnés': 'Les autres segments ne seront pas modifiés par ce préréglage.', 'Carte de LED': 'Fichier qui décrit un ordre de LED particulier. Laissez tel quel si vous n’en avez pas créé.', 'Charger au démarrage de la lampe': 'La lampe applique ce préréglage dès qu’elle est alimentée.', 'Répétitions (0 = sans fin)': 'Nombre de fois où la playlist est jouée.', 'À la fin': 'Ce que fait la lampe une fois la playlist terminée.',
   // minuterie
@@ -3412,12 +3432,40 @@ function tabCol(l) {
 }
 /* ── Segments ── */
 const SEGC = ['#ffb35c', '#6fc7ff', '#9be27c', '#ff8fb0', '#c9a6ff', '#ffe36e', '#6fe3cf', '#ff9b7a'];
-const M12 = { 0: 'Pixels', 1: 'Barre', 2: 'Arc', 3: 'Coin', 4: 'Moulin' }, BM = ['Normal', 'Dessous', 'Ajouter', 'Soustraire', 'Différence', 'Moyenne', 'Multiplier', 'Diviser', 'Éclaircir', 'Assombrir', 'Écran', 'Incrustation', 'Lumière dure', 'Lumière douce', 'Densité −', 'Densité +', 'Pochoir'];
+const M12 = { 0: 'Pixels', 1: 'Barre', 2: 'Arc', 3: 'Coin', 4: 'Moulin' };
+/* Mélanges de WLED (blendSegment) : [numéro, nom, ce qu'on voit]. Les quatre premiers suffisent presque toujours. */
+const MELANGES = [[0, 'Normal', 'Il cache ce qui est derrière, même avec ses parties noires.'], [16, 'Pochoir', 'Ses parties noires laissent voir derrière. Idéal pour un texte ou une icône sur un fond animé.'], [2, 'Ajouter', 'Les deux lumières s’additionnent.'], [8, 'Éclaircir', 'Chaque point garde la plus forte des deux lumières.']];
+const MELANGES2 = [[5, 'Moyenne : moitié de chaque'], [9, 'Assombrir : garde la plus faible des deux lumières'], [6, 'Multiplier : ses parties noires cachent, ses parties blanches laissent voir'], [10, 'Écran : éclaircit en douceur'], [3, 'Soustraire : retire ses couleurs à celles de derrière'], [4, 'Différence : montre l’écart entre les deux'], [11, 'Incrustation : renforce le contraste de ce qui est derrière'], [12, 'Lumière dure : contraste fort'], [13, 'Lumière douce : contraste léger'], [7, 'Diviser : éclaircit fortement derrière'], [14, 'Densité − : éclaircit selon ses couleurs'], [15, 'Densité + : assombrit selon ses couleurs'], [1, 'Dessous : il devient invisible']];
+/* Ordre des segments : WLED les dessine du plus petit numéro au plus grand, le dernier passe donc devant. Changer l'ordre, c'est échanger des numéros. */
+const segNom = (l, s) => Ico.SEG.test(s.n || '') ? 'Icône' : s.fx === texteFx(l) ? 'Texte ' + s.id : s.n || 'Segment ' + s.id;
+const segTouche = (a, b) => a.start < b.stop && b.start < a.stop && (a.startY ?? 0) < (b.stopY ?? 1) && (b.startY ?? 0) < (a.stopY ?? 1);
+/* Un texte et son icône se déplacent ensemble */
+function segBloc(l, s) { const m = Object.values(HA.st.icones || {}).find(m => m.mac && m.mac === l.info.mac && [m.seg, m.ico].includes(s.id) && l.segs.some(x => x.id === m.ico && x.n === m.nom)); return l.segs.filter(x => x === s || m && [m.seg, m.ico].includes(x.id)); }
+/* Nouveaux numéros { ancien: nouveau } pour passer devant ou derrière tous ceux que ce segment touche, ou null s'il y est déjà */
+function segPlan(l, s, devant) {
+  const L = [...l.segs].sort((a, b) => a.id - b.id), G = L.filter(x => segBloc(l, s).includes(x)), O = L.filter(x => !G.includes(x)), X = O.filter(x => G.some(g => segTouche(x, g)));
+  if (!X.some(x => G.some(g => segTouche(x, g) && (devant ? x.id > g.id : x.id < g.id)))) return null;
+  const k = devant ? O.indexOf(X[X.length - 1]) + 1 : O.indexOf(X[0]), N = [...O.slice(0, k), ...G, ...O.slice(k)], r = {}; N.forEach((x, i) => { if (x.id !== L[i].id) r[x.id] = L[i].id; }); return r;
+}
+async function segOrdre(l, s, devant) {
+  const ids = segPlan(l, s, devant); if (!ids) return; const nv = id => ids[id] ?? id;
+  const suite = () => { l.curSeg = nv(s.id); const a = GifLampe.avant.get(l.ip); if (a?.seg) a.seg.id = nv(a.seg.id); };
+  if (RELAIS && !l.demo && infos.some(o => infoLamp(o) === l)) { // le serveur change l'ordre lui-même : il tient à jour les textes et les icônes de cette lampe
+    if (Shared.wait.infos) { clearTimeout(Shared.t); await Shared.push(); } if (l.pending) { await l.flush(); await sleep(200); }
+    await Flux.api('/ordre', { method: 'POST', body: JSON.stringify({ ip: l.ip, mac: l.info.mac, ids }) }, 30000, '/api/ha');
+    await Shared.pull().catch(() => { }); await HA.pull(); const st = await l.json('/json/state'); suite(); l.applyState(st); return;
+  }
+  const D = { n: '', bm: 0, rev: false, mi: false, rY: false, mY: false, tp: false, m12: 0, si: 0, set: 0 }, cles = new Set(l.segs.flatMap(x => Object.keys(x)));
+  const seg = l.segs.filter(x => x.id in ids).map(x => { const { len, lc, i, ...c } = structuredClone(x); for (const k in D) if (k === 'n' || cles.has(k)) c[k] ??= D[k]; return { ...c, id: ids[x.id] }; });
+  const m = l.state.mainseg || 0; suite(); l.send({ ...(nv(m) !== m ? { mainseg: nv(m) } : {}), seg }, { now: true });
+}
 function tabSeg(l) {
-  const map = h('div.segmap' + (l.is2D ? '.d2' : ''), { style: l.is2D ? { aspectRatio: l.w + '/' + l.h } : {} }), form = h('div.stack'); let busy = false;
+  const pile = h('ol.couches'), map = h('div.segmap' + (l.is2D ? '.d2' : ''), { style: l.is2D ? { aspectRatio: l.w + '/' + l.h } : {} }), form = h('div.stack'); let busy = false;
   const total = l.w, build = () => {
-    if (busy) return; map.replaceChildren(...l.segs.map((s, i) => {
-      const q = { ...s }, place = () => { b.style.left = q.start / total * 100 + '%'; b.style.width = (q.stop - q.start) / total * 100 + '%'; if (l.is2D) { b.style.top = q.startY / l.h * 100 + '%'; b.style.height = (q.stopY - q.startY) / l.h * 100 + '%'; } lab.textContent = `${s.n || 'Segment ' + s.id} · ${q.start}–${q.stop - 1}` + (l.is2D ? ` × ${q.startY}–${q.stopY - 1}` : ''); };
+    if (busy) return; const P = [...l.segs].sort((a, b) => b.id - a.id);
+    pile.replaceChildren(...(P.length > 1 ? [h('li.dim', {}, 'De devant à derrière :')] : []), ...(P.length > 1 ? P.map(s => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(s === l.seg), style: { '--sc': SEGC[s.id % 8] }, onclick: () => { l.curSeg = s.id; build(); edit(); } }, h('b', {}, segNom(l, s)), h('small', {}, s.fx ? l.effects[s.fx] || '' : 'Couleur unie')))) : []));
+    map.replaceChildren(...l.segs.map((s, i) => {
+      const q = { ...s }, place = () => { b.style.left = q.start / total * 100 + '%'; b.style.width = (q.stop - q.start) / total * 100 + '%'; if (l.is2D) { b.style.top = q.startY / l.h * 100 + '%'; b.style.height = (q.stopY - q.startY) / l.h * 100 + '%'; } lab.textContent = `${segNom(l, s)} · ${q.start}–${q.stop - 1}` + (l.is2D ? ` × ${q.startY}–${q.stopY - 1}` : ''); };
       const lab = h('span'), b = h('div.sg', { style: { '--sc': SEGC[s.id % 8] }, tabindex: '0', role: 'button', 'aria-pressed': String(s === l.seg) }, lab, h('i.a'), h('i.b')); place();
       const row = l.is2D ? b : h('div.lane', {}, b);
       const drag = (e, how) => { e.preventDefault(); e.stopPropagation(); busy = true; const r = map.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, o = { ...q }; let mv = false; const move = v => { const dx = Math.round((v.clientX - x0) / r.width * total), dy = l.is2D ? Math.round((v.clientY - y0) / r.height * l.h) : 0; if (!dx && !dy && !mv) return; mv = true; if (how === 'm') { const L = o.stop - o.start; q.start = clamp(o.start + dx, 0, total - L); q.stop = q.start + L; if (l.is2D) { const K = o.stopY - o.startY; q.startY = clamp(o.startY + dy, 0, l.h - K); q.stopY = q.startY + K; } } else if (how === 'a') { q.start = clamp(o.start + dx, 0, q.stop - 1); if (l.is2D) q.startY = clamp(o.startY + dy, 0, q.stopY - 1); } else { q.stop = clamp(o.stop + dx, q.start + 1, total); if (l.is2D) q.stopY = clamp(o.stopY + dy, q.startY + 1, l.h); } place(); };
@@ -3426,17 +3474,33 @@ function tabSeg(l) {
     }));
   };
   const S = () => l.seg || {}, put = (p, o) => segCmd(p, o);
+  let bouge = false; const ordre = async devant => { if (bouge) return; bouge = true; try { await segOrdre(l, l.seg, devant); const nom = trad(segNom(l, l.seg)); toast(devant ? `« ${nom} » est passé devant.` : `« ${nom} » est passé derrière.`); } catch (e) { toast('Ordre non modifié : ' + e.message + '.', 'err'); } finally { bouge = false; build(); edit(); } };
+  /* Qui passe devant, et comment les deux se mélangent */
+  const devantDerriere = s => {
+    const T = l.segs.filter(x => x !== s && segTouche(x, s)), dessus = T.filter(x => x.id > s.id), q = L => L.map(x => `« ${trad(segNom(l, x))} »`).join(', ');
+    const b = (n, d) => h('button.btn', { type: 'button', disabled: !segPlan(l, s, d), onclick: () => ordre(d) }, n), dessous = T.filter(x => x.id < s.id);
+    return h('fieldset', {}, h('legend', {}, 'Devant ou derrière'), h('div.stack', {}, h('div.row', {}, b('Mettre devant', true), b('Mettre derrière', false)),
+      h('p.dim', {}, !T.length ? 'Ce segment n’en touche aucun autre : l’ordre ne change rien.' : [dessous.length && `Il passe devant ${q(dessous)}.`, dessus.length && `Il passe derrière ${q(dessus)}.`].filter(Boolean).join(' ')),
+      T.length > 0 && h('p.dim', {}, 'Un préréglage garde son propre ordre. Pour retrouver celui-ci au démarrage, utilisez « Enregistrer dans la lampe ».')));
+  };
+  const melange = s => {
+    const bm = () => S().bm ?? 0, T = l.segs.filter(x => x !== s && segTouche(x, s)), dessus = T.filter(x => x.id > s.id), dessous = T.some(x => x.id < s.id);
+    return h('fieldset', {}, h('legend', {}, 'Mélange avec ce qui est derrière'), h('div.stack', {}, !dessous && h('p.dim', {}, dessus.length ? 'Rien n’est derrière ce segment. Choisissez le mélange sur celui de devant.' : 'Rien n’est derrière ce segment : gardez « Normal ».'),
+      h('div.melange', { role: 'radiogroup', 'aria-label': 'Mélange avec ce qui est derrière', sync: e => { for (const b of e.children) b.setAttribute('aria-checked', String(+b.dataset.v === bm())); } }, MELANGES.map(([v, n, t]) => h('button', { type: 'button', role: 'radio', 'data-v': String(v), onclick: () => { put({ bm: v }); syncAll(form); } }, h('b', {}, n), h('small', {}, t)))),
+      h('details', { open: MELANGES2.some(m => m[0] === bm()) }, h('summary', {}, 'Autres mélanges'), select('', [['', 'Aucun'], ...MELANGES2], () => MELANGES2.some(m => m[0] === bm()) ? bm() : '', v => { put({ bm: +v }); syncAll(form); })),
+      slider('Opacité', 1, 255, f0('bri'), v => put({ bri: v }), { fmt: v => Math.round(v / 2.55) + ' %' })));
+  }, f0 = k => () => S()[k] ?? 0;
   const edit = () => {
     const s = l.seg; if (!s) { form.replaceChildren(h('p', {}, 'Aucun segment.')); return; } const f = k => () => S()[k] ?? 0, st = k => v => put({ [k]: v, ...(['start', 'stop', 'startY', 'stopY'].includes(k) ? { n: S().n || '' } : {}) });
-    form.replaceChildren(h('div.row.wrap', {}, text('Nom ou texte', f('n'), v => put({ n: v }), { max: l.esp8266 ? '32' : '64', ph: 'Segment ' + s.id }), toggle('Allumé', f('on'), st('on')), toggle('Figé', f('frz'), st('frz')), toggle('Sélectionné', f('sel'), st('sel'), 'Les segments sélectionnés reçoivent les commandes groupées et la synchro')),
+    form.replaceChildren(...(l.segs.length > 1 ? [devantDerriere(s)] : []), melange(s), h('div.row.wrap', {}, text('Nom ou texte', f('n'), v => put({ n: v }), { max: l.esp8266 ? '32' : '64', ph: 'Segment ' + s.id }), toggle('Allumé', f('on'), st('on')), toggle('Figé', f('frz'), st('frz')), toggle('Sélectionné', f('sel'), st('sel'), 'Les segments sélectionnés reçoivent les commandes groupées et la synchro')),
       h('div.grid2', {}, h('fieldset', {}, h('legend', {}, 'Position'), h('div.nums', {}, number(l.is2D ? 'Début X' : 'Première LED', f('start'), st('start'), { max: String(total) }), number(l.is2D ? 'Fin X' : 'Fin (exclue)', f('stop'), st('stop'), { min: '1', max: String(total) }), l.is2D && number('Début Y', f('startY'), st('startY')), l.is2D && number('Fin Y', f('stopY'), st('stopY'), { min: '1' }), number('Décalage', f('of'), st('of')), number('Groupe', f('grp'), st('grp'), { min: '1' }), number('Espace', f('spc'), st('spc')))),
         h('fieldset', {}, h('legend', {}, 'Orientation'), h('div.checks', {}, toggle('Inverser', f('rev'), st('rev')), toggle('Miroir', f('mi'), st('mi')), l.is2D && toggle('Inverser Y', f('rY'), st('rY')), l.is2D && toggle('Miroir Y', f('mY'), st('mY')), l.is2D && toggle('Transposer', f('tp'), st('tp'))), l.is2D && select('Effet 1D sur la matrice', M12, f('m12'), v => put({ m12: +v }))),
-        h('fieldset', {}, h('legend', {}, 'Mélange'), slider('Opacité', 1, 255, f('bri'), st('bri'), { fmt: v => Math.round(v / 2.55) + ' %' }), select('Mode', BM.map((n, i) => [i, n]), f('bm'), v => put({ bm: +v })), select('Groupe de segments', { 0: 'Aucun', 1: '1', 2: '2', 3: '3' }, f('set'), v => put({ set: +v })))),
+        h('fieldset', {}, h('legend', {}, 'Rangement'), select('Groupe de segments', { 0: 'Aucun', 1: '1', 2: '2', 3: '3' }, f('set'), v => put({ set: +v })))),
       h('div.row.wrap', {}, btn('Couper en deux', () => { const s = l.seg, mid = Math.round((s.start + s.stop) / 2), id = freeId(); if (s.stop - s.start < 2) return; const { id: _, len, lc, ...c } = structuredClone(s); l.send({ seg: [{ id: s.id, stop: mid, n: s.n || '' }] }); setTimeout(() => l.send({ seg: { ...c, id, start: mid, stop: c.stop, n: '' } }), 180); }), !l.is2D && btn('Répéter jusqu’au bout', () => { l.raw({ seg: { id: s.id, start: s.start, stop: s.stop, rpt: true } }).then(() => l.raw({ v: true })); }), btn('Supprimer', () => { if (l.segs.length < 2) return toast('Il faut garder au moins un segment.', 'err'); l.send({ seg: { id: s.id, stop: 0 } }); l.curSeg = null; build(); edit(); }, 'danger')));
   };
   const freeId = () => { let i = 0; while (l.segs.some(s => s.id === i)) i++; return i; };
   const add = () => { if (l.segs.length >= (l.info.leds.maxseg || 32)) return toast('Nombre maximal de segments atteint.', 'err'); const id = freeId(), last = Math.max(...l.segs.map(s => s.stop), 0), start = last < l.w && !l.is2D ? last : 0; l.curSeg = id; l.send({ seg: { id, start, stop: l.w, ...(l.is2D ? { startY: 0, stopY: l.h } : {}), col: [[...hsv2rgb(id * 67 % 360, .8, 1)]] } }); build(); edit(); };
-  build(); edit(); const root = h('div.stack', { sync: e => { const k = JSON.stringify(l.segs.map(s => [s.id, s.start, s.stop, s.startY, s.stopY, s.n])) + l.seg?.id; if (e._k !== k && !busy) { e._k = k; build(); if (!form.contains(document.activeElement)) edit(); } } }, h('div.bar', {}, h('p.dim', {}, l.is2D ? 'Déplacez un segment, ou tirez ses coins.' : `${l.n} LED. Déplacez un segment, ou tirez ses bords.`), h('div.row', {}, btn('Ajouter un segment', add, 'main'), btn('Réinitialiser', () => confirmDlg('Réinitialiser les segments ?', 'Le découpage actuel sera remplacé par un seul segment couvrant toute la lampe.', 'Réinitialiser', () => { l.raw({ rSeg: true, v: true }); l.curSeg = 0; })))), map, form); return root;
+  build(); edit(); const root = h('div.stack', { sync: e => { const k = JSON.stringify(l.segs.map(s => [s.id, s.start, s.stop, s.startY, s.stopY, s.n, s.fx])) + l.seg?.id; if (e._k !== k && !busy) { e._k = k; build(); if (!form.contains(document.activeElement)) edit(); } } }, h('div.bar', {}, h('p.dim', {}, l.is2D ? 'Déplacez un segment, ou tirez ses coins.' : `${l.n} LED. Déplacez un segment, ou tirez ses bords.`), h('div.row', {}, btn('Ajouter un segment', add, 'main'), btn('Réinitialiser', () => confirmDlg('Réinitialiser les segments ?', 'Le découpage actuel sera remplacé par un seul segment couvrant toute la lampe.', 'Réinitialiser', () => { l.raw({ rSeg: true, v: true }); l.curSeg = 0; })))), map, pile, form); if (RELAIS && !l.demo) HA.pull().then(() => { if (root.isConnected && !busy && !form.contains(document.activeElement)) edit(); }); return root;
 }
 /* ── Préréglages et playlists ── */
 const presetSeg = p => { const s = (Array.isArray(p.seg) ? p.seg : p.seg ? [p.seg] : []).filter(s => s && s.stop !== 0 && s.fx != null); return s.length ? s : null; };
@@ -4004,7 +4068,7 @@ function mActions() {
   const k = (kind, when) => () => { Maison.kind = kind || Maison.kind; Maison.when = when || 'now'; Maison.open = true; go('maison'); }, pan = f => () => { const l = cur(); if (!l?.is2D) { const p = [...lamps.values()].find(x => x.is2D && x.online); if (p) mChoisir(p.ip); } f(); }, aller = v => () => go(v);
   return [['Choisir un effet', 'animation mouvement', k('fx')], ['Changer la couleur', 'blanc palette température roue', k('col')], ['Jouer une animation', 'gif scène feu', pan(k('ani'))], ['Jouer mon image, ma vidéo ou un GIF', 'gif photo studio streaming dessin', pan(() => mStudio(cur()))], ['Faire défiler un texte', 'message écrire mot', pan(k('text'))], ['Afficher l’heure ou une température', 'home assistant capteur météo info maison', pan(k('info'))], ['Lancer un préréglage ou une playlist', 'preset enregistrer', k('pre')],
     ['Éteindre dans un moment', 'minuterie dormir plus tard', k('', 'timer')], ['Programmer chaque semaine', 'planning horaire jour heure réveil', k('', 'plan')], ['Voir le planning', 'semaine calendrier créneau', () => go('plan')], ['Enregistrer une ambiance', 'scène état mémoriser', () => ambSave()], ['Créer un groupe de lampes', 'équipe pièce ensemble', () => eqForm(null, mSel().map(eqRef))], ['Faire suivre des lampes', 'synchro ensemble meneuse', () => go('sync')],
-    ['Tout éteindre', 'extinction', () => allPower(false)], ['Tout allumer', '', () => allPower(true)], ['Éteindre toute la maison plus tard', 'minuterie nuit', timerDlg], ['Découper la lampe en zones', 'segment partie', () => mZones()], ['Changer le fondu entre deux effets', 'transition', () => mFondu()], ['Enregistrer dans la lampe', 'démarrage coupure courant', () => cur()?.state && saveLampDlg(cur())],
+    ['Tout éteindre', 'extinction', () => allPower(false)], ['Tout allumer', '', () => allPower(true)], ['Éteindre toute la maison plus tard', 'minuterie nuit', timerDlg], ['Découper la lampe en zones', 'segment partie', () => mZones()], ['Mettre un segment devant un autre', 'zone derrière dessus dessous ordre mélange superposer chevaucher', () => mZones()], ['Changer le fondu entre deux effets', 'transition', () => mFondu()], ['Enregistrer dans la lampe', 'démarrage coupure courant', () => cur()?.state && saveLampDlg(cur())],
     ['Placer les lampes dans la pièce', 'scène photo forme', () => go('scene')], ['Décrire le branchement', 'montage led broche panneau', aller('mont')], ['Essayer une disposition de panneaux', 'simulateur câble', () => go('simu')], ['Ajouter une lampe', 'chercher adresse ip virtuelle recherche automatique', lampsDlg], ['Afficher la pièce en plein écran', 'scène tablette mur', fullScene], ['Voir le signal Wi-Fi', 'appareil version consommation', aller('dev')], ['Relier Home Assistant', 'jeton connexion', () => go('info')],
     ...[...lamps.values()].map(l => [l.name, 'lampe', () => regler(l.ip), 1]), ...equipes.map(g => [g.nom, 'groupe', () => { mGroupe(eqLamps(g).filter(l => l.online)); go('maison'); }, 1]), ...ambiances.map(a => [a.nom, 'ambiance', () => ambPlay(a), 1])];
 }
@@ -4017,7 +4081,7 @@ function mRecherche() {
   };
   i.oninput = fill; const box = h('div.mcherche', { onkeydown: e => { const B = $$('button', res), k = B.indexOf(document.activeElement); if (e.key === 'Escape') { fin(); i.focus(); } else if (e.key === 'Enter' && e.target === i && B[0]) { e.preventDefault(); B[0].click(); } else if (e.key === 'ArrowDown' && B.length) { e.preventDefault(); B[Math.min(B.length - 1, k + 1)].focus(); } else if (e.key === 'ArrowUp' && k >= 0) { e.preventDefault(); (B[k - 1] || i).focus(); } }, onfocusout: e => { if (!box.contains(e.relatedTarget)) res.hidden = true; }, onfocusin: e => { if (e.target === i) fill(); } }, i, res); return box;
 }
-const mZones = () => { const l = cur(); if (!l?.state) return; const d = volet('Zones de ' + l.name, [tabSeg(l), aide('seg')], [btn('Terminé', () => d.close(), 'main')]); };
+const mZones = () => { const l = cur(); if (!l?.state) return; const d = volet('Zones (segments) de ' + l.name, [tabSeg(l), aide('seg')], [btn('Terminé', () => d.close(), 'main')]); };
 const mFondu = () => { const l = cur(); if (!l?.state) return; const d = volet('Minuterie et transitions', [tabTime(l), aide('time')], [btn('Terminé', () => d.close(), 'main')]); };
 
 /* ── Panneau ── */
@@ -4031,10 +4095,10 @@ function mPanneau() {
     autres.length && h('div.mavec', {}, h('span', {}, 'Régler avec'), h('div.chips', {}, equipes.map(g => h('button', { type: 'button', 'data-nt': '', 'aria-pressed': String((G => G.length === L.length && G.every(x => L.includes(x)))(eqLamps(g))), onclick: () => mGroupe(eqLamps(g).filter(x => x.online)) }, g.nom)), autres.map(x => h('button', { type: 'button', 'data-nt': '', 'aria-pressed': String(L.includes(x)), onclick: () => { if (L.includes(x)) ui.linked.delete(x.ip); else ui.linked = new Set([...L.map(y => y.ip), x.ip]); if (ui.linked.size < 2) ui.linked.clear(); M.draw(); } }, (L.includes(x) ? '✓ ' : '+ ') + x.name)))),
     R.length > 1 && toggle('Garder ces lampes synchronisées, même page fermée', () => mPret().length > 1 && mLien(mPret()) !== 0, mSync),
     R.length > 1 && h('div.row', {}, btn('Copier l’état', () => copyState(l, L), 'sm'), tip('Copier l’état', `Donne aux autres lampes l’effet, les couleurs et la luminosité de la première, et les fait repartir en même temps.`), !equipes.some(g => { const G = eqLamps(g); return G.length === L.length && G.every(x => L.includes(x)); }) && btn('Créer un groupe', () => eqForm(null, L.map(eqRef)), 'sm')),
-    l.segs.length > 1 && h('div.mavec', {}, h('span', {}, 'Zone'), segChips(l, () => { M.kind = mKind(l); M.draw(); })),
+    h('div.mavec', {}, l.segs.length > 1 && h('span', {}, 'Zone à régler'), segChips(l, () => { M.kind = mKind(l); M.draw(); }), h('div.row', {}, btn('Zones (segments)', mZones))),
     h('section', {}, h('h3', {}, 'Quoi ?'), chips({ fx: 'Effet', col: 'Couleur', ani: 'Animation', text: 'Texte', info: 'Infos maison', pre: 'Préréglages' }, () => M.kind, k => { M.kind = k; }), h('div.mquoi', {}, mQuoi(l))),
     h('section', {}, h('h3', {}, 'Quand ?'), chips({ now: 'Maintenant', timer: 'Éteindre dans…', plan: 'Chaque semaine' }, () => M.when, k => { M.when = k; M.fait = ''; }), h('div.mquoi', {}, mQuand(l))),
-    h('details.mplus', { open: M.plus, ontoggle: e => M.plus = e.target.open }, h('summary', {}, 'Plus de réglages'), h('div.row', {}, btn('Enregistrer dans la lampe', () => saveLampDlg(l)), btn('Découper en zones', mZones), btn('Minuterie et transitions', mFondu), btn('Branchement', () => go('mont')), btn('Appareil', () => go('dev'))), eqBadges(l), AIDE[M.kind] && aide(M.kind))].filter(Boolean);
+    h('details.mplus', { open: M.plus, ontoggle: e => M.plus = e.target.open }, h('summary', {}, 'Plus de réglages'), h('div.row', {}, btn('Enregistrer dans la lampe', () => saveLampDlg(l)), btn('Minuterie et transitions', mFondu), btn('Branchement', () => go('mont')), btn('Appareil', () => go('dev'))), eqBadges(l), AIDE[M.kind] && aide(M.kind))].filter(Boolean);
 }
 function maisonView() {
   const M = Maison, c = h('canvas.scene', { 'aria-hidden': 'true' }), pan = h('aside.mpan', { 'aria-label': 'Réglages' }); if (!cur() && lamps.size) ui.cur = [...lamps.keys()][0]; if (!M.vu) { M.vu = true; M.kind = mKind(cur()); }
